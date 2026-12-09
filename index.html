@@ -439,8 +439,8 @@
 </head>
 <body class="loading">
     <script>
-        // Dark is the default theme; coming back from All Writings keeps the theme chosen there
-        const startTheme = window.returnTheme || 'dark';
+        // Black is the default theme; coming back from All Writings keeps the theme chosen there
+        const startTheme = window.returnTheme || 'pure-black';
         if (window.returnTheme) document.body.classList.remove('loading');
         if (startTheme !== 'midnight-blue') document.body.classList.add(`theme-${startTheme}`);
     </script>
@@ -470,7 +470,7 @@
         </div>
         <div id="theme-switcher-wrapper">
             <div id="theme-switcher">
-                <button id="theme-toggle-btn" class="theme-btn interactive-element" style="background-color: #1a1c23;" aria-label="Toggle Theme"></button>
+                <button id="theme-toggle-btn" class="theme-btn interactive-element" style="background-color: #000000;" aria-label="Toggle Theme"></button>
                 <div class="theme-tooltip">click or (t) to toggle themes &middot; (f) to toggle fonts</div>
             </div>
         </div>
@@ -539,7 +539,7 @@
                         </div>
                         <div class="theme-switcher-wrapper">
                             <div class="theme-switcher">
-                                <button class="theme-btn interactive-element" style="background-color: #1a1c23;" aria-label="Toggle Theme"></button>
+                                <button class="theme-btn interactive-element" style="background-color: #000000;" aria-label="Toggle Theme"></button>
                                 <div class="theme-tooltip">click or (t) to toggle themes &middot; (f) to toggle fonts</div>
                             </div>
                         </div>
@@ -1380,7 +1380,7 @@
             Promise.race([fontsLoaded, new Promise(resolve => setTimeout(resolve, 800))]).then(() => setFont(toCormorant));
         });
 
-        setTheme(themes.includes(window.returnTheme) ? window.returnTheme : 'dark', true);
+        setTheme(themes.includes(window.returnTheme) ? window.returnTheme : 'pure-black', true);
 
         // --- Page transitions to/from the All Writings page ---
         if (themes.includes(window.returnTheme)) {
@@ -1394,7 +1394,7 @@
         document.getElementById('all-writings-link').addEventListener('click', (e) => {
             const theme = themes[currentThemeIndex];
             const params = new URLSearchParams();
-            if (theme !== 'dark') params.set('theme', theme);
+            if (theme !== 'pure-black') params.set('theme', theme);
             if (document.documentElement.classList.contains('font-cormorant')) params.set('font', 'cormorant');
             e.currentTarget.href = 'all-writings.html' + (params.toString() ? `?${params}` : '');
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

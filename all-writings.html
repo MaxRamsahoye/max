@@ -202,7 +202,7 @@
             const params = new URLSearchParams(location.search);
             if (params.get('font') === 'cormorant') applyCormorantEarly();
             const theme = params.get('theme');
-            window.initialTheme = colours[theme] ? theme : 'dark';   // dark by default
+            window.initialTheme = colours[theme] ? theme : 'pure-black';   // black by default
             document.documentElement.classList.add('page-enter');
             document.documentElement.style.backgroundColor = colours[window.initialTheme];
             setTimeout(() => document.documentElement.classList.remove('page-enter'), 1500);
@@ -217,7 +217,7 @@
 
     <div id="top-right-bar">
         <div class="theme-toggle-wrap">
-            <button id="theme-toggle-btn" class="theme-btn" style="background-color: #1a1c23;" aria-label="Toggle Theme"></button>
+            <button id="theme-toggle-btn" class="theme-btn" style="background-color: #000000;" aria-label="Toggle Theme"></button>
             <div class="theme-tooltip">click or (t) to toggle themes &middot; (f) to toggle fonts</div>
         </div>
     </div>
@@ -259,7 +259,7 @@
             currentThemeIndex = themes.indexOf(themeName);
         }
 
-        setTheme(window.initialTheme || 'dark');
+        setTheme(window.initialTheme || 'pure-black');
 
         document.getElementById('theme-toggle-btn').addEventListener('click', () => {
             setTheme(themes[(currentThemeIndex + 1) % themes.length]);
