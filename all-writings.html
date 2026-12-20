@@ -193,6 +193,14 @@
             .filter-tail { gap: 18px; }
             .filter-btn { font-size: 1.05rem; }
         }
+            /* Topographic background (after the Civilisational Map and The Metacrisis Defined):
+           full strength in the margins, a whisper behind the text column */
+        #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 32rem), rgba(0,0,0,.12) calc(50% - 27rem), rgba(0,0,0,.12) calc(50% + 27rem), #000 calc(50% + 32rem));
+            mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 32rem), rgba(0,0,0,.12) calc(50% - 27rem), rgba(0,0,0,.12) calc(50% + 27rem), #000 calc(50% + 32rem)); }
+        #topo canvas { display: block; width: 100%; height: 100%; }
+        @media (max-width: 900px) { #topo { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
+        main { position: relative; z-index: 1; }
     </style>
     <script>
         // Applied before the body exists so the page arrives in the right theme and font, hidden, then fades in
@@ -210,6 +218,7 @@
     </script>
 </head>
 <body>
+    <div id="topo" aria-hidden="true"><canvas></canvas></div>
     <script>
         if (window.initialTheme !== 'midnight-blue') document.body.classList.add(`theme-${window.initialTheme}`);
     </script>
@@ -586,5 +595,6 @@
                 revealPage();
             });
     </script>
+    <script src="topo.js"></script>
 </body>
 </html>

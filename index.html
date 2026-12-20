@@ -414,6 +414,13 @@
         #back-to-top.visible { opacity: 1; }
         #back-to-top:hover, #back-to-top.key-pressed { background-color: var(--accent-color); color: var(--bg-color); transform: translateY(-4px); }
         footer { text-align: center; padding: 20px; color: var(--text-muted); font-size: 1.05rem; transition: color 0.4s ease; }
+            /* Topographic background (after the Civilisational Map and The Metacrisis Defined):
+           full strength in the margins, a whisper behind the text column */
+        #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 43rem), rgba(0,0,0,.12) calc(50% - 38rem), rgba(0,0,0,.12) calc(50% + 38rem), #000 calc(50% + 43rem));
+            mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 43rem), rgba(0,0,0,.12) calc(50% - 38rem), rgba(0,0,0,.12) calc(50% + 38rem), #000 calc(50% + 43rem)); }
+        #topo canvas { display: block; width: 100%; height: 100%; }
+        @media (max-width: 900px) { #topo { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
     </style>
     <script>
         // Coming back from the All Writings page: skip the loading screen, keep its theme and fade in instead.
@@ -438,6 +445,7 @@
     </script>
 </head>
 <body class="loading">
+    <div id="topo" aria-hidden="true"><canvas></canvas></div>
     <script>
         // Black is the default theme; coming back from All Writings keeps the theme chosen there
         const startTheme = window.returnTheme || 'pure-black';
@@ -1506,5 +1514,6 @@
             });
         }, 100);
     </script>
+    <script src="topo.js"></script>
 </body>
 </html>
