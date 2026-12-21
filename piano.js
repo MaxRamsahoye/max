@@ -1,123 +1,142 @@
-// The site's piano: the same soft, synthesised felt-piano as The Metacrisis Defined, so both sites sound alike.
-// Hover steps through G4 A4 B4 D5 E5; links and buttons play an open fifth (G3 + D4); a click anywhere
-// else plays one low note wandering through G3 A3 C4 D4 E4.
-var Piano = (function(){
-  var AC = window.AudioContext || window.webkitAudioContext;
-  var ctx = null, bus = null, lastHoverAt = 0, lastHoverIdx = -1;
-  // G major pentatonic, middle register: G4 A4 B4 D5 E5 (MIDI numbers)
-  var HOVER_NOTES = [67, 69, 71, 74, 76];
-  var CLICK_CHORD = [55, 62]; // G3 + D4, an open fifth
+// The site's sound effects (homepage and All Writings): a soft, synthesised piano, no audio files.
+// Loudness is matched to The Metacrisis Defined; the notes, chords and theme roll are this site's own.
+// --- Sound: soft, synthesised piano notes (no audio files) ---
+// Kept deliberately low, mellow and quiet: notes stay at or below E5, only the lower harmonics are used,
+// the top end is filtered off, and a cap on ringing notes stops rapid hovering or clicking from piling up
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx, pianoOut;
+const PIANO_LEAD = 0.03;      // schedule slightly ahead so a busy page never starts a note abruptly (a click)
+const MAX_RINGING = 6;        // most notes allowed to ring at once
+// How loud each kind of sound is, set so that each matches the same sound on The Metacrisis Defined
+const LOUDNESS = { hover: 1.9, click: 2.4, ground: 1.95, theme: 1.75 };
+let ringingUntil = [];
 
-  function freqOf(midi){ return 440 * Math.pow(2, (midi - 69) / 12); }
-
-  function impulse(ac, seconds, decay){
-    var len = Math.floor(ac.sampleRate * seconds);
-    var buf = ac.createBuffer(2, len, ac.sampleRate);
-    for (var ch = 0; ch < 2; ch++){
-      var d = buf.getChannelData(ch);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+// Shared output: low-pass for warmth, a soft room reverb, a fixed master volume and a gentle
+// safety limiter (a soft curve that only touches the signal if it ever gets loud)
+function buildPianoOutput(ctx) {
+    const input = ctx.createGain();
+    const warmth = ctx.createBiquadFilter();
+    warmth.type = 'lowpass'; warmth.frequency.value = 2400; warmth.Q.value = 0.4;
+    const dry = ctx.createGain(); dry.gain.value = 0.85;
+    const wet = ctx.createGain(); wet.gain.value = 0.3;
+    const reverb = ctx.createConvolver();
+    const seconds = 2.6, length = Math.floor(ctx.sampleRate * seconds);
+    const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+        const data = impulse.getChannelData(c);
+        for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3.2);
     }
-    return buf;
-  }
-
-  function buildBus(ac){
-    var input = ac.createGain();
-    var tone = ac.createBiquadFilter();
-    tone.type = 'lowpass'; tone.frequency.value = 3200; tone.Q.value = 0.3;
-    var dry = ac.createGain(); dry.gain.value = 0.72;
-    var wet = ac.createGain(); wet.gain.value = 0.38;
-    var verb = ac.createConvolver(); verb.buffer = impulse(ac, 2.6, 3.4);
-    var limiter = ac.createDynamicsCompressor();
-    limiter.threshold.value = -10; limiter.knee.value = 8; limiter.ratio.value = 4;
-    limiter.attack.value = 0.003; limiter.release.value = 0.25;
-    input.connect(tone);
-    tone.connect(dry); tone.connect(verb); verb.connect(wet);
-    var master = ac.createGain(); master.gain.value = 0.55;
-    dry.connect(limiter); wet.connect(limiter);
-    limiter.connect(master); master.connect(ac.destination);
+    reverb.buffer = impulse;
+    const master = ctx.createGain(); master.gain.value = 1.4;
+    const limiter = ctx.createWaveShaper();
+    const curve = new Float32Array(1024);
+    for (let i = 0; i < curve.length; i++) { const x = (i / (curve.length - 1)) * 2 - 1; curve[i] = Math.tanh(x); }   // passes quiet sounds unchanged, only rounds off loud peaks
+    limiter.curve = curve;
+    input.connect(warmth);
+    warmth.connect(dry); warmth.connect(reverb); reverb.connect(wet);
+    dry.connect(master); wet.connect(master);
+    master.connect(limiter); limiter.connect(ctx.destination);
     return input;
-  }
+}
 
-  // One felt-piano voice: stretched (inharmonic) partials with a steep
-  // treble roll-off, a detuned second string on the lowest partials, and a
-  // rounded 20ms swell instead of a hard hammer strike.
-  function voice(ac, dest, freq, when, velocity, length){
-    var B = 0.00028;
-    var amps = [1, 0.32, 0.12, 0.05, 0.02];
-    var out = ac.createGain(); out.gain.value = velocity;
-    var bright = ac.createBiquadFilter();
-    bright.type = 'lowpass';
-    bright.frequency.value = Math.min(4000, freq * (2 + velocity * 4));
-    bright.Q.value = 0.2;
-    out.connect(bright); bright.connect(dest);
-    var stopAt = when + length + 0.3;
-
-    amps.forEach(function(amp, i){
-      var n = i + 1;
-      var f = freq * n * Math.sqrt(1 + B * n * n);
-      var g = ac.createGain();
-      var slow = length / (1 + i * 0.7);
-      g.gain.setValueAtTime(0, when);
-      g.gain.setTargetAtTime(amp, when, 0.007);
-      g.gain.setTargetAtTime(amp * 0.6, when + 0.03, 0.15);
-      g.gain.setTargetAtTime(0.0001, when + 0.3, slow * 0.3);
-      g.connect(out);
-      var strings = i < 3 ? [-1.4, 1.4] : [0];
-      strings.forEach(function(cents){
-        var o = ac.createOscillator();
-        o.type = 'sine';
-        o.frequency.value = f;
-        o.detune.value = cents;
-        var s = ac.createGain(); s.gain.value = 1 / strings.length;
-        o.connect(s); s.connect(g);
-        o.start(when); o.stop(stopAt);
-      });
+// One piano note: a few slightly stretched harmonics (as in real strings), a soft hammer attack,
+// a quick initial fall then a long fade, with the higher harmonics dying away sooner
+function pianoNote(ctx, out, freq, when, level, length = 2.6) {
+    const partials = [1, 0.35, 0.14, 0.05];
+    const norm = level / partials.reduce((a, b) => a + b, 0);
+    const stretch = 0.00035;
+    partials.forEach((amp, i) => {
+        const n = i + 1;
+        const voices = n === 1 ? [0, 1.8] : [0];   // a second, faintly detuned string on the fundamental
+        voices.forEach((cents, v) => {
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq * n * Math.sqrt(1 + stretch * n * n);
+            osc.detune.value = cents;
+            const env = ctx.createGain();
+            const peak = amp * norm * (v ? 0.5 : 1);
+            const fade = (length / 4) / (1 + 1.2 * i);
+            env.gain.setValueAtTime(0, when);
+            env.gain.linearRampToValueAtTime(peak, when + 0.012);
+            env.gain.setTargetAtTime(peak * 0.45, when + 0.012, 0.08);
+            env.gain.setTargetAtTime(0, when + 0.25, fade);
+            osc.connect(env); env.connect(out);
+            osc.start(when);
+            osc.stop(when + length + 0.5);
+        });
     });
-  }
+}
 
-  function unlock(){
-    if (!AC) return null;
-    if (!ctx){ ctx = new AC(); bus = buildBus(ctx); }
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    return ctx;
-  }
+// C major pentatonic from G3 up to E5 only: every combination sounds consonant and nothing is shrill
+const pianoScale = [196.00, 220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
 
-  function hover(){
-    // Browsers only allow sound after the visitor has clicked or pressed a key.
-    if (!ctx || ctx.state !== 'running') return;
-    var now = performance.now();
-    if (now - lastHoverAt < 90) return;
+// Plays a note only if fewer than MAX_RINGING notes are still sounding (unless it must play)
+function playPiano(freq, level, length, delay = 0, force = false) {
+    const when = audioCtx.currentTime + PIANO_LEAD + delay;
+    ringingUntil = ringingUntil.filter(t => t > audioCtx.currentTime);
+    if (!force && ringingUntil.length >= MAX_RINGING) return;
+    ringingUntil.push(when + length * 0.5);
+    pianoNote(audioCtx, pianoOut, freq, when, level, length);
+}
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new AudioContext();
+        pianoOut = buildPianoOutput(audioCtx);
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+}
+document.body.addEventListener('click', initAudio, { once: true });
+document.body.addEventListener('keydown', initAudio, { once: true });
+
+// Hovering wanders gently up and down the scale (E4 to E5), so moving across links plays a slow melody
+let hoverStep = 7, lastHoverAt = 0;
+function playHoverSound() {
+    if (!audioCtx || audioCtx.state === 'suspended') return;
+    const now = audioCtx.currentTime;
+    if (now - lastHoverAt < 0.12) return;
     lastHoverAt = now;
-    // Step to a neighbouring scale note rather than leaping around.
-    var last = HOVER_NOTES.length - 1, idx;
-    if (lastHoverIdx < 0) idx = Math.floor(last / 2);
-    else if (lastHoverIdx === 0) idx = 1;
-    else if (lastHoverIdx === last) idx = last - 1;
-    else idx = lastHoverIdx + (Math.random() < 0.5 ? -1 : 1);
-    lastHoverIdx = idx;
-    voice(ctx, bus, freqOf(HOVER_NOTES[idx]), ctx.currentTime + 0.005, 0.13, 1.5);
-  }
+    const moves = [-2, -1, -1, 1, 1, 2];
+    hoverStep = Math.min(pianoScale.length - 1, Math.max(4, hoverStep + moves[Math.floor(Math.random() * moves.length)]));
+    playPiano(pianoScale[hoverStep], 0.04 * LOUDNESS.hover, 2.2);
+}
 
-  function click(){
-    if (!unlock()) return;
-    var t = ctx.currentTime + 0.005;
-    voice(ctx, bus, freqOf(CLICK_CHORD[0]), t, 0.22, 2.6);
-    voice(ctx, bus, freqOf(CLICK_CHORD[1]), t + 0.03, 0.16, 2.4);
-  }
+// A soft two-note chord: a mid note with the one a fifth below; rapid repeat clicks are spaced out
+let lastClickAt = -1;
+function playClickSound() {
+    initAudio();   // a first click wakes the audio, and the note waits for it
+    const now = audioCtx.currentTime;
+    if (now - lastClickAt < 0.15) return;
+    lastClickAt = now;
+    const top = pianoScale[Math.min(hoverStep, 7)];   // never above C5
+    playPiano(top / 1.5, 0.05 * LOUDNESS.click, 2.6, 0, true);
+    playPiano(top, 0.04 * LOUDNESS.click, 2.6, 0.03, true);
+}
 
-  // Anywhere else (open ground, text, the map), as on maxramsahoye.github.io/max:
-  // one low, soft note wandering through the bottom of the scale (G3 A3 C4 D4
-  // E4), so links and buttons keep their own chord. Rapid clicks are spaced.
-  var GROUND_NOTES = [55, 57, 60, 62, 64], groundIdx = 2, lastGroundAt = 0;
-  function ground(){
-    if (!unlock()) return;
-    var now = performance.now();
-    if (now - lastGroundAt < 150) return;
+// Clicking anywhere else on the page (open ground, text, the background) plays a single low, soft note,
+// wandering through the bottom of the scale (G3 to E4), so links keep their own brighter chord
+let groundStep = 2, lastGroundAt = -1;
+function playGroundSound() {
+    initAudio();   // the first click on the page also wakes the audio, and this note waits for it
+    const now = audioCtx.currentTime;
+    if (now - lastGroundAt < 0.15) return;
     lastGroundAt = now;
-    var moves = [-1, 1, -2, 2];
-    groundIdx = Math.min(GROUND_NOTES.length - 1, Math.max(0, groundIdx + moves[Math.floor(Math.random() * moves.length)]));
-    voice(ctx, bus, freqOf(GROUND_NOTES[groundIdx]), ctx.currentTime + 0.01, 0.17, 3);
-  }
+    const moves = [-1, 1, -2, 2];
+    groundStep = Math.min(4, Math.max(0, groundStep + moves[Math.floor(Math.random() * moves.length)]));
+    playPiano(pianoScale[groundStep], 0.05 * LOUDNESS.ground, 3.0, 0, true);
+}
 
-  return { unlock: unlock, hover: hover, click: click, ground: ground };
-})();
+// A rolled chord: falling for dark themes, rising for light ones
+let lastThemeAt = -1;
+function playThemeSound(isDark) {
+    initAudio();   // a first click wakes the audio, and the note waits for it
+    const now = audioCtx.currentTime;
+    if (now - lastThemeAt < 0.25) return;
+    lastThemeAt = now;
+    const chord = isDark ? [523.25, 392.00, 329.63, 220.00] : [261.63, 392.00, 493.88, 659.25];
+    chord.forEach((freq, i) => playPiano(freq, 0.045 * LOUDNESS.theme, 3.0, i * 0.085, true));
+}
+
+

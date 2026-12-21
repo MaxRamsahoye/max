@@ -1030,18 +1030,11 @@
         }
         window.scrollTo(0, 0);
 
-        // --- Sound: the piano from piano.js, shared with The Metacrisis Defined ---
-        // Hovering a link wanders through G4 A4 B4 D5 E5; clicking a link, tab or the theme button plays
-        // the open fifth G3 + D4; a click anywhere else plays one low note (G3 A3 C4 D4 E4).
-        // Browsers only allow sound after the visitor has clicked or pressed a key.
-        document.addEventListener('pointerdown', Piano.unlock, true);
-        document.addEventListener('keydown', Piano.unlock, true);
-        function playHoverSound() { Piano.hover(); }
-        function playClickSound() { Piano.click(); }
-        function playThemeSound() { Piano.click(); }
+        // --- Sound: the piano, its notes and loudness are in piano.js (shared with All Writings) ---
+        // A click anywhere that isn't a link, tab or button plays one low note; those keep their own chord
         document.addEventListener('click', (e) => {
             if (e.target.closest('.interactive-element, a, button, .tab-btn, .subtab-btn, .theme-btn, .astrolabe')) return;
-            Piano.ground();
+            playGroundSound();
         });
 
         // --- Sync Section Divider Width to the Artifacts Entry Width ---
