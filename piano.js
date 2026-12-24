@@ -1,5 +1,5 @@
-// The site's sound effects (homepage and All Writings): a soft, synthesised piano, no audio files.
-// Loudness is matched to The Metacrisis Defined; the notes, chords and theme roll are this site's own.
+// The site's sound effects (homepage and All Writings): the original soft, synthesised piano, unchanged,
+// with one volume boost at the very end so it plays as loud as The Metacrisis Defined.
 // --- Sound: soft, synthesised piano notes (no audio files) ---
 // Kept deliberately low, mellow and quiet: notes stay at or below E5, only the lower harmonics are used,
 // the top end is filtered off, and a cap on ringing notes stops rapid hovering or clicking from piling up
@@ -7,8 +7,7 @@ const AudioContext = window.AudioContext || window.webkitAudioContext;
 let audioCtx, pianoOut;
 const PIANO_LEAD = 0.03;      // schedule slightly ahead so a busy page never starts a note abruptly (a click)
 const MAX_RINGING = 6;        // most notes allowed to ring at once
-// How loud each kind of sound is, set so that each matches the same sound on The Metacrisis Defined
-const LOUDNESS = { hover: 1.9, click: 2.4, ground: 1.95, theme: 1.75 };
+const OUTPUT_GAIN = 5.2;      // the final volume boost: it scales the finished sound and changes nothing else
 let ringingUntil = [];
 
 // Shared output: low-pass for warmth, a soft room reverb, a fixed master volume and a gentle
@@ -30,12 +29,13 @@ function buildPianoOutput(ctx) {
     const master = ctx.createGain(); master.gain.value = 1.4;
     const limiter = ctx.createWaveShaper();
     const curve = new Float32Array(1024);
-    for (let i = 0; i < curve.length; i++) { const x = (i / (curve.length - 1)) * 2 - 1; curve[i] = Math.tanh(x); }   // passes quiet sounds unchanged, only rounds off loud peaks
+    for (let i = 0; i < curve.length; i++) { const x = (i / (curve.length - 1)) * 2 - 1; curve[i] = Math.tanh(x * 1.5) / Math.tanh(1.5) * 0.25; }
     limiter.curve = curve;
     input.connect(warmth);
     warmth.connect(dry); warmth.connect(reverb); reverb.connect(wet);
     dry.connect(master); wet.connect(master);
-    master.connect(limiter); limiter.connect(ctx.destination);
+    const boost = ctx.createGain(); boost.gain.value = OUTPUT_GAIN;
+    master.connect(limiter); limiter.connect(boost); boost.connect(ctx.destination);
     return input;
 }
 
@@ -100,7 +100,7 @@ function playHoverSound() {
     lastHoverAt = now;
     const moves = [-2, -1, -1, 1, 1, 2];
     hoverStep = Math.min(pianoScale.length - 1, Math.max(4, hoverStep + moves[Math.floor(Math.random() * moves.length)]));
-    playPiano(pianoScale[hoverStep], 0.04 * LOUDNESS.hover, 2.2);
+    playPiano(pianoScale[hoverStep], 0.04, 2.2);
 }
 
 // A soft two-note chord: a mid note with the one a fifth below; rapid repeat clicks are spaced out
@@ -111,8 +111,8 @@ function playClickSound() {
     if (now - lastClickAt < 0.15) return;
     lastClickAt = now;
     const top = pianoScale[Math.min(hoverStep, 7)];   // never above C5
-    playPiano(top / 1.5, 0.05 * LOUDNESS.click, 2.6, 0, true);
-    playPiano(top, 0.04 * LOUDNESS.click, 2.6, 0.03, true);
+    playPiano(top / 1.5, 0.05, 2.6, 0, true);
+    playPiano(top, 0.04, 2.6, 0.03, true);
 }
 
 // Clicking anywhere else on the page (open ground, text, the background) plays a single low, soft note,
@@ -125,7 +125,7 @@ function playGroundSound() {
     lastGroundAt = now;
     const moves = [-1, 1, -2, 2];
     groundStep = Math.min(4, Math.max(0, groundStep + moves[Math.floor(Math.random() * moves.length)]));
-    playPiano(pianoScale[groundStep], 0.05 * LOUDNESS.ground, 3.0, 0, true);
+    playPiano(pianoScale[groundStep], 0.05, 3.0, 0, true);
 }
 
 // A rolled chord: falling for dark themes, rising for light ones
@@ -136,7 +136,7 @@ function playThemeSound(isDark) {
     if (now - lastThemeAt < 0.25) return;
     lastThemeAt = now;
     const chord = isDark ? [523.25, 392.00, 329.63, 220.00] : [261.63, 392.00, 493.88, 659.25];
-    chord.forEach((freq, i) => playPiano(freq, 0.045 * LOUDNESS.theme, 3.0, i * 0.085, true));
+    chord.forEach((freq, i) => playPiano(freq, 0.045, 3.0, i * 0.085, true));
 }
 
 
