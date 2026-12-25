@@ -71,9 +71,16 @@
         .field-t { margin: 0; font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(18px, min(1.9vw, 2.8vh), 26px); line-height: 1.15; }
         .field-d { margin: clamp(6px, 1.1vh, 10px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
         .concepts { margin-top: clamp(14px, 2.2vh, 40px); }
-        .concept-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.35; }
-        .concept-list a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease, opacity 0.3s ease; }
-        .concept-list a:hover, .concept-list a:focus-visible { border-bottom-color: currentColor; outline: none; }
+        .concept-list { columns: 3; column-gap: 40px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.3; }
+        .concept-list li { break-inside: avoid; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+        .concept-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: clamp(5px, 1vh, 9px) 0; outline: none; }
+        .concept-list .ar { flex: none; opacity: 0.45; transition: opacity 0.3s ease, transform 0.3s ease; }
+        .concept-list a:hover .ar, .concept-list a:focus-visible .ar { opacity: 1; transform: translate(2px, -2px); }
+        .concept-list a:hover .ct, .concept-list a:focus-visible .ct { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        @media (max-height: 1000px) { .concept-list a { padding: clamp(3px, 0.55vh, 9px) 0; } .concept-list { font-size: clamp(14px, 1vw, 15px); } }
+        @media (min-width: 761px) and (max-height: 1000px) { .band-main { padding: clamp(20px, 2.6vh, 112px) 0 clamp(16px, 2.2vh, 88px); } .band-deep { padding: clamp(22px, 3.4vh, 64px) 0 clamp(12px, 1.6vh, 40px); } .concepts { margin-top: clamp(10px, 1.6vh, 40px); } }
+        @media (max-width: 1100px) { .concept-list { columns: 2; } }
+        @media (max-width: 640px) { .concept-list { columns: 1; } }
         .close { margin: 0; max-width: 820px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; text-wrap: pretty; }
 
         /* Screen three: the Companion page's panels, as four quadrants; a quadrant grows a little under the pointer */
@@ -229,20 +236,20 @@
                     <div class="concepts reveal" style="--i: 7">
                         <p class="label">Concepts: Critical Philosophy of Political Economy</p>
                         <ul class="concept-list">
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#endgame-capitalism-and-exterminism" target="_blank" rel="noopener">Endgame Capitalism</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#agi-as-victory-condition-of-class-warfare" target="_blank" rel="noopener">AGI as the Victory Condition of Class Warfare</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#neomechanisation-and-autonomisation" target="_blank" rel="noopener">Neomechanisation &amp; Autonomisation</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#hayeks-great-wall" target="_blank" rel="noopener">Hayek’s Great Wall</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#ship-of-theseus-of-the-state" target="_blank" rel="noopener">The Ship of Theseus of the State</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-wizarding-away-of-the-state" target="_blank" rel="noopener">The Wizarding Away of the State</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-silicon-cage" target="_blank" rel="noopener">The Silicon Cage</a></li>
-                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#demons-of-surveillance-capitalism" target="_blank" rel="noopener">The Demons of Surveillance Capitalism</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-techno-onto-logical" target="_blank" rel="noopener">Techno-Onto-Logical</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#complex-adaptive-agency" target="_blank" rel="noopener">Any Sufficiently Complex and Adaptive System Is Indistinguishable from Intelligent Agency</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#megamechanical-turk" target="_blank" rel="noopener">Megamechanical Turk</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#computational-mechanism" target="_blank" rel="noopener">Computational Mechanism</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-twin-neural-problem" target="_blank" rel="noopener">The Twin Neural Problem</a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#philosophical-zombie-apocalypse" target="_blank" rel="noopener">The Philosophical Zombie Apocalypse</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#endgame-capitalism-and-exterminism" target="_blank" rel="noopener"><span class="ct">Endgame Capitalism</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#agi-as-victory-condition-of-class-warfare" target="_blank" rel="noopener"><span class="ct">AGI as the Victory Condition of Class Warfare</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#neomechanisation-and-autonomisation" target="_blank" rel="noopener"><span class="ct">Neomechanisation &amp; Autonomisation</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#hayeks-great-wall" target="_blank" rel="noopener"><span class="ct">Hayek’s Great Wall</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#ship-of-theseus-of-the-state" target="_blank" rel="noopener"><span class="ct">The Ship of Theseus of the State</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-wizarding-away-of-the-state" target="_blank" rel="noopener"><span class="ct">The Wizarding Away of the State</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-silicon-cage" target="_blank" rel="noopener"><span class="ct">The Silicon Cage</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#demons-of-surveillance-capitalism" target="_blank" rel="noopener"><span class="ct">The Demons of Surveillance Capitalism</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-techno-onto-logical" target="_blank" rel="noopener"><span class="ct">Techno-Onto-Logical</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#complex-adaptive-agency" target="_blank" rel="noopener"><span class="ct">Any Sufficiently Complex and Adaptive System Is Indistinguishable from Intelligent Agency</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#megamechanical-turk" target="_blank" rel="noopener"><span class="ct">Megamechanical Turk</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#computational-mechanism" target="_blank" rel="noopener"><span class="ct">Computational Mechanism</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-twin-neural-problem" target="_blank" rel="noopener"><span class="ct">The Twin Neural Problem</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#philosophical-zombie-apocalypse" target="_blank" rel="noopener"><span class="ct">The Philosophical Zombie Apocalypse</span><span class="ar" aria-hidden="true">↗</span></a></li>
                         </ul>
                     </div>
                 </div>
