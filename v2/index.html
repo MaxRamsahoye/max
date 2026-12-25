@@ -31,13 +31,13 @@
         a { color: inherit; text-decoration: none; }
 
         /* Two full screens; the ring's centre sits exactly on the line between them */
-        .page { position: relative; height: 200vh; height: 200svh; overflow: hidden; }
+        .page { position: relative; height: 300vh; height: 300svh; overflow: hidden; }
         .screen { position: relative; z-index: 2; height: 100vh; height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
 
         /* The v.1 ring, scaled up: wide enough to arch across a landscape screen, tall enough to dome over a phone */
         /* Its width always spans the screen, so on screen one the arch ends in the bottom-left and bottom-right corners;
            a circle where the screen allows, a taller oval on phones and a flatter one on very wide screens */
-        .ring-wrap { --rx: 50vw; --ry: 85vh; position: absolute; left: 0; top: 50%; width: 100vw; height: calc(var(--ry) * 2); margin-top: calc(var(--ry) * -1); z-index: 1; pointer-events: none; }
+        .ring-wrap { --rx: 50vw; --ry: 85vh; position: absolute; left: 0; top: 100vh; top: 100svh; width: 100vw; height: calc(var(--ry) * 2); margin-top: calc(var(--ry) * -1); z-index: 1; pointer-events: none; }
         .ring { position: absolute; inset: 0; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
         .node { position: absolute; top: 0; left: 0; margin: -4px 0 0 -4px; will-change: transform; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
 
@@ -79,6 +79,18 @@
         .corner.right { right: 24px; }
         .version { color: var(--text-muted); transition: color 0.3s ease; }
         .version:hover { color: var(--text-main); }
+
+        /* Screen three: four overlapping circles, one dot travelling round their outline; the circles and text are placed by script */
+        .screen-three { padding: 0; }
+        .venn { position: absolute; inset: 0; }
+        .venn-circle { position: absolute; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; pointer-events: none; transition: border-color 0.4s ease; }
+        .venn-dot { position: absolute; top: 0; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background-color: var(--accent-color); pointer-events: none; will-change: transform; transition: background-color 0.4s ease; }
+        .venn-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--text-main); transform: translate(-50%, -50%); }
+        .venn-item .title { font-size: var(--vt, 1.5rem); line-height: 1.15; }
+        .venn-item .subtitle { font-size: var(--vs, 1rem); line-height: 1.35; font-style: italic; color: var(--text-muted); text-wrap: pretty; }
+        .venn-item .url { font-size: var(--vu, 0.85rem); line-height: 1.3; color: var(--text-muted); overflow-wrap: normal; word-break: keep-all; border-bottom: 1px solid transparent; transition: color 0.3s ease, border-color 0.3s ease; }
+        .venn-item:hover .url, .venn-item:focus-visible .url { color: var(--text-main); border-bottom-color: var(--text-main); }
+        .venn-item:focus-visible { outline: none; }
 
         /* The ring's annotation: shown beside the pointer while it is on the ring's line, in v.1's tooltip style */
         .ring-note { position: fixed; top: 0; left: 0; z-index: 9999990; pointer-events: none; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-style: italic; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; }
@@ -134,6 +146,14 @@
                 <p class="last">Across my writings, I principally draw on philosophy &ndash; and its method of <em>conceptual engineering</em> &ndash; to architect novel frames for understanding the world in the age of AI.</p>
             </div>
         </section>
+
+        <section class="screen screen-three" aria-label="Mediums and works">
+            <div class="venn" aria-hidden="true"><div class="venn-circle"></div><div class="venn-circle"></div><div class="venn-circle"></div><div class="venn-circle"></div><div class="venn-dot"></div></div>
+            <a class="venn-item" href="https://globalmaximum.substack.com/" target="_blank"><span class="title">Global Maxima</span><span class="subtitle">para-academic blog on civilisation, AI and the metacrisis</span><span class="url">globalmaximum.substack.com</span></a>
+            <a class="venn-item" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank"><span class="title">The Civilisational Papers</span><span class="subtitle">research papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition</span><span class="url">maxramsahoye.github.io/<wbr>civilisational.papers</span></a>
+            <a class="venn-item" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank"><span class="title">The Civilisational Map</span><span class="subtitle">a conceptual adaptive system (wiki)</span><span class="url">maxramsahoye.github.io/<wbr>civilisationtheory.map</span></a>
+            <a class="venn-item" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank"><span class="title">The Metacrisis Defined</span><span class="subtitle">a repository of definitions from the theorists who have employed the term</span><span class="url">maxramsahoye.github.io/<wbr>themetacrisis.defined</span></a>
+        </section>
     </main>
 
     <script>
@@ -183,7 +203,7 @@
             });
         });
 
-        // The arrow (and Enter) moves to screen two; Enter on screen two goes back up
+        // The arrow moves to screen two; Enter moves on a screen at a time, and from the last back to the top
         const downBtn = document.getElementById('down');
         const toScreen = (n) => window.scrollTo({ top: n * window.innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         downBtn.addEventListener('click', () => toScreen(1));
@@ -191,19 +211,19 @@
             if (e.key !== 'Enter' || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
             if (e.target.closest('a, button, input, textarea, select, [contenteditable]')) return;   // Enter keeps its usual job on a focused link or button
             e.preventDefault();
-            const onFirst = window.scrollY < window.innerHeight / 2;
-            if (onFirst) {
+            const at = Math.round(window.scrollY / window.innerHeight);
+            if (at === 0) {
                 downBtn.classList.add('key-pressed');
                 setTimeout(() => downBtn.classList.remove('key-pressed'), 500);
             }
             if (typeof playClickSound === 'function') playClickSound();
-            toScreen(onFirst ? 1 : 0);
+            toScreen((at + 1) % 3);
         });
 
         // The custom cursor, as on v.1: the dot follows at once, the ring trails it; over a link, a button or the ring's line it swells
         const cursorDot = document.querySelector('.cursor-dot'), cursorOutline = document.querySelector('.cursor-outline');
-        let overClickable = false, nearRing = false;
-        const syncHover = () => document.body.classList.toggle('cursor-hover', overClickable || nearRing);
+        let overClickable = false, nearRing = false, nearVenn = false;
+        const syncHover = () => document.body.classList.toggle('cursor-hover', overClickable || nearRing || nearVenn);
         window.addEventListener('mousemove', (e) => {
             const at = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
             cursorDot.style.transform = at;
@@ -239,6 +259,83 @@
                 ringNote.style.transform = `translate(${Math.max(12, x)}px, ${Math.max(12, y)}px)`;
             }
         }, { passive: true });
+
+        // --- Screen three: four overlapping circles, and one dot travelling round the outline of all four ---
+        // Wide screens: a 2x2 cluster (a four-leaf clover). Portrait screens: a column of four.
+        // The dot runs along each circle's outer arc and changes circle where two lines cross, so it never jumps.
+        (function () {
+            const screen = document.querySelector('.screen-three');
+            const circles = [...screen.querySelectorAll('.venn-circle')], dot = screen.querySelector('.venn-dot');
+            const items = [...screen.querySelectorAll('.venn-item')];
+            const still = matchMedia('(prefers-reduced-motion: reduce)');
+            let path = [], total = 0, travelled = 0, last = 0, speed = 1, C = [], R = 0;
+
+            function crossing(a, b, side) {   // where two equal circles' lines cross: side +1 or -1 picks which of the two points
+                const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+                const h = Math.sqrt(Math.max(0, R * R - (len / 2) ** 2));
+                return { x: mx - dy / len * h * side, y: my + dx / len * h * side };
+            }
+            function arc(c, from, to, others) {   // the arc of circle c from one crossing to the next that stays outside the other circles
+                const a0 = Math.atan2(from.y - c.y, from.x - c.x), a1 = Math.atan2(to.y - c.y, to.x - c.x);
+                const tau = 2 * Math.PI, cw = ((a1 - a0) % tau + tau) % tau, ccw = cw - tau;
+                for (const sweep of [cw, ccw]) {
+                    const mid = a0 + sweep / 2, px = c.x + R * Math.cos(mid), py = c.y + R * Math.sin(mid);
+                    if (others.every(o => Math.hypot(px - o.x, py - o.y) > R)) return { c, a0, sweep, len: Math.abs(sweep) * R };
+                }
+                return { c, a0, sweep: cw, len: cw * R };
+            }
+            function layout() {
+                const W = screen.clientWidth, H = screen.clientHeight, wide = W / H > 1;
+                if (wide) {   // 2x2: circles of radius R, centres 2d apart, so all four share the middle
+                    const S = Math.min(W * 0.92, H * 0.94);
+                    R = S * 0.3; const d = S * 0.2, cx = W / 2, cy = H / 2;
+                    C = [{ x: cx - d, y: cy - d }, { x: cx + d, y: cy - d }, { x: cx + d, y: cy + d }, { x: cx - d, y: cy + d }];
+                    const V = [crossing(C[0], C[1], 1), crossing(C[1], C[2], 1), crossing(C[2], C[3], 1), crossing(C[3], C[0], 1)];
+                    path = [arc(C[1], V[0], V[1], [C[0], C[2], C[3]]), arc(C[2], V[1], V[2], [C[0], C[1], C[3]]), arc(C[3], V[2], V[3], [C[0], C[1], C[2]]), arc(C[0], V[3], V[0], [C[1], C[2], C[3]])];
+                    // each item sits in its circle's outer part, clear of the overlaps; read left to right, top row then bottom
+                    const out = [[-1, -1], [1, -1], [1, 1], [-1, 1]], seat = [0, 1, 3, 2];
+                    items.forEach((it, k) => { const i = seat[k]; it.style.left = (C[i].x + out[i][0] * R * 0.3) + 'px'; it.style.top = (C[i].y + out[i][1] * R * 0.3) + 'px'; it.style.width = (R * 0.98) + 'px'; });
+                    screen.style.setProperty('--vt', Math.max(1.1, Math.min(1.6, R / 150)) + 'rem');
+                    screen.style.setProperty('--vs', Math.max(0.82, Math.min(1.05, R / 230)) + 'rem');
+                    screen.style.setProperty('--vu', Math.max(0.74, Math.min(0.88, R / 270)) + 'rem');
+                } else {   // a column: each circle overlaps the next by a third of its height
+                    const step = 1.68;
+                    R = Math.min(W * 0.44, H * 0.95 / (2 + 3 * step)); const cx = W / 2, top = (H - R * (2 + 3 * step)) / 2 + R;
+                    C = [0, 1, 2, 3].map(i => ({ x: cx, y: top + i * step * R }));
+                    const right = [crossing(C[0], C[1], -1), crossing(C[1], C[2], -1), crossing(C[2], C[3], -1)], left = [crossing(C[0], C[1], 1), crossing(C[1], C[2], 1), crossing(C[2], C[3], 1)];
+                    const not = (i) => C.filter((_, j) => j !== i);
+                    path = [arc(C[1], right[0], right[1], not(1)), arc(C[2], right[1], right[2], not(2)), arc(C[3], right[2], left[2], not(3)), arc(C[2], left[2], left[1], not(2)), arc(C[1], left[1], left[0], not(1)), arc(C[0], left[0], right[0], not(0))];
+                    const small = H < 720;   // short phones get slightly smaller, narrower text
+                    items.forEach((it, i) => { it.style.left = C[i].x + 'px'; it.style.top = C[i].y + 'px'; it.style.width = (R * (small ? 1.66 : 1.72)) + 'px'; });
+                    screen.style.setProperty('--vt', small ? '0.98rem' : '1.05rem'); screen.style.setProperty('--vs', small ? '0.72rem' : '0.78rem'); screen.style.setProperty('--vu', small ? '0.66rem' : '0.7rem');
+                }
+                circles.forEach((el, i) => { Object.assign(el.style, { left: (C[i].x - R) + 'px', top: (C[i].y - R) + 'px', width: 2 * R + 'px', height: 2 * R + 'px' }); });
+                total = path.reduce((sum, p) => sum + p.len, 0);
+            }
+            function place() {
+                let t = ((travelled % total) + total) % total;
+                for (const p of path) {
+                    if (t <= p.len) { const a = p.a0 + p.sweep * (t / p.len); dot.style.transform = `translate(${p.c.x + R * Math.cos(a)}px, ${p.c.y + R * Math.sin(a)}px)`; return; }
+                    t -= p.len;
+                }
+            }
+            function tick(now) {   // once round the whole outline every 50 seconds, three times as fast while the pointer is on a line
+                if (last && !still.matches) travelled += (now - last) / 1000 * total / 50 * speed;
+                last = now;
+                place();
+                requestAnimationFrame(tick);
+            }
+            layout();
+            travelled = total * 0.08;
+            requestAnimationFrame(tick);
+            let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 100); });
+            document.addEventListener('pointermove', (e) => {
+                const box = screen.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+                const near = C.some(c => Math.abs(Math.hypot(x - c.x, y - c.y) - R) < 16);
+                speed = near ? 3 : 1;
+                if (near !== nearVenn) { nearVenn = near; syncHover(); }
+            }, { passive: true });
+        })();
     </script>
     <script src="../piano.js"></script>
     <script src="../sound.js"></script>
