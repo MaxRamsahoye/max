@@ -15,10 +15,10 @@
         @font-face { font-family: 'ET Bembo'; src: url('../fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
 
         /* After The Civilisational Papers: ET Bembo for reading, Inter for headings, IBM Plex Sans for small capitals */
-        :root { --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --caps: 'IBM Plex Sans', system-ui, sans-serif; --wrap: min(1180px, 100vw - 80px); }
+        :root { --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --caps: 'IBM Plex Sans', system-ui, sans-serif; --wrap: min(1180px, 100vw - 180px); }
 
         /* Two themes, black (the default) and white; the bands follow the Papers site's own colours for each */
-        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; --border-color: #222222; --band: #141414; --band-deep: #1a1a1a; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
+        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; --border-color: #222222; --band: #000000; --band-deep: #0e0e0e; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
         body.theme-pure-white { --bg-color: #ffffff; --text-main: #000000; --text-muted: #555555; --accent-color: #000000; --border-color: #eeeeee; --band: #eef4fb; --band-deep: #e3ecf7; --cursor-dot: #000000; --cursor-outline: rgba(0, 0, 0, 0.5); --cursor-hover: rgba(0, 0, 0, 0.08); }
 
         html { scroll-snap-type: y mandatory; scrollbar-width: none; font-synthesis: none; }
@@ -33,6 +33,7 @@
         .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--cursor-outline); transition: width 0.2s ease-out, height 0.2s ease-out, margin 0.2s ease-out, background-color 0.2s ease-out, border-color 0.4s ease; }
         .cursor-hover .cursor-outline { width: 60px; height: 60px; background-color: var(--cursor-hover); border-color: transparent; }
         body.ui-light { --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
+        body.ui-light.over-white { --cursor-dot: #000000; --cursor-outline: rgba(0, 0, 0, 0.5); --cursor-hover: rgba(0, 0, 0, 0.08); }
 
         /* The topography, always on: full strength in the margins, softer behind the text */
         #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -46,14 +47,15 @@
         .screen { position: relative; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; }
 
         /* Screen one */
-        .screen-one { z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px 6vh; }
+        .screen-one { z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
         h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
         .sub { margin: 30px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-style: italic; }
-        .down-wrap { position: absolute; bottom: 4vh; left: 50%; margin-left: -22.5px; animation: bob 2.4s ease-in-out infinite; }
-        .down { width: 45px; height: 45px; padding: 0; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--accent-color); display: flex; justify-content: center; align-items: center; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
-        .down:hover, .down:focus-visible, .down.key-pressed { background-color: var(--accent-color); color: var(--bg-color); border-color: var(--accent-color); outline: none; }
-        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-        @media (prefers-reduced-motion: reduce) { .down-wrap { animation: none; } }
+        /* The way down, as on The Civilisational Papers: an outlined arrowhead under the heading, nudging down now and then */
+        .down { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 52px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.3s ease; }
+        .down svg { width: 32px; height: 32px; animation: arrow-nudge 2.4s ease-in-out infinite; }
+        .down:hover, .down:focus-visible, .down.key-pressed { opacity: 0.6; outline: none; }
+        @keyframes arrow-nudge { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(6px); } }
+        @media (prefers-reduced-motion: reduce) { .down svg { animation: none; } }
 
         /* Screen two: the Papers site's bands, a pale band and a deeper one under it */
         .screen-two { z-index: 2; display: flex; flex-direction: column; }
@@ -80,11 +82,12 @@
         .quad { position: relative; display: flex; align-items: center; min-width: 0; min-height: 0; overflow: hidden; color: #f3efe6; }
         /* the panel's colour sits under the topography, so the contour lines show over it, as on the Companion page */
         .quad::before { content: ''; position: absolute; inset: 0; z-index: -1; background-color: var(--q); }
-        .q1 { --q: #1e1433; } .q2 { --q: #0a2d1b; } .q3 { --q: #161e38; } .q4 { --q: #141414; }
+        .q1 { --q: #c2410c; } .q2 { --q: #ffffff; color: #111111; } .q3 { --q: #0d1330; } .q4 { --q: #000000; }
         .q-in { position: relative; z-index: 2; width: 100%; max-width: 640px; padding: 0 clamp(28px, 4.5vw, 72px); }
         .q-n { margin: 0 0 16px; font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
         .q-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.03; }
         .q-s { margin: 14px 0 0; font-style: italic; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.35; text-wrap: pretty; }
+        .q-d { margin: 14px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; opacity: 0.82; text-wrap: pretty; }
         .q-go { display: inline-block; margin-top: 24px; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; overflow-wrap: anywhere; transition: opacity 0.3s ease; }
         .quad:hover .q-go, .quad:focus-visible .q-go { opacity: 0.7; }
         .quad:focus-visible { outline: none; }
@@ -92,38 +95,42 @@
         /* Phones: the bands' fields in one column; the quadrants stacked as four bands */
         @media (max-width: 760px) {
             .fields { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-            :root { --wrap: calc(100vw - 48px); }
+            :root { --wrap: calc(100vw - 88px); }
+            .wrap { margin-left: 64px; }   /* clear of the icon band on the left edge */
+            .screen-one { padding: 0 16px 0 56px; }
         }
         @media (max-aspect-ratio: 1/1) {
             .screen-three { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
-            .q-in { padding: 0 24px; }
+            .q-in { padding: 0 20px 0 64px; }
             .q-n { margin-bottom: 8px; font-size: 11px; }
             .q-t { font-size: clamp(24px, 7vw, 34px); }
             .q-s { margin-top: 6px; font-size: 15px; }
+            .q-d { margin-top: 6px; font-size: 13.5px; line-height: 1.38; }
+            .q-d br { display: none; }
             .q-go { margin-top: 10px; font-size: 10.5px; }
-            .q1 { padding-top: 44px; } .q4 { padding-bottom: 40px; }   /* clear of the corner icons and the version links */
+            .q1 { padding-top: 40px; }   /* clear of the theme button */
         }
 
-        /* Corners: icon bar top left, theme top right, versions bottom left */
+        @media (max-aspect-ratio: 1/1) and (max-height: 720px) {   /* short phones */
+            .q-n { margin-bottom: 4px; } .q-t { font-size: 23px; } .q-s { font-size: 13.5px; } .q-d { font-size: 12.5px; } .q-go { margin-top: 6px; }
+        }
+
+        /* The theme button top right */
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         .corner.top { top: 22px; }
         .corner.bottom { bottom: 20px; }
         .corner.left { left: 24px; }
         .corner.right { right: 24px; }
-        .version { display: flex; gap: 14px; color: var(--text-muted); }
-        .version a { transition: color 0.3s ease; }
-        .version a:hover { color: var(--text-main); }
-        .social-bar { display: flex; align-items: center; gap: 14px; }
+        /* The icon bar as a short vertical band on the left edge, in the bands' colour */
+        .side-band { position: fixed; z-index: 5; left: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 13px 20px 12px; background-color: var(--band-deep); border-radius: 0 6px 6px 0; transition: background-color 0.4s ease; }
         .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; transition: opacity 0.3s ease, color 0.4s ease; }
         .social-icon-link:hover, .social-icon-link:focus-visible { opacity: 1; color: var(--accent-color); outline: none; }
         .social-icon-link svg { width: 18px; height: 18px; }
         .copy-email-btn { position: relative; background: none; border: none; padding: 0; font: inherit; }
-        .copy-email-tooltip { position: absolute; top: 100%; left: 0; margin-top: 12px; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transform: translateY(-5px); transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; pointer-events: none; }
-        .copy-email-btn:hover .copy-email-tooltip, .copy-email-btn:focus-visible .copy-email-tooltip, .copy-email-btn.copied .copy-email-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+        .copy-email-tooltip { position: absolute; top: 50%; left: 100%; margin-left: 22px; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-5px, -50%); transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; pointer-events: none; }
+        .copy-email-btn:hover .copy-email-tooltip, .copy-email-btn:focus-visible .copy-email-tooltip, .copy-email-btn.copied .copy-email-tooltip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
         .theme-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.5); background-color: #000000; padding: 0; transition: transform 0.3s ease, background-color 0.4s ease; }
         .theme-btn:hover { transform: scale(1.15); }
-        /* over the dark quadrants the corners turn light, in either theme */
-        body.ui-light .social-icon-link, body.ui-light .version, body.ui-light .version a:hover { color: #f3efe6; }
     </style>
 </head>
 <body class="theme-pure-black">
@@ -131,7 +138,7 @@
     <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
 
-    <div class="corner top left social-bar">
+    <div class="side-band social-bar">
         <button type="button" class="social-icon-link copy-email-btn" data-email="maxjosephholly@outlook.com" aria-label="Copy email address (maxjosephholly@outlook.com)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             <span class="copy-email-tooltip" aria-live="polite">click to copy email</span>
@@ -144,13 +151,12 @@
         </a>
     </div>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
-    <nav class="corner bottom left version" aria-label="Other versions"><a href="../">v.1</a><a href="../v2/">v.2</a></nav>
 
     <main class="page">
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
             <p class="sub">Civilisation Theory</p>
-            <div class="down-wrap"><button class="down" id="down" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 6 L8 10.5 L12.5 6"/></svg></button></div>
+            <button class="down" id="down" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
 
         <section class="screen screen-two" aria-labelledby="about-h">
@@ -173,8 +179,8 @@
         <section class="screen screen-three" aria-label="Mediums and works">
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t">The Civilisational Papers</h2><p class="q-s">Research papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system (wiki).</p><span class="q-go">civilisationtheory.map <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A repository of definitions from the theorists who have employed the term.</p><span class="q-go">themetacrisis.defined <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept <br>– classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
         </section>
     </main>
 
@@ -255,7 +261,10 @@
             cursorDot.style.transform = at;
             cursorOutline.animate({ transform: at }, { duration: 500, fill: 'forwards' });
         });
-        document.addEventListener('mouseover', (e) => document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button')));
+        document.addEventListener('mouseover', (e) => {
+            document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button'));
+            document.body.classList.toggle('over-white', !!e.target.closest('.q2'));
+        });
         document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     </script>
     <script src="../topo.js"></script>
