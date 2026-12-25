@@ -61,24 +61,22 @@
         /* Screen two: the Papers site's bands, a pale band and a deeper one under it */
         .screen-two { z-index: 2; display: flex; flex-direction: column; }
         .band { background-color: var(--band); transition: background-color 0.4s ease; }
-        .band-main { flex: 0 0 auto; display: flex; align-items: center; padding: clamp(28px, 4vh, 112px) 0 clamp(24px, 3.4vh, 88px); }
-        .band-deep { flex: 1 0 auto; background-color: var(--band-deep); padding: clamp(24px, 4.4vh, 64px) 0; }
+        .band-main { flex: 0 0 auto; display: flex; align-items: center; padding: clamp(40px, 6vh, 120px) 0 clamp(36px, 5.2vh, 104px); }
+        .band-deep { flex: 1 0 auto; background-color: var(--band-deep); padding: clamp(36px, 6vh, 88px) 0; }
         .wrap { width: var(--wrap); margin: 0 auto; }
-        .band-name { margin: 0 0 clamp(10px, 1.6vh, 22px); font-family: var(--sans); font-size: clamp(15px, 1.2vw, 17px); font-weight: 400; }
+        .band-name { margin: 0 0 clamp(18px, 2.8vh, 36px); font-family: var(--sans); font-size: clamp(52px, min(6.4vw, 9vh), 112px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .band-h { margin: 0; max-width: 1000px; font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(24px, min(2.9vw, 4.2vh), 40px); line-height: 1.12; text-wrap: balance; }
-        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; row-gap: clamp(18px, 3vh, 52px); margin-top: clamp(20px, 3.6vh, 64px); }
-        .label { margin: 0 0 clamp(6px, 1.1vh, 10px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 88px; row-gap: clamp(28px, 4.4vh, 68px); margin-top: clamp(30px, 5vh, 84px); }
+        .label { margin: 0 0 clamp(10px, 1.6vh, 16px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .field-t { margin: 0; font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(18px, min(1.9vw, 2.8vh), 26px); line-height: 1.15; }
-        .field-d { margin: clamp(6px, 1.1vh, 10px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
-        .concepts { margin-top: clamp(14px, 2.2vh, 40px); }
-        .concept-list { columns: 3; column-gap: 40px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.3; }
+        .field-d { margin: clamp(9px, 1.5vh, 14px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
+        .concepts { margin-top: clamp(26px, 3.8vh, 56px); }
+        .concept-list { columns: 3; column-gap: 52px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.3; }
         .concept-list li { break-inside: avoid; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-        .concept-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: clamp(5px, 1vh, 9px) 0; outline: none; }
+        .concept-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: clamp(7px, 1.25vh, 12px) 0; outline: none; }
         .concept-list .ar { flex: none; opacity: 0.45; transition: opacity 0.3s ease, transform 0.3s ease; }
         .concept-list a:hover .ar, .concept-list a:focus-visible .ar { opacity: 1; transform: translate(2px, -2px); }
         .concept-list a:hover .ct, .concept-list a:focus-visible .ct { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-        @media (max-height: 1000px) { .concept-list a { padding: clamp(3px, 0.55vh, 9px) 0; } .concept-list { font-size: clamp(14px, 1vw, 15px); } }
-        @media (min-width: 761px) and (max-height: 1000px) { .band-main { padding: clamp(20px, 2.6vh, 112px) 0 clamp(16px, 2.2vh, 88px); } .band-deep { padding: clamp(22px, 3.4vh, 64px) 0 clamp(12px, 1.6vh, 40px); } .concepts { margin-top: clamp(10px, 1.6vh, 40px); } }
         @media (max-width: 1100px) { .concept-list { columns: 2; } }
         @media (max-width: 640px) { .concept-list { columns: 1; } }
         .close { margin: 0; max-width: 820px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; text-wrap: pretty; }
@@ -223,7 +221,7 @@
         <section class="screen screen-two" aria-labelledby="about-h">
             <div class="band band-main">
                 <div class="wrap">
-                    <p class="band-name reveal" style="--i: 0">Max Ramsahoye</p>
+                    <p class="band-name reveal" style="--i: 0">Max</p>
                     <h2 class="band-h reveal" id="about-h" style="--i: 1">I am an interdisciplinary theorist oriented towards <em>Civilisation</em>: its current condition, macro-history, and long-term future.</h2>
                     <div class="fields">
                         <article class="reveal" style="--i: 2"><p class="label">Mechanics</p><h3 class="field-t">Civilisational Mechanics</h3><p class="field-d">A diagnostic account (etiology) of how the <em>generative dynamics</em> of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p></article>
@@ -237,7 +235,7 @@
                 <div class="wrap">
                     <p class="close reveal" style="--i: 6">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for understanding the world in the age of AI.</p>
                     <div class="concepts reveal" style="--i: 7">
-                        <p class="label">Concepts: Critical Philosophy of Political Economy</p>
+                        <p class="label"><span class="concept-count">14</span> Concepts: Critical Philosophy of Political Economy</p>
                         <ul class="concept-list">
                         <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#endgame-capitalism-and-exterminism" target="_blank" rel="noopener"><span class="ct">Endgame Capitalism</span><span class="ar" aria-hidden="true">↗</span></a></li>
                         <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#agi-as-victory-condition-of-class-warfare" target="_blank" rel="noopener"><span class="ct">AGI as the Victory Condition of Class Warfare</span><span class="ar" aria-hidden="true">↗</span></a></li>
@@ -249,11 +247,12 @@
                         <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#demons-of-surveillance-capitalism" target="_blank" rel="noopener"><span class="ct">The Demons of Surveillance Capitalism</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-techno-onto-logical" target="_blank" rel="noopener"><span class="ct">Techno-Onto-Logical</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#complex-adaptive-agency" target="_blank" rel="noopener"><span class="ct">Any Sufficiently Complex and Adaptive System Is Indistinguishable from Intelligent Agency</span><span class="ar" aria-hidden="true">↗</span></a></li>
-                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#megamechanical-turk" target="_blank" rel="noopener"><span class="ct">Megamechanical Turk</span><span class="ar" aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#mturkification" target="_blank" rel="noopener"><span class="ct">MTurkification</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#computational-mechanism" target="_blank" rel="noopener"><span class="ct">Computational Mechanism</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-twin-neural-problem" target="_blank" rel="noopener"><span class="ct">The Twin Neural Problem</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#philosophical-zombie-apocalypse" target="_blank" rel="noopener"><span class="ct">The Philosophical Zombie Apocalypse</span><span class="ar" aria-hidden="true">↗</span></a></li>
                         </ul>
+                        <script>(function () { var c = document.querySelector('.concept-count'); if (c) c.textContent = document.querySelectorAll('.concept-list li').length; })();</script>
                     </div>
                 </div>
             </div>
