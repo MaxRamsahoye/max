@@ -19,7 +19,7 @@
         :root { --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --caps: 'IBM Plex Sans', system-ui, sans-serif; --wrap: min(1180px, 100vw - 180px); }
 
         /* Two themes, black (the default) and white; the bands follow the Papers site's own colours for each */
-        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; --border-color: #222222; --band: #000000; --band-deep: #0e0e0e; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
+        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; --border-color: #222222; --band: #000000; --band-deep: #12161d; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
         body.theme-pure-white { --bg-color: #ffffff; --text-main: #000000; --text-muted: #555555; --accent-color: #000000; --border-color: #eeeeee; --band: #eef4fb; --band-deep: #e3ecf7; --cursor-dot: #000000; --cursor-outline: rgba(0, 0, 0, 0.5); --cursor-hover: rgba(0, 0, 0, 0.08); }
 
         html { scroll-snap-type: y mandatory; scrollbar-width: none; font-synthesis: none; }
@@ -74,7 +74,7 @@
         .concept-list { columns: 3; column-gap: 52px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.3; }
         .concept-list li { break-inside: avoid; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
         .concept-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: clamp(7px, 1.25vh, 12px) 0; outline: none; }
-        .concept-list .ar { flex: none; opacity: 0.45; transition: opacity 0.3s ease, transform 0.3s ease; }
+        .concept-list .ar { flex: none; color: #ea580c; opacity: 0.85; transition: opacity 0.3s ease, transform 0.3s ease; }
         .concept-list a:hover .ar, .concept-list a:focus-visible .ar { opacity: 1; transform: translate(2px, -2px); }
         .concept-list a:hover .ct, .concept-list a:focus-visible .ct { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
         @media (max-width: 1100px) { .concept-list { columns: 2; } }
