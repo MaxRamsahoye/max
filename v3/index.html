@@ -6,6 +6,7 @@
     <title>Max Ramsahoye</title>
     <meta name="description" content="Max Ramsahoye: Civilisation Theory.">
     <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 fill=%22%23ffffff%22>M</text></svg>">
+    <script>document.documentElement.classList.add('anim');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
@@ -133,6 +134,23 @@
         body.ui-light #progress-bar-track { background-color: rgba(243, 239, 230, 0.18); }
         body.ui-light #progress-bar { background-color: #f3efe6; }
 
+        /* Loading screen, as on v.1: four dominoes, the middle two tipping apart */
+        #loader { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: center; background-color: var(--bg-color); transition: opacity 0.8s ease, visibility 0.8s ease; }
+        #loader.gone { opacity: 0; visibility: hidden; }
+        .domino-wrapper { position: relative; width: 60px; height: 50px; transform: scale(1.5); }
+        .domino { position: absolute; bottom: 0; width: 10px; height: 50px; border-radius: 2px; background-color: var(--accent-color); transform-origin: bottom center; }
+        .d1 { left: 0; } .d2 { left: 20px; animation: fallLeft 0.5s 0.4s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d3 { left: 30px; animation: fallRight 0.5s 0.6s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d4 { left: 50px; }
+        @keyframes fallLeft { to { transform: rotate(-22.5deg); } }
+        @keyframes fallRight { to { transform: rotate(22.5deg); } }
+        body.loading { overflow: hidden; }
+        body.loading .side-band, body.loading .corner { opacity: 0; }
+        .side-band, .corner { transition: opacity 0.8s ease, background-color 0.4s ease; }
+
+        /* The bands' text rises into place, one piece after another, as screen two arrives */
+        html.anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+        html.anim .in .reveal { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
+
         /* The theme button top right */
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         .corner.top { top: 22px; }
@@ -151,7 +169,8 @@
         .theme-btn:hover { transform: scale(1.15); }
     </style>
 </head>
-<body class="theme-pure-black">
+<body class="theme-pure-black loading">
+    <div id="loader" aria-hidden="true"><div class="domino-wrapper"><div class="domino d1"></div><div class="domino d2"></div><div class="domino d3"></div><div class="domino d4"></div></div></div>
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
@@ -181,18 +200,18 @@
         <section class="screen screen-two" aria-labelledby="about-h">
             <div class="band band-main">
                 <div class="wrap">
-                    <p class="band-name">Max Ramsahoye</p>
-                    <h2 class="band-h" id="about-h">I am an interdisciplinary theorist oriented towards <em>Civilisation</em>: its current condition, macro-history, and long-term future.</h2>
+                    <p class="band-name reveal" style="--i: 0">Max Ramsahoye</p>
+                    <h2 class="band-h reveal" id="about-h" style="--i: 1">I am an interdisciplinary theorist oriented towards <em>Civilisation</em>: its current condition, macro-history, and long-term future.</h2>
                     <div class="fields">
-                        <article><p class="label">Mechanics</p><h3 class="field-t">Civilisational Mechanics</h3><p class="field-d">A diagnostic account (etiology) of how the <em>generative dynamics</em> of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p></article>
-                        <article><p class="label">Design</p><h3 class="field-t">Civilisation Design</h3><p class="field-d"><em>Blue skies social science</em> to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</p></article>
-                        <article><p class="label">Transition</p><h3 class="field-t">Civilisational Transition</h3><p class="field-d">Theory of systems change (macrostrategy) to move from the current system to a <em>viable life-world-system</em>, factoring counter-reactions, co-optation and catastrophic risk.</p></article>
-                        <article><p class="label">Alignment</p><h3 class="field-t">Civilisation Alignment</h3><p class="field-d">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</p></article>
+                        <article class="reveal" style="--i: 2"><p class="label">Mechanics</p><h3 class="field-t">Civilisational Mechanics</h3><p class="field-d">A diagnostic account (etiology) of how the <em>generative dynamics</em> of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p></article>
+                        <article class="reveal" style="--i: 3"><p class="label">Design</p><h3 class="field-t">Civilisation Design</h3><p class="field-d"><em>Blue skies social science</em> to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</p></article>
+                        <article class="reveal" style="--i: 4"><p class="label">Transition</p><h3 class="field-t">Civilisational Transition</h3><p class="field-d">Theory of systems change (macrostrategy) to move from the current system to a <em>viable life-world-system</em>, factoring counter-reactions, co-optation and catastrophic risk.</p></article>
+                        <article class="reveal" style="--i: 5"><p class="label">Alignment</p><h3 class="field-t">Civilisation Alignment</h3><p class="field-d">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</p></article>
                     </div>
                 </div>
             </div>
             <div class="band band-deep">
-                <div class="wrap"><p class="close">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for understanding the world in the age of AI.</p></div>
+                <div class="wrap"><p class="close reveal" style="--i: 6">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for understanding the world in the age of AI.</p></div>
             </div>
         </section>
 
@@ -280,6 +299,21 @@
         }, { threshold: [0, 0.5, 1] }).observe(quads);
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
+
+        // The loading screen leaves once the page has loaded (and the dominoes have fallen), or after 4 seconds at most
+        function removeLoader() {
+            const loader = document.getElementById('loader');
+            if (!loader || !document.body.classList.contains('loading')) return;
+            loader.classList.add('gone');
+            document.body.classList.remove('loading');
+            setTimeout(() => loader.remove(), 800);
+        }
+        window.addEventListener('load', () => setTimeout(removeLoader, 1400));
+        setTimeout(removeLoader, 4000);
+
+        // Each band's text comes in when the band is on screen
+        const bandSeen = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); bandSeen.unobserve(en.target); } }), { threshold: 0.25 });
+        document.querySelectorAll('.band').forEach(b => bandSeen.observe(b));
 
         // Scroll progress
         const progressBar = document.getElementById('progress-bar');
