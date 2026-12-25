@@ -85,6 +85,12 @@
         /* the panel's colour sits under the topography, so the contour lines show over it, as on the Companion page */
         .quad::before { content: ''; position: absolute; inset: 0; z-index: -1; background-color: var(--q); }
         .q1 { --q: #c2410c; } .q2 { --q: #ffffff; color: #111111; } .q3 { --q: #0d1330; } .q4 { --q: #000000; }
+        /* on the white panel the contour lines are drawn again in dark ink, from the same moving frame */
+        .q-topo { position: absolute; inset: 0; z-index: 1; pointer-events: none; clip-path: inset(0); }
+        .q-topo canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+            -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 62rem), rgba(0,0,0,.5) calc(50% - 48rem), rgba(0,0,0,.5) calc(50% + 48rem), #000 calc(50% + 62rem));
+            mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 62rem), rgba(0,0,0,.5) calc(50% - 48rem), rgba(0,0,0,.5) calc(50% + 48rem), #000 calc(50% + 62rem)); }
+        @media (max-width: 900px) { .q-topo canvas { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
         .q-in { position: relative; z-index: 2; width: 100%; max-width: 640px; padding: 0 clamp(28px, 4.5vw, 72px); }
         .q-n { margin: 0 0 16px; font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
         .q-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.03; }
@@ -181,7 +187,7 @@
         <section class="screen screen-three" aria-label="Mediums and works">
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept <br>– classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t">The Civilisational Papers</h2><p class="q-s">Research papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t">The Civilisational Papers</h2><p class="q-s">Research papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
         </section>
     </main>

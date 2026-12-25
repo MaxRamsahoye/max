@@ -59,6 +59,20 @@
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // Optional mirrors (canvas[data-topo-mirror], screen-sized like this one): where the page sets light lines on a light
+    // panel, a mirror shows the same frame in dark ink. Light ink is inverted to dark; dark ink needs no mirror.
+    var mirrors = document.querySelectorAll('canvas[data-topo-mirror]');
+    if (mirrors.length) {
+      var ink = ctx.strokeStyle, light = true;
+      if (/^#[0-9a-f]{6}$/i.test(ink)) { var n = parseInt(ink.slice(1), 16); light = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 128; }
+      for (var mi = 0; mi < mirrors.length; mi++) {
+        var mc = mirrors[mi];
+        if (mc.width !== cv.width || mc.height !== cv.height) { mc.width = cv.width; mc.height = cv.height; }
+        var mx = mc.getContext('2d');
+        mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mc.width, mc.height);
+        if (light) { mx.filter = 'invert(1)'; mx.drawImage(cv, 0, 0); mx.filter = 'none'; }
+      }
+    }
   }
   function shove(age){ return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
   function live(){ return !document.hidden; }
