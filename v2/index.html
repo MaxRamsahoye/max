@@ -80,6 +80,10 @@
         .version { color: var(--text-muted); transition: color 0.3s ease; }
         .version:hover { color: var(--text-main); }
 
+        /* The ring's annotation: shown beside the pointer while it is on the ring's line, in v.1's tooltip style */
+        .ring-note { position: fixed; top: 0; left: 0; z-index: 9999990; pointer-events: none; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-style: italic; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; }
+        .ring-note.shown { opacity: 1; }
+
         /* v.1's icon bar: copy email, LinkedIn, Substack */
         .social-bar { display: flex; align-items: center; gap: 14px; }
         .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; text-decoration: none; transition: opacity 0.3s ease, color 0.4s ease; }
@@ -108,6 +112,7 @@
         </a>
     </div>
     <a class="corner bottom left version" href="../">v.1</a>
+    <div class="ring-note" aria-hidden="true">an illustration of celestial mechanics</div>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
 
     <main class="page">
@@ -205,10 +210,10 @@
             cursorOutline.animate({ transform: at }, { duration: 500, fill: 'forwards' });
         });
         document.addEventListener('mouseover', (e) => { overClickable = !!e.target.closest('a, button'); syncHover(); });
-        document.documentElement.addEventListener('mouseleave', () => { overClickable = false; nearRing = false; syncHover(); });
+        document.documentElement.addEventListener('mouseleave', () => { overClickable = false; nearRing = false; syncHover(); document.querySelector('.ring-note').classList.remove('shown'); });
 
         // The dot travels round the ring (circle or oval) once a minute, three times as fast while the pointer is on the line, as on v.1
-        const ringWrap = document.querySelector('.ring-wrap'), node = ringWrap.querySelector('.node');
+        const ringWrap = document.querySelector('.ring-wrap'), node = ringWrap.querySelector('.node'), ringNote = document.querySelector('.ring-note');
         const still = matchMedia('(prefers-reduced-motion: reduce)');
         let angle = 0.35, speed = 1, last = 0;
         function place() {
@@ -227,7 +232,12 @@
             const dx = (e.clientX - box.left - rx) / rx, dy = (e.clientY - box.top - ry) / ry;
             const near = Math.abs(Math.hypot(dx, dy) - 1) * Math.min(rx, ry) < 24;
             speed = near ? 3 : 1;
-            if (near !== nearRing) { nearRing = near; syncHover(); }
+            if (near !== nearRing) { nearRing = near; syncHover(); ringNote.classList.toggle('shown', near); }
+            if (near) {   // beside the pointer, kept on screen
+                const w = ringNote.offsetWidth, h = ringNote.offsetHeight;
+                const x = Math.min(e.clientX + 22, innerWidth - w - 12), y = Math.min(e.clientY + 22, innerHeight - h - 12);
+                ringNote.style.transform = `translate(${Math.max(12, x)}px, ${Math.max(12, y)}px)`;
+            }
         }, { passive: true });
     </script>
     <script src="../piano.js"></script>
