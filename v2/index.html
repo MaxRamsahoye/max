@@ -106,10 +106,18 @@
         #topo canvas { display: block; width: 100%; height: 100%; }
         @media (max-width: 900px) { #topo { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
         body.no-topo #topo { opacity: 0; }
+        /* The three inner orbits: r or the button hides and shows them (the big ring stays) */
+        .ring.inner, .node.inner { transition: opacity 0.5s ease, border-color 0.4s ease, background-color 0.4s ease; }
+        body.no-rings .ring.inner, body.no-rings .node.inner { opacity: 0; }
+        body.no-rings .rings-btn { opacity: 0.35; }
+        body.no-rings .rings-btn:hover { opacity: 0.7; }
         .top-controls { display: flex; align-items: center; gap: 14px; }
         .bg-btn { width: 22px; height: 22px; padding: 0; border: none; background: none; color: var(--text-main); opacity: 0.75; display: flex; align-items: center; justify-content: center; transition: opacity 0.3s ease, color 0.4s ease; }
         .bg-btn:hover, .bg-btn:focus-visible { opacity: 1; outline: none; }
         body.no-topo .bg-btn { opacity: 0.35; }
+        .rings-btn { width: 22px; height: 22px; padding: 0; border: none; background: none; color: var(--text-main); opacity: 0.75; display: flex; align-items: center; justify-content: center; transition: opacity 0.3s ease, color 0.4s ease; }
+        .rings-btn:hover, .rings-btn:focus-visible { opacity: 1; outline: none; }
+        .rings-btn svg { width: 20px; height: 20px; }
         body.no-topo .bg-btn:hover { opacity: 0.7; }
         .bg-btn svg { width: 20px; height: 20px; }
 
@@ -144,12 +152,13 @@
     <div class="ring-note" aria-hidden="true">an illustration of celestial mechanics</div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
     <div class="corner top right top-controls">
+        <button type="button" class="rings-btn" id="rings-toggle" aria-pressed="true" aria-label="Inner orbits (or press r)" title="click or (r) to toggle the rings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="18.4" cy="5.6" r="1.4" fill="currentColor" stroke="none"></circle></svg></button>
         <button type="button" class="bg-btn" id="bg-toggle" aria-pressed="true" aria-label="Topographic background (or press b)" title="click or (b) to toggle the background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 0 8.5 3.2 8.5 8.2 0 5.3-4 9.8-8.7 9.8C7.2 21 3.5 17 3.5 12.2 3.5 7 7.4 3 12 3z"></path><path d="M12 7.2c2.6 0 4.8 1.9 4.8 4.6 0 2.9-2.2 5.3-4.9 5.3-2.6 0-4.6-2.2-4.6-4.9C7.3 9.4 9.4 7.2 12 7.2z"></path><path d="M12.1 10.6c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.4-.7-1.4-1.5.6-1.5 1.4-1.5z"></path></svg></button>
         <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button>
     </div>
 
     <main class="page">
-        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="ring" style="--k: 0.78"></div><div class="ring" style="--k: 0.56"></div><div class="ring" style="--k: 0.34"></div><div class="node"></div><div class="node"></div><div class="node"></div><div class="node"></div></div>
+        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="ring inner" style="--k: 0.78"></div><div class="ring inner" style="--k: 0.56"></div><div class="ring inner" style="--k: 0.34"></div><div class="node"></div><div class="node inner"></div><div class="node inner"></div><div class="node inner"></div></div>
 
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
@@ -203,11 +212,23 @@
         const toggleTopo = () => setTopo(document.body.classList.contains('no-topo'));
         try { if (localStorage.getItem('mr-v2-topo') === 'off') setTopo(false); } catch (e) {}
         bgBtn.addEventListener('click', toggleTopo);
+
+        // The inner orbits: shown unless this visitor hid them (remembered on this device)
+        const ringsBtn = document.getElementById('rings-toggle');
+        function setRings(on) {
+            document.body.classList.toggle('no-rings', !on);
+            ringsBtn.setAttribute('aria-pressed', String(on));
+            try { localStorage.setItem('mr-v2-rings', on ? 'on' : 'off'); } catch (e) {}
+        }
+        const toggleRings = () => setRings(document.body.classList.contains('no-rings'));
+        try { if (localStorage.getItem('mr-v2-rings') === 'off') setRings(false); } catch (e) {}
+        ringsBtn.addEventListener('click', toggleRings);
         btn.addEventListener('click', next);
         document.addEventListener('keydown', (e) => {
             if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
             if (e.key === 't' || e.key === 'T') next();
             if (e.key === 'b' || e.key === 'B') toggleTopo();
+            if (e.key === 'r' || e.key === 'R') toggleRings();
         });
 
         // The email icon copies the address, as on v.1
@@ -288,7 +309,8 @@
             let any = false;
             for (const o of orbits) {
                 const rx = W * o.k, ry = H * o.k;
-                const on = Math.abs(Math.hypot(x / rx, y / ry) - 1) * Math.min(rx, ry) < (o.k === 1 ? 24 : 16);
+                const hidden = o.k !== 1 && document.body.classList.contains('no-rings');
+                const on = !hidden && Math.abs(Math.hypot(x / rx, y / ry) - 1) * Math.min(rx, ry) < (o.k === 1 ? 24 : 16);
                 o.speed = on ? 3 : 1;
                 o.node.classList.toggle('hovered', on);
                 any = any || on;
