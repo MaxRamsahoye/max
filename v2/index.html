@@ -85,6 +85,9 @@
         .venn { position: absolute; inset: 0; }
         .venn-circle { position: absolute; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; pointer-events: none; transition: border-color 0.4s ease; }
         .venn-dot { position: absolute; top: 0; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background-color: var(--accent-color); pointer-events: none; will-change: transform; transition: background-color 0.4s ease; }
+        /* While the pointer is on a line, that line's dot takes the cursor's hover look: a soft 60px disc around it */
+        .node::after, .venn-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background-color: var(--cursor-hover); transform: scale(0.66); opacity: 0; transition: transform 0.2s ease-out, opacity 0.2s ease-out, background-color 0.4s ease; }
+        .ring-wrap.hovered .node::after, .venn.hovered .venn-dot::after { transform: scale(1); opacity: 1; }
         .venn-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--text-main); transform: translate(-50%, -50%); }
         .venn-item .title { font-size: var(--vt, 1.5rem); line-height: 1.15; }
         .venn-item .subtitle { font-size: var(--vs, 1rem); line-height: 1.35; font-style: italic; color: var(--text-muted); text-wrap: pretty; }
@@ -95,6 +98,20 @@
         /* The ring's annotation: shown beside the pointer while it is on the ring's line, in v.1's tooltip style */
         .ring-note { position: fixed; top: 0; left: 0; z-index: 9999990; pointer-events: none; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-style: italic; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; }
         .ring-note.shown { opacity: 1; }
+
+        /* The topography (as on v.1): full strength in the margins, softer behind the text; b or the button switches it off and on */
+        #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity 0.6s ease;
+            -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 62rem), rgba(0,0,0,.5) calc(50% - 48rem), rgba(0,0,0,.5) calc(50% + 48rem), #000 calc(50% + 62rem));
+            mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 62rem), rgba(0,0,0,.5) calc(50% - 48rem), rgba(0,0,0,.5) calc(50% + 48rem), #000 calc(50% + 62rem)); }
+        #topo canvas { display: block; width: 100%; height: 100%; }
+        @media (max-width: 900px) { #topo { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
+        body.no-topo #topo { opacity: 0; }
+        .top-controls { display: flex; align-items: center; gap: 14px; }
+        .bg-btn { width: 22px; height: 22px; padding: 0; border: none; background: none; color: var(--text-main); opacity: 0.75; display: flex; align-items: center; justify-content: center; transition: opacity 0.3s ease, color 0.4s ease; }
+        .bg-btn:hover, .bg-btn:focus-visible { opacity: 1; outline: none; }
+        body.no-topo .bg-btn { opacity: 0.35; }
+        body.no-topo .bg-btn:hover { opacity: 0.7; }
+        .bg-btn svg { width: 20px; height: 20px; }
 
         /* v.1's icon bar: copy email, LinkedIn, Substack */
         .social-bar { display: flex; align-items: center; gap: 14px; }
@@ -125,7 +142,11 @@
     </div>
     <a class="corner bottom left version" href="../">v.1</a>
     <div class="ring-note" aria-hidden="true">an illustration of celestial mechanics</div>
-    <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
+    <div id="topo" aria-hidden="true"><canvas></canvas></div>
+    <div class="corner top right top-controls">
+        <button type="button" class="bg-btn" id="bg-toggle" aria-pressed="true" aria-label="Topographic background (or press b)" title="click or (b) to toggle the background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 0 8.5 3.2 8.5 8.2 0 5.3-4 9.8-8.7 9.8C7.2 21 3.5 17 3.5 12.2 3.5 7 7.4 3 12 3z"></path><path d="M12 7.2c2.6 0 4.8 1.9 4.8 4.6 0 2.9-2.2 5.3-4.9 5.3-2.6 0-4.6-2.2-4.6-4.9C7.3 9.4 9.4 7.2 12 7.2z"></path><path d="M12.1 10.6c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.4-.7-1.4-1.5.6-1.5 1.4-1.5z"></path></svg></button>
+        <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button>
+    </div>
 
     <main class="page">
         <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="node"></div></div>
@@ -171,10 +192,22 @@
             current = themes.indexOf(name);
         }
         const next = () => setTheme(themes[(current + 1) % themes.length]);
+
+        // The topographic background: on unless this visitor switched it off (remembered on this device)
+        const bgBtn = document.getElementById('bg-toggle');
+        function setTopo(on) {
+            document.body.classList.toggle('no-topo', !on);
+            bgBtn.setAttribute('aria-pressed', String(on));
+            try { localStorage.setItem('mr-v2-topo', on ? 'on' : 'off'); } catch (e) {}
+        }
+        const toggleTopo = () => setTopo(document.body.classList.contains('no-topo'));
+        try { if (localStorage.getItem('mr-v2-topo') === 'off') setTopo(false); } catch (e) {}
+        bgBtn.addEventListener('click', toggleTopo);
         btn.addEventListener('click', next);
         document.addEventListener('keydown', (e) => {
             if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
             if (e.key === 't' || e.key === 'T') next();
+            if (e.key === 'b' || e.key === 'B') toggleTopo();
         });
 
         // The email icon copies the address, as on v.1
@@ -252,7 +285,7 @@
             const dx = (e.clientX - box.left - rx) / rx, dy = (e.clientY - box.top - ry) / ry;
             const near = Math.abs(Math.hypot(dx, dy) - 1) * Math.min(rx, ry) < 24;
             speed = near ? 3 : 1;
-            if (near !== nearRing) { nearRing = near; syncHover(); ringNote.classList.toggle('shown', near); }
+            if (near !== nearRing) { nearRing = near; syncHover(); ringNote.classList.toggle('shown', near); ringWrap.classList.toggle('hovered', near); }
             if (near) {   // beside the pointer, kept on screen
                 const w = ringNote.offsetWidth, h = ringNote.offsetHeight;
                 const x = Math.min(e.clientX + 22, innerWidth - w - 12), y = Math.min(e.clientY + 22, innerHeight - h - 12);
@@ -333,10 +366,11 @@
                 const box = screen.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
                 const near = C.some(c => Math.abs(Math.hypot(x - c.x, y - c.y) - R) < 16);
                 speed = near ? 3 : 1;
-                if (near !== nearVenn) { nearVenn = near; syncHover(); }
+                if (near !== nearVenn) { nearVenn = near; syncHover(); screen.querySelector('.venn').classList.toggle('hovered', near); }
             }, { passive: true });
         })();
     </script>
+    <script src="../topo.js"></script>
     <script src="../piano.js"></script>
     <script src="../sound.js"></script>
 </body>
