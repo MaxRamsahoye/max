@@ -52,7 +52,7 @@
         @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
         @media (prefers-reduced-motion: reduce) { .down-wrap { animation: none; } }
 
-        /* Screen two: v.1's prose inside the inverted arch; the contact line below the ring */
+        /* Screen two: v.1's prose inside the inverted arch */
         .screen-two { justify-content: flex-start; padding-top: 5vh; }
         .prose { max-width: min(800px, 60vw); text-align: left; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.45; text-wrap: pretty; }
         .prose p { margin: 0 0 0.75em; }
@@ -60,25 +60,34 @@
         .prose .lead { margin-bottom: 1.1em; }
         .prose .item { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 0.45em; }
         .prose .last { margin-top: 1.1em; margin-bottom: 0; }
-        .contact { position: absolute; left: 0; right: 0; bottom: 5vh; margin: 0; padding: 0 24px; font-size: 1.15rem; font-style: italic; color: var(--text-muted); }
-        .contact a { color: var(--text-main); font-style: normal; border-bottom: 1px solid var(--text-muted); }
 
         /* Portrait screens (phones): a larger ring, so screen two's content sits wholly inside the inverted arch */
         @media (max-aspect-ratio: 1/1) {
             .ring-wrap { --ry: 90vh; }
             .screen-two { padding-top: 8vh; }
             .prose { max-width: 100%; font-size: 1rem; line-height: 1.42; }
-            .contact { font-size: 1rem; bottom: 3vh; }
         }
         @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
             .prose { font-size: 0.88rem; line-height: 1.36; }
         }
 
         /* Theme button and the way back to v.1 */
-        .corner { position: fixed; top: 22px; z-index: 5; font-size: 1.05rem; }
-        .corner.left { left: 24px; color: var(--text-muted); }
-        .corner.left:hover { color: var(--text-main); }
+        .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
+        .corner.top { top: 22px; }
+        .corner.bottom { bottom: 20px; }
+        .corner.left { left: 24px; }
         .corner.right { right: 24px; }
+        .version { color: var(--text-muted); transition: color 0.3s ease; }
+        .version:hover { color: var(--text-main); }
+
+        /* v.1's icon bar: copy email, LinkedIn, Substack */
+        .social-bar { display: flex; align-items: center; gap: 14px; }
+        .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; text-decoration: none; transition: opacity 0.3s ease, color 0.4s ease; }
+        .social-icon-link:hover, .social-icon-link:focus-visible { opacity: 1; color: var(--accent-color); outline: none; }
+        .social-icon-link svg { width: 18px; height: 18px; }
+        .copy-email-btn { position: relative; background: none; border: none; padding: 0; font: inherit; }
+        .copy-email-tooltip { position: absolute; top: 100%; left: 0; margin-top: 12px; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transform: translateY(-5px); transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; pointer-events: none; }
+        .copy-email-btn:hover .copy-email-tooltip, .copy-email-btn:focus-visible .copy-email-tooltip, .copy-email-btn.copied .copy-email-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
         .theme-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.5); background-color: #000000; cursor: pointer; padding: 0; transition: transform 0.3s ease, background-color 0.4s ease; }
         .theme-btn:hover { transform: scale(1.15); }
     </style>
@@ -86,8 +95,20 @@
 <body class="theme-pure-black">
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
-    <a class="corner left" href="../">v.1</a>
-    <div class="corner right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
+    <div class="corner top left social-bar">
+        <button type="button" class="social-icon-link copy-email-btn" data-email="maxjosephholly@outlook.com" aria-label="Copy email address (maxjosephholly@outlook.com)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span class="copy-email-tooltip" aria-live="polite">click to copy email</span>
+        </button>
+        <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" class="social-icon-link" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://globalmaximum.substack.com/" target="_blank" class="social-icon-link" aria-label="Substack" title="Substack">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg>
+        </a>
+    </div>
+    <a class="corner bottom left version" href="../">v.1</a>
+    <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
 
     <main class="page">
         <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="node"></div></div>
@@ -107,7 +128,6 @@
                 <p class="item"><strong>&mdash; Civilisation Alignment</strong>: aligning the goals of all agents at all scales across all interactions - between individuals and institutions, humans and AIs - to ultimately steer the future of civilisation as an emergent whole.</p>
                 <p class="last">Across my writings, I principally draw on philosophy &ndash; and its method of <em>conceptual engineering</em> &ndash; to architect novel frames for understanding the world in the age of AI.</p>
             </div>
-            <p class="contact">Contact: <a href="mailto:maxjosephholly@outlook.com">maxjosephholly@outlook.com</a></p>
         </section>
     </main>
 
@@ -130,6 +150,32 @@
         document.addEventListener('keydown', (e) => {
             if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
             if (e.key === 't' || e.key === 'T') next();
+        });
+
+        // The email icon copies the address, as on v.1
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+            return new Promise((resolve, reject) => {
+                const area = document.createElement('textarea');
+                area.value = text; area.setAttribute('readonly', ''); area.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+                document.body.appendChild(area); area.select();
+                try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); } finally { area.remove(); }
+            });
+        }
+        document.querySelectorAll('.copy-email-btn').forEach(btnEl => {
+            const tip = btnEl.querySelector('.copy-email-tooltip');
+            let timer;
+            btnEl.addEventListener('click', () => {
+                const email = btnEl.dataset.email;
+                copyText(email)
+                    .then(() => { tip.textContent = 'email copied'; })
+                    .catch(() => { tip.textContent = email; })
+                    .finally(() => {
+                        btnEl.classList.add('copied');
+                        clearTimeout(timer);
+                        timer = setTimeout(() => { btnEl.classList.remove('copied'); tip.textContent = 'click to copy email'; }, 1800);
+                    });
+            });
         });
 
         // The arrow (and Enter) moves to screen two; Enter on screen two goes back up
