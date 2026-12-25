@@ -70,18 +70,26 @@
         .label { margin: 0 0 clamp(6px, 1.1vh, 10px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .field-t { margin: 0; font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(18px, min(1.9vw, 2.8vh), 26px); line-height: 1.15; }
         .field-d { margin: clamp(6px, 1.1vh, 10px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
+        .concepts { margin-top: clamp(22px, 3.6vh, 40px); }
+        .concept-list { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; max-width: 1080px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.35; }
+        .concept-list a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease, opacity 0.3s ease; }
+        .concept-list a:hover, .concept-list a:focus-visible { border-bottom-color: currentColor; outline: none; }
         .close { margin: 0; max-width: 820px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; text-wrap: pretty; }
 
         /* Screen three: the Companion page's panels, as four quadrants; a quadrant grows a little under the pointer */
-        .screen-three { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100vh; height: 100svh;
+        .screen-three { display: flex; flex-direction: column; height: 100vh; height: 100svh; }
+        .q-head { flex: 0 0 auto; position: relative; z-index: 2; background-color: var(--band); padding: clamp(28px, 5vh, 64px) 0 clamp(24px, 4vh, 52px); transition: background-color 0.4s ease; }
+        .q-head .band-h { font-size: clamp(24px, min(2.6vw, 4vh), 36px); }
+        .q-head .q-intro { margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; }
+        .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
         /* on arriving at screen three the left column is already open, as if the pointer were over it */
-        @media (min-aspect-ratio: 1001/1000) { .screen-three.left-open { grid-template-columns: 1.2fr 0.8fr; } }
+        @media (min-aspect-ratio: 1001/1000) { .quads.left-open { grid-template-columns: 1.2fr 0.8fr; } }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) {   /* hover takes over once the pointer moves on this screen */
-            .screen-three:not(.hold):has(.quad:nth-child(1):hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 1.2fr 0.8fr; }
-            .screen-three:not(.hold):has(.quad:nth-child(2):hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 1.2fr 0.8fr; }
-            .screen-three:not(.hold):has(.quad:nth-child(3):hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 0.8fr 1.2fr; }
-            .screen-three:not(.hold):has(.quad:nth-child(4):hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 0.8fr 1.2fr; }
+            .quads:not(.hold):has(.quad:nth-child(1):hover) { grid-template-columns: 1.2fr 0.8fr; }
+            .quads:not(.hold):has(.quad:nth-child(2):hover) { grid-template-columns: 0.8fr 1.2fr; }
+            .quads:not(.hold):has(.quad:nth-child(3):hover) { grid-template-columns: 1.2fr 0.8fr; }
+            .quads:not(.hold):has(.quad:nth-child(4):hover) { grid-template-columns: 0.8fr 1.2fr; }
         }
         .quad { position: relative; display: flex; align-items: center; min-width: 0; min-height: 0; overflow: hidden; color: #f3efe6; }
         /* each panel draws the contour lines over its colour in its own ink (dark on the white and orange panels, light on the others), whatever the theme */
@@ -100,6 +108,12 @@
         .quad:hover .q-go, .quad:focus-visible .q-go { opacity: 0.7; }
         .quad:focus-visible { outline: none; }
 
+        /* short wide screens (laptops): slightly smaller panel text, so it fits the shorter quadrants */
+        @media (min-aspect-ratio: 1001/1000) and (max-height: 760px) {
+            .q-n { margin-bottom: 10px; } .q-t { font-size: clamp(26px, 2.6vw, 34px); } .q-t.q-one-line { font-size: min(clamp(26px, 2.6vw, 34px), 9.4cqi); }
+            .q-s { margin-top: 8px; font-size: 16px; } .q-d { margin-top: 8px; font-size: 15px; line-height: 1.4; } .q-go { margin-top: 14px; }
+        }
+
         /* Phones: the bands' fields in one column; the quadrants stacked as four bands */
         @media (max-width: 760px) {
             .fields { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
@@ -108,7 +122,8 @@
             .screen-one { padding: 0 16px 0 56px; }
         }
         @media (max-aspect-ratio: 1/1) {
-            .screen-three { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(25svh, auto); height: auto; }   /* taller than the screen when the text needs it, as screen two is */
+            .screen-three { height: auto; }
+            .quads { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(25svh, auto); }   /* taller than the screen when the text needs it, as screen two is */
             .quad { padding: 28px 0; }
             .q-in { padding: 0 20px 0 64px; }
             .q-n { margin-bottom: 8px; font-size: 11px; }
@@ -209,15 +224,33 @@
                 </div>
             </div>
             <div class="band band-deep">
-                <div class="wrap"><p class="close reveal" style="--i: 6">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for understanding the world in the age of AI.</p></div>
+                <div class="wrap">
+                    <p class="close reveal" style="--i: 6">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for understanding the world in the age of AI.</p>
+                    <div class="concepts reveal" style="--i: 7">
+                        <p class="label">Concepts · Capitalism</p>
+                        <ul class="concept-list">
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#endgame-capitalism-and-exterminism" target="_blank" rel="noopener">Endgame Capitalism</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#agi-as-victory-condition-of-class-warfare" target="_blank" rel="noopener">AGI as the Victory Condition of Class Warfare</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#neomechanisation-and-autonomisation" target="_blank" rel="noopener">Neomechanisation &amp; Autonomisation</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#hayeks-great-wall" target="_blank" rel="noopener">Hayek’s Great Wall</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#ship-of-theseus-of-the-state" target="_blank" rel="noopener">The Ship of Theseus of the State</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-wizarding-away-of-the-state" target="_blank" rel="noopener">The Wizarding Away of the State</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-silicon-cage" target="_blank" rel="noopener">The Silicon Cage</a></li>
+                        <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#demons-of-surveillance-capitalism" target="_blank" rel="noopener">The Demons of Surveillance Capitalism</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="screen screen-three" aria-label="Mediums and works">
+        <section class="screen screen-three" aria-labelledby="mediums-h">
+            <div class="q-head"><div class="wrap"><h2 class="band-h" id="mediums-h">Mediums</h2><p class="q-intro">The blog, the papers, and their two companion projects.</p></div></div>
+            <div class="quads">
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s">Research on civilisational mechanics, design and transition.</p><p class="q-d">A collection of 12 papers on metatheory, the metacrisis, macrohistory and civilisational mechanics &amp; civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d">A platform for my writings at the frontier of civilisation research, AI macrostrategy and metacrisis theory.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A central reference site that collates and classifies definitions from the literature of the theorists who have employed the concept.</p><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept – classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
+            </div>
         </section>
     </main>
 
@@ -288,7 +321,7 @@
         });
 
         // Over the quadrants the cursor turns light (dark over the white one), and the left column opens
-        const quads = document.querySelector('.screen-three');
+        const quads = document.querySelector('.quads');
         new IntersectionObserver(([entry]) => {
             const inView = entry.intersectionRatio > 0.5;
             document.body.classList.toggle('ui-light', inView);
@@ -308,16 +341,6 @@
         }
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
         setTimeout(removeLoader, 4000);
-
-        // The lower band is twice its natural height, its text kept the same distance from its top (so the text rises with it)
-        const deepBand = document.querySelector('.band-deep');
-        function sizeDeepBand() {
-            deepBand.style.minHeight = '';
-            deepBand.style.minHeight = (deepBand.offsetHeight * 2) + 'px';
-        }
-        sizeDeepBand();
-        window.addEventListener('resize', sizeDeepBand);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeDeepBand);
 
         // Each band's text comes in when the band is on screen
         const bandSeen = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); bandSeen.unobserve(en.target); } }), { threshold: 0.25 });
