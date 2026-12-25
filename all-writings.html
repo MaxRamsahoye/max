@@ -255,7 +255,7 @@
     </div>
     </div>
 
-    <a href="index.html#writings" class="back-link">&larr; Max Ramsahoye</a>
+    <a href="v1/#writings" class="back-link">&larr; Max Ramsahoye</a>
 
     <main>
         <h1>All Writings</h1>
@@ -604,7 +604,7 @@
             bindLastWords(root);
         }
 
-        fetch('index.html')
+        fetch('v1/index.html')
             .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
             .then(html => {
                 const groups = parseWritings(new DOMParser().parseFromString(html, 'text/html'));
@@ -614,7 +614,7 @@
             })
             .catch(() => {
                 document.getElementById('collections').innerHTML =
-                    '<p class="status">The list couldn’t be loaded. <a href="index.html#writings">View the writings on the main page</a>.</p>';
+                    '<p class="status">The list couldn’t be loaded. <a href="v1/#writings">View the writings on the main page</a>.</p>';
                 revealPage();
             });
     </script>
