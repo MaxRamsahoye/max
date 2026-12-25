@@ -86,7 +86,8 @@
         .q-head { flex: 0 0 auto; position: relative; z-index: 2; background-color: var(--band); padding: clamp(28px, 5vh, 64px) 0 clamp(24px, 4vh, 52px); transition: background-color 0.4s ease; }
         .q-head .band-h { font-size: clamp(24px, min(2.6vw, 4vh), 36px); }
         .q-head .wrap { width: auto; margin: 0; padding: 0 clamp(28px, 4.5vw, 72px); }   /* top left, in line with the left panels' text */
-        .q-head .q-intro { max-width: 1000px;  margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; }
+        .q-head .q-intro {  margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; }
+        @media (min-width: 761px) { .q-head .q-intro { white-space: nowrap; font-size: min(clamp(17px, 1.4vw, 21px), 1.56vw); } }   /* one line wherever it can stay readable */
         .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
         /* on arriving at screen three the left column is already open, as if the pointer were over it */
