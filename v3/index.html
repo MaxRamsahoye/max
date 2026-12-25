@@ -73,11 +73,13 @@
         /* Screen three: the Companion page's panels, as four quadrants; a quadrant grows a little under the pointer */
         .screen-three { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100vh; height: 100svh;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
-        @media (hover: hover) {
-            .screen-three:has(.q1:hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 1.2fr 0.8fr; }
-            .screen-three:has(.q2:hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 1.2fr 0.8fr; }
-            .screen-three:has(.q3:hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 0.8fr 1.2fr; }
-            .screen-three:has(.q4:hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 0.8fr 1.2fr; }
+        /* on arriving at screen three the left column is already open, as if the pointer were over it */
+        @media (min-aspect-ratio: 1001/1000) { .screen-three.left-open { grid-template-columns: 1.2fr 0.8fr; } }
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {   /* hover takes over once the pointer moves on this screen */
+            .screen-three:not(.hold):has(.quad:nth-child(1):hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 1.2fr 0.8fr; }
+            .screen-three:not(.hold):has(.quad:nth-child(2):hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 1.2fr 0.8fr; }
+            .screen-three:not(.hold):has(.quad:nth-child(3):hover) { grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 0.8fr 1.2fr; }
+            .screen-three:not(.hold):has(.quad:nth-child(4):hover) { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 0.8fr 1.2fr; }
         }
         .quad { position: relative; display: flex; align-items: center; min-width: 0; min-height: 0; overflow: hidden; color: #f3efe6; }
         /* the panel's colour sits under the topography, so the contour lines show over it, as on the Companion page */
@@ -178,9 +180,9 @@
 
         <section class="screen screen-three" aria-label="Mediums and works">
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept <br>– classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t">The Civilisational Papers</h2><p class="q-s">Research papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept <br>– classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
         </section>
     </main>
 
@@ -250,9 +252,16 @@
             toScreen((at + 1) % screens.length);
         });
 
-        // Over the dark quadrants, the corners and the cursor turn light
+        // Over the quadrants the cursor turns light (dark over the white one), and the left column opens
         const quads = document.querySelector('.screen-three');
-        new IntersectionObserver(([entry]) => document.body.classList.toggle('ui-light', entry.intersectionRatio > 0.5), { threshold: [0, 0.5, 1] }).observe(quads);
+        new IntersectionObserver(([entry]) => {
+            const inView = entry.intersectionRatio > 0.5;
+            document.body.classList.toggle('ui-light', inView);
+            if (inView && !quads.classList.contains('left-open')) quads.classList.add('left-open', 'hold');   // the left column opens as screen three arrives
+            if (!inView) quads.classList.remove('left-open', 'hold');
+        }, { threshold: [0, 0.5, 1] }).observe(quads);
+        // until the pointer moves on screen three, wherever it rests, the left column stays the open one
+        quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
 
         // The custom cursor, as on v.1: the dot follows at once, the ring trails it and swells over links and buttons
         const cursorDot = document.querySelector('.cursor-dot'), cursorOutline = document.querySelector('.cursor-outline');
