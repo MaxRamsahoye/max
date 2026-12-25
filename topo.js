@@ -75,6 +75,18 @@
         mx.filter = wantLight === light ? 'none' : 'invert(1)';
         mx.drawImage(cv, box.left * dpr, box.top * dpr, mw, mh, 0, 0, mw, mh);
         mx.filter = 'none';
+        // data-topo-fade: the same fade as the page's own layer (full strength at the screen's sides, half behind the middle),
+        // worked out across the whole screen, so the panels together read as one continuous layer
+        if (mc.hasAttribute('data-topo-fade') && W > 900) {
+          var rem = parseFloat(getComputedStyle(root).fontSize) || 16, mid = W / 2;
+          var at = function(v){ return Math.min(1, Math.max(0, v / W)); };
+          var g = mx.createLinearGradient(-box.left * dpr, 0, (W - box.left) * dpr, 0);
+          g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(at(mid - 62 * rem), 'rgba(0,0,0,1)');
+          g.addColorStop(at(mid - 48 * rem), 'rgba(0,0,0,.5)'); g.addColorStop(at(mid + 48 * rem), 'rgba(0,0,0,.5)');
+          g.addColorStop(at(mid + 62 * rem), 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+          mx.globalCompositeOperation = 'destination-in'; mx.fillStyle = g; mx.fillRect(0, 0, mw, mh);
+          mx.globalCompositeOperation = 'source-over';
+        }
       }
     }
   }
