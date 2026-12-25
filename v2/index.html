@@ -29,7 +29,7 @@
         .screen { position: relative; z-index: 2; height: 100vh; height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
 
         /* The v.1 ring, scaled up: wide enough to arch across a landscape screen, tall enough to dome over a phone */
-        .ring-wrap { --r: min(95vh, max(50vw, 46vh)); position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); z-index: 1; pointer-events: none; }
+        .ring-wrap { --r: min(90vh, max(56vw, 46vh)); position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); z-index: 1; pointer-events: none; }
         .ring { position: absolute; inset: 0; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
         .orbit { position: absolute; inset: 0; animation: orbit 60s linear infinite; }
         .node { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
@@ -43,8 +43,8 @@
         .hint { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); font-size: 1.05rem; font-style: italic; color: var(--text-muted); opacity: 0.8; }
 
         /* Screen two: v.1's prose inside the inverted arch; the contact line below the ring */
-        .screen-two { justify-content: flex-start; padding-top: 9vh; }
-        .prose { max-width: min(760px, 58vw); text-align: left; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; text-wrap: pretty; }
+        .screen-two { justify-content: flex-start; padding-top: 7vh; }
+        .prose { max-width: min(800px, 60vw); text-align: left; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.5; text-wrap: pretty; }
         .prose p { margin: 0 0 0.75em; }
         .prose strong { font-weight: 600; }
         .prose .lead { margin-bottom: 1.1em; }
@@ -57,11 +57,11 @@
         @media (max-aspect-ratio: 1/1) {
             .ring-wrap { --r: 90vh; }
             .screen-two { padding-top: 8vh; }
-            .prose { max-width: 100%; font-size: 0.92rem; line-height: 1.42; }
+            .prose { max-width: 100%; font-size: 1rem; line-height: 1.42; }
             .contact { font-size: 1rem; bottom: 3vh; }
         }
         @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
-            .prose { font-size: 0.84rem; line-height: 1.38; }
+            .prose { font-size: 0.88rem; line-height: 1.36; }
         }
 
         /* Theme button and the way back to v.1 */
