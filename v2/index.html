@@ -38,7 +38,7 @@
         /* Its width always spans the screen, so on screen one the arch ends in the bottom-left and bottom-right corners;
            a circle where the screen allows, a taller oval on phones and a flatter one on very wide screens */
         .ring-wrap { --rx: 50vw; --ry: 85vh; position: absolute; left: 0; top: 100vh; top: 100svh; width: 100vw; height: calc(var(--ry) * 2); margin-top: calc(var(--ry) * -1); z-index: 1; pointer-events: none; }
-        .ring { position: absolute; inset: 0; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
+        .ring { position: absolute; inset: calc((1 - var(--k, 1)) * 50%); border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
         .node { position: absolute; top: 0; left: 0; margin: -4px 0 0 -4px; will-change: transform; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
 
         /* Screen one: under the arch */
@@ -87,7 +87,7 @@
         .venn-dot { position: absolute; top: 0; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background-color: var(--accent-color); pointer-events: none; will-change: transform; transition: background-color 0.4s ease; }
         /* While the pointer is on a line, that line's dot takes the cursor's hover look: a soft 60px disc around it */
         .node::after, .venn-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background-color: var(--cursor-hover); transform: scale(0.66); opacity: 0; transition: transform 0.2s ease-out, opacity 0.2s ease-out, background-color 0.4s ease; }
-        .ring-wrap.hovered .node::after, .venn.hovered .venn-dot::after { transform: scale(1); opacity: 1; }
+        .node.hovered::after, .venn.hovered .venn-dot::after { transform: scale(1); opacity: 1; }
         .venn-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--text-main); transform: translate(-50%, -50%); }
         .venn-item .title { font-size: var(--vt, 1.5rem); line-height: 1.15; }
         .venn-item .subtitle { font-size: var(--vs, 1rem); line-height: 1.35; font-style: italic; color: var(--text-muted); text-wrap: pretty; }
@@ -149,7 +149,7 @@
     </div>
 
     <main class="page">
-        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="node"></div></div>
+        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="ring" style="--k: 0.78"></div><div class="ring" style="--k: 0.56"></div><div class="ring" style="--k: 0.34"></div><div class="node"></div><div class="node"></div><div class="node"></div><div class="node"></div></div>
 
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
@@ -265,31 +265,39 @@
         document.addEventListener('mouseover', (e) => { overClickable = !!e.target.closest('a, button'); syncHover(); });
         document.documentElement.addEventListener('mouseleave', () => { overClickable = false; nearRing = false; syncHover(); document.querySelector('.ring-note').classList.remove('shown'); });
 
-        // The dot travels round the ring (circle or oval) once a minute, three times as fast while the pointer is on the line, as on v.1
-        const ringWrap = document.querySelector('.ring-wrap'), node = ringWrap.querySelector('.node'), ringNote = document.querySelector('.ring-note');
+        // Four rings sharing one centre, like an orrery: the big ring and three inner orbits, each in proportion to it.
+        // Each ring's dot circles it, the inner ones faster; on a ring's line its dot runs three times as fast and takes the cursor's halo.
+        const ringWrap = document.querySelector('.ring-wrap'), ringNote = document.querySelector('.ring-note');
         const still = matchMedia('(prefers-reduced-motion: reduce)');
-        let angle = 0.35, speed = 1, last = 0;
+        const orbits = [[1, 60, 0.35], [0.78, 44, 2.1], [0.56, 31, 4.0], [0.34, 21, 5.4]].map(([k, period, angle], i) => ({ k, period, angle, speed: 1, node: ringWrap.querySelectorAll('.node')[i] }));
+        let last = 0;
         function place() {
-            const rx = ringWrap.offsetWidth / 2, ry = ringWrap.offsetHeight / 2;
-            node.style.transform = `translate(${rx + rx * Math.sin(angle)}px, ${ry - ry * Math.cos(angle)}px)`;
+            const W = ringWrap.offsetWidth / 2, H = ringWrap.offsetHeight / 2;
+            for (const o of orbits) o.node.style.transform = `translate(${W + W * o.k * Math.sin(o.angle)}px, ${H - H * o.k * Math.cos(o.angle)}px)`;
         }
         function tick(now) {
-            if (last && !still.matches) angle += (now - last) / 1000 * (2 * Math.PI / 60) * speed;
+            if (last && !still.matches) for (const o of orbits) o.angle += (now - last) / 1000 * (2 * Math.PI / o.period) * o.speed;
             last = now;
             place();
             requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
         document.addEventListener('pointermove', (e) => {
-            const box = ringWrap.getBoundingClientRect(), rx = box.width / 2, ry = box.height / 2;
-            const dx = (e.clientX - box.left - rx) / rx, dy = (e.clientY - box.top - ry) / ry;
-            const near = Math.abs(Math.hypot(dx, dy) - 1) * Math.min(rx, ry) < 24;
-            speed = near ? 3 : 1;
-            if (near !== nearRing) { nearRing = near; syncHover(); ringNote.classList.toggle('shown', near); ringWrap.classList.toggle('hovered', near); }
-            if (near) {   // beside the pointer, kept on screen
+            const box = ringWrap.getBoundingClientRect(), W = box.width / 2, H = box.height / 2;
+            const x = e.clientX - box.left - W, y = e.clientY - box.top - H;
+            let any = false;
+            for (const o of orbits) {
+                const rx = W * o.k, ry = H * o.k;
+                const on = Math.abs(Math.hypot(x / rx, y / ry) - 1) * Math.min(rx, ry) < (o.k === 1 ? 24 : 16);
+                o.speed = on ? 3 : 1;
+                o.node.classList.toggle('hovered', on);
+                any = any || on;
+            }
+            if (any !== nearRing) { nearRing = any; syncHover(); ringNote.classList.toggle('shown', any); }
+            if (any) {   // beside the pointer, kept on screen
                 const w = ringNote.offsetWidth, h = ringNote.offsetHeight;
-                const x = Math.min(e.clientX + 22, innerWidth - w - 12), y = Math.min(e.clientY + 22, innerHeight - h - 12);
-                ringNote.style.transform = `translate(${Math.max(12, x)}px, ${Math.max(12, y)}px)`;
+                const nx = Math.min(e.clientX + 22, innerWidth - w - 12), ny = Math.min(e.clientY + 22, innerHeight - h - 12);
+                ringNote.style.transform = `translate(${Math.max(12, nx)}px, ${Math.max(12, ny)}px)`;
             }
         }, { passive: true });
 
