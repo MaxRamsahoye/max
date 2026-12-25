@@ -12,11 +12,11 @@
         @font-face { font-family: 'ET Bembo'; src: url('../fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
 
         /* Themes, as on v.1 (black by default) */
-        body { --bg-color: #0d1330; --text-main: #f1f3fa; --text-muted: #8b94b8; --accent-color: #ffffff; }
-        body.theme-dark { --bg-color: #1a1c23; --text-main: #f4f5f8; --text-muted: #8b92a5; --accent-color: #ffffff; }
-        body.theme-light { --bg-color: #f4ecd8; --text-main: #1e1914; --text-muted: #6b5f4f; --accent-color: #000000; }
-        body.theme-pure-white { --bg-color: #ffffff; --text-main: #000000; --text-muted: #666666; --accent-color: #000000; }
-        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; }
+        body { --bg-color: #0d1330; --text-main: #f1f3fa; --text-muted: #8b94b8; --accent-color: #ffffff; --border-color: #1d2449; }
+        body.theme-dark { --bg-color: #1a1c23; --text-main: #f4f5f8; --text-muted: #8b92a5; --accent-color: #ffffff; --border-color: #2d313d; }
+        body.theme-light { --bg-color: #f4ecd8; --text-main: #1e1914; --text-muted: #6b5f4f; --accent-color: #000000; --border-color: #d5c7b3; }
+        body.theme-pure-white { --bg-color: #ffffff; --text-main: #000000; --text-muted: #666666; --accent-color: #000000; --border-color: #eeeeee; }
+        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --text-muted: #9a9a9a; --accent-color: #ffffff; --border-color: #222222; }
 
         html { scroll-snap-type: y mandatory; scrollbar-width: none; font-synthesis: none; }
         html::-webkit-scrollbar { display: none; }
@@ -40,7 +40,12 @@
         .screen-one { justify-content: flex-end; padding-bottom: 14vh; }
         h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
         .sub { margin: 30px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-style: italic; color: var(--text-main); }
-        .hint { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); font-size: 1.05rem; font-style: italic; color: var(--text-muted); opacity: 0.8; }
+        /* The way down: v.1's back-to-top button, pointing down and bobbing gently */
+        .down-wrap { position: absolute; bottom: 4vh; left: 50%; margin-left: -22.5px; animation: bob 2.4s ease-in-out infinite; }
+        .down { width: 45px; height: 45px; padding: 0; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--accent-color); font-family: inherit; font-size: 1.2rem; line-height: 1; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+        .down:hover, .down:focus-visible, .down.key-pressed { background-color: var(--accent-color); color: var(--bg-color); border-color: var(--accent-color); outline: none; }
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+        @media (prefers-reduced-motion: reduce) { .down-wrap { animation: none; } }
 
         /* Screen two: v.1's prose inside the inverted arch; the contact line below the ring */
         .screen-two { justify-content: flex-start; padding-top: 7vh; }
@@ -83,7 +88,7 @@
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
             <p class="sub">Civilisation Theory</p>
-            <span class="hint" aria-hidden="true">scroll</span>
+            <div class="down-wrap"><button class="down" id="down" aria-label="Down to the next screen (or press Enter)" title="click or (enter)">&darr;</button></div>
         </section>
 
         <section class="screen screen-two">
@@ -118,6 +123,23 @@
         document.addEventListener('keydown', (e) => {
             if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
             if (e.key === 't' || e.key === 'T') next();
+        });
+
+        // The arrow (and Enter) moves to screen two; Enter on screen two goes back up
+        const downBtn = document.getElementById('down');
+        const toScreen = (n) => window.scrollTo({ top: n * window.innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        downBtn.addEventListener('click', () => toScreen(1));
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+            if (e.target.closest('a, button, input, textarea, select, [contenteditable]')) return;   // Enter keeps its usual job on a focused link or button
+            e.preventDefault();
+            const onFirst = window.scrollY < window.innerHeight / 2;
+            if (onFirst) {
+                downBtn.classList.add('key-pressed');
+                setTimeout(() => downBtn.classList.remove('key-pressed'), 500);
+            }
+            if (typeof playClickSound === 'function') playClickSound();
+            toScreen(onFirst ? 1 : 0);
         });
 
         // Hovering the ring's line speeds the dot up, as on v.1
