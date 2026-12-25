@@ -11,7 +11,7 @@
         @font-face { font-family: 'ET Bembo'; src: url('../fonts/et-book/et-book-display-italic-old-style-figures.woff') format('woff'); font-weight: 300 900; font-style: italic; font-display: swap; }
         @font-face { font-family: 'ET Bembo'; src: url('../fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
 
-        /* Themes, as on v.1 (black by default) */
+        /* Themes: black (the default) and white; the others are kept from v.1 but not offered */
         body { --bg-color: #0d1330; --text-main: #f1f3fa; --text-muted: #8b94b8; --accent-color: #ffffff; --border-color: #1d2449; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
         body.theme-dark { --bg-color: #1a1c23; --text-main: #f4f5f8; --text-muted: #8b92a5; --accent-color: #ffffff; --border-color: #2d313d; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
         body.theme-light { --bg-color: #f4ecd8; --text-main: #1e1914; --text-muted: #6b5f4f; --accent-color: #000000; --border-color: #d5c7b3; --cursor-dot: #000000; --cursor-outline: rgba(0, 0, 0, 0.5); --cursor-hover: rgba(0, 0, 0, 0.08); }
@@ -113,8 +113,8 @@
     </main>
 
     <script>
-        // Themes cycle as on v.1; black is the default
-        const themes = ['midnight-blue', 'dark', 'light', 'pure-white', 'pure-black'];
+        // Two themes, black (the default) and white; t or the button switches between them
+        const themes = ['pure-black', 'pure-white'];
         const swatch = { 'midnight-blue': '#0d1330', 'dark': '#1a1c23', 'light': '#f4ecd8', 'pure-white': '#ffffff', 'pure-black': '#000000' };
         let current = themes.indexOf('pure-black');
         const btn = document.getElementById('theme-toggle-btn');
