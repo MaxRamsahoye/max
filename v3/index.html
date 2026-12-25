@@ -60,9 +60,10 @@
         /* Screen two: the Papers site's bands, a pale band and a deeper one under it */
         .screen-two { z-index: 2; display: flex; flex-direction: column; }
         .band { background-color: var(--band); transition: background-color 0.4s ease; }
-        .band-main { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(56px, 8vh, 112px) 0 clamp(36px, 6vh, 88px); }
+        .band-main { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(44px, 6.5vh, 112px) 0 clamp(32px, 5.5vh, 88px); }
         .band-deep { flex: 0 0 auto; background-color: var(--band-deep); padding: clamp(28px, 5vh, 64px) 0; }
         .wrap { width: var(--wrap); margin: 0 auto; }
+        .band-name { margin: 0 0 clamp(14px, 2.4vh, 22px); font-family: var(--sans); font-size: clamp(15px, 1.2vw, 17px); font-weight: 400; }
         .band-h { margin: 0; max-width: 1000px; font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.12; text-wrap: balance; }
         .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; row-gap: clamp(24px, 4vh, 52px); margin-top: clamp(28px, 5vh, 64px); }
         .label { margin: 0 0 10px; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -126,6 +127,12 @@
             .q-n { margin-bottom: 4px; } .q-t, .q-t.q-one-line { font-size: 23px; } .q-s { font-size: 13.5px; } .q-d { font-size: 12.5px; } .q-go { margin-top: 6px; }
         }
 
+        /* Scroll progress on the right edge, as on v.1; light over the quadrants */
+        #progress-bar-track { position: fixed; top: 0; right: 0; width: 4px; height: 100vh; background-color: var(--border-color); z-index: 100000; pointer-events: none; transition: background-color 0.4s ease; }
+        #progress-bar { width: 100%; height: 0%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
+        body.ui-light #progress-bar-track { background-color: rgba(243, 239, 230, 0.18); }
+        body.ui-light #progress-bar { background-color: #f3efe6; }
+
         /* The theme button top right */
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         .corner.top { top: 22px; }
@@ -148,6 +155,7 @@
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
+    <div id="progress-bar-track" aria-hidden="true"><div id="progress-bar"></div></div>
 
     <div class="side-band social-bar">
         <button type="button" class="social-icon-link copy-email-btn" data-email="maxjosephholly@outlook.com" aria-label="Copy email address (maxjosephholly@outlook.com)">
@@ -173,6 +181,7 @@
         <section class="screen screen-two" aria-labelledby="about-h">
             <div class="band band-main">
                 <div class="wrap">
+                    <p class="band-name">Max Ramsahoye</p>
                     <h2 class="band-h" id="about-h">I am an interdisciplinary theorist oriented towards <em>Civilisation</em>: its current condition, macro-history, and long-term future.</h2>
                     <div class="fields">
                         <article><p class="label">Mechanics</p><h3 class="field-t">Civilisational Mechanics</h3><p class="field-d">A diagnostic account (etiology) of how the <em>generative dynamics</em> of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p></article>
@@ -188,10 +197,10 @@
         </section>
 
         <section class="screen screen-three" aria-label="Mediums and works">
-            <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d">My attempt to contribute to (and catch people up on) the frontier of civilisation research, AI macrostrategy and metacrisis theory.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A repository of definitions from the theorists who have employed the term.</p><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept <br>– classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d">A platform for my writings at the frontier of civilisation research, AI macrostrategy and metacrisis theory.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A repository of definitions from the theorists who have employed the term.</p><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept – classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s">Research on civilisational mechanics, design and transition.</p><p class="q-d">A collection of 12 papers on metatheory, the metacrisis, civilisational mechanics, and civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand macrohistory and civilisational mechanics &amp; design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
         </section>
     </main>
 
@@ -271,6 +280,16 @@
         }, { threshold: [0, 0.5, 1] }).observe(quads);
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
+
+        // Scroll progress
+        const progressBar = document.getElementById('progress-bar');
+        function updateProgress() {
+            const scrollable = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.height = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
 
         // The custom cursor, as on v.1: the dot follows at once, the ring trails it and swells over links and buttons
         const cursorDot = document.querySelector('.cursor-dot'), cursorOutline = document.querySelector('.cursor-outline');
