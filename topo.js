@@ -59,19 +59,22 @@
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // Optional mirrors (canvas[data-topo-mirror="light"|"dark"], screen-sized like this one): each shows the same frame
-    // in the ink it asks for, whatever the page's own ink is, so a panel keeps its lines when the theme changes.
+    // Optional mirrors (canvas[data-topo-mirror="light"|"dark"]): each mirror canvas shows the part of this frame that lies
+    // under it, in the ink it asks for whatever the page's own ink is, so a panel keeps its lines when the theme changes.
     var mirrors = document.querySelectorAll('canvas[data-topo-mirror]');
     if (mirrors.length) {
       var ink = ctx.strokeStyle, light = true;
       if (/^#[0-9a-f]{6}$/i.test(ink)) { var n = parseInt(ink.slice(1), 16); light = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 128; }
       for (var mi = 0; mi < mirrors.length; mi++) {
-        var mc = mirrors[mi], wantLight = mc.getAttribute('data-topo-mirror') !== 'dark';
-        if (mc.width !== cv.width || mc.height !== cv.height) { mc.width = cv.width; mc.height = cv.height; }
-        var mx = mc.getContext('2d');
-        mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mc.width, mc.height);
+        var mc = mirrors[mi], box = mc.getBoundingClientRect();
+        if (box.bottom <= 0 || box.top >= H || box.width < 1 || box.height < 1) continue;   // off screen: nothing to copy
+        var mw = Math.round(box.width * dpr), mh = Math.round(box.height * dpr);
+        if (mc.width !== mw || mc.height !== mh) { mc.width = mw; mc.height = mh; }
+        var mx = mc.getContext('2d'), wantLight = mc.getAttribute('data-topo-mirror') !== 'dark';
+        mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mw, mh);
         mx.filter = wantLight === light ? 'none' : 'invert(1)';
-        mx.drawImage(cv, 0, 0); mx.filter = 'none';
+        mx.drawImage(cv, box.left * dpr, box.top * dpr, mw, mh, 0, 0, mw, mh);
+        mx.filter = 'none';
       }
     }
   }
@@ -111,5 +114,6 @@
   new MutationObserver(function(){ draw(); prev = 0; start(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function(){ prev = 0; start(); });
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 120); });
+  if (document.querySelector('canvas[data-topo-mirror]')) window.addEventListener('scroll', function(){ if (!raf) draw(); }, { passive: true });
   size(); start();
 })();
