@@ -29,7 +29,7 @@
         .screen { position: relative; z-index: 2; height: 100vh; height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
 
         /* The v.1 ring, scaled up: wide enough to arch across a landscape screen, tall enough to dome over a phone */
-        .ring-wrap { --r: min(88vh, max(46vw, 46vh)); position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); z-index: 1; pointer-events: none; }
+        .ring-wrap { --r: min(95vh, max(50vw, 46vh)); position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); z-index: 1; pointer-events: none; }
         .ring { position: absolute; inset: 0; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
         .orbit { position: absolute; inset: 0; animation: orbit 60s linear infinite; }
         .node { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
@@ -39,24 +39,29 @@
         /* Screen one: under the arch */
         .screen-one { justify-content: flex-end; padding-bottom: 14vh; }
         h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
-        .sub { margin: 14px 0 0; font-size: clamp(1.4rem, 2.4vw, 2rem); font-style: italic; color: var(--text-muted); }
+        .sub { margin: 30px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-style: italic; color: var(--text-main); }
         .hint { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); font-size: 1.05rem; font-style: italic; color: var(--text-muted); opacity: 0.8; }
 
-        /* Screen two: inside the inverted arch */
-        .screen-two { justify-content: flex-start; padding-top: 14vh; }
-        .intro { margin: 0; max-width: 34em; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.5; text-wrap: pretty; }
-        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin-top: 44px; max-width: 760px; font-size: 1.3rem; }
-        nav a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease, opacity 0.3s ease; }
-        nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent-color); }
-        .contact { margin-top: 34px; font-size: 1.15rem; font-style: italic; color: var(--text-muted); }
+        /* Screen two: v.1's prose inside the inverted arch; the contact line below the ring */
+        .screen-two { justify-content: flex-start; padding-top: 9vh; }
+        .prose { max-width: min(760px, 58vw); text-align: left; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; text-wrap: pretty; }
+        .prose p { margin: 0 0 0.75em; }
+        .prose strong { font-weight: 600; }
+        .prose .lead { margin-bottom: 1.1em; }
+        .prose .item { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 0.45em; }
+        .prose .last { margin-top: 1.1em; margin-bottom: 0; }
+        .contact { position: absolute; left: 0; right: 0; bottom: 5vh; margin: 0; padding: 0 24px; font-size: 1.15rem; font-style: italic; color: var(--text-muted); }
         .contact a { color: var(--text-main); font-style: normal; border-bottom: 1px solid var(--text-muted); }
 
         /* Portrait screens (phones): a larger ring, so screen two's content sits wholly inside the inverted arch */
         @media (max-aspect-ratio: 1/1) {
-            .ring-wrap { --r: 58vh; }
-            .screen-two { padding-top: 9vh; }
-            nav { gap: 8px 22px; margin-top: 30px; font-size: 1.15rem; }
-            .contact { margin-top: 24px; }
+            .ring-wrap { --r: 90vh; }
+            .screen-two { padding-top: 8vh; }
+            .prose { max-width: 100%; font-size: 0.92rem; line-height: 1.42; }
+            .contact { font-size: 1rem; bottom: 3vh; }
+        }
+        @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+            .prose { font-size: 0.84rem; line-height: 1.38; }
         }
 
         /* Theme button and the way back to v.1 */
@@ -82,15 +87,14 @@
         </section>
 
         <section class="screen screen-two">
-            <p class="intro">I am an interdisciplinary theorist oriented towards civilisation: its current condition, macro-history, and long-term future.</p>
-            <nav aria-label="Sections">
-                <a href="../#about">About</a>
-                <a href="../#mediums">Mediums</a>
-                <a href="../#projects-in-progress">Projects-in-Progress</a>
-                <a href="../#artifacts">Artifacts</a>
-                <a href="../#writings">Writings</a>
-                <a href="../#projects">Projects</a>
-            </nav>
+            <div class="prose">
+                <p class="lead">I am an interdisciplinary theorist oriented towards civilisation: its current condition, macro-history, and long-term future.</p>
+                <p class="item"><strong>&mdash; Civilisational Mechanics</strong>: a diagnostic account (etiology) of how the <em>generative dynamics</em> of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p>
+                <p class="item"><strong>&mdash; Civilisation Design</strong>: <em>blue skies social science</em> to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</p>
+                <p class="item"><strong>&mdash; Civilisational Transition</strong>: theory of systems change (macrostrategy) to move from the current system to a <em>viable life-world-system</em>, factoring counter-reactions, co-optation and catastrophic risk.</p>
+                <p class="item"><strong>&mdash; Civilisation Alignment</strong>: aligning the goals of all agents at all scales across all interactions - between individuals and institutions, humans and AIs - to ultimately steer the future of civilisation as an emergent whole.</p>
+                <p class="last">Across my writings, I principally draw on philosophy &ndash; and its method of <em>conceptual engineering</em> &ndash; to architect novel frames for understanding the world in the age of AI.</p>
+            </div>
             <p class="contact">Contact: <a href="mailto:maxjosephholly@outlook.com">maxjosephholly@outlook.com</a></p>
         </section>
     </main>
