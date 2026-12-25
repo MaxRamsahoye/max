@@ -66,12 +66,12 @@
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         .band-deep .band-h { margin-bottom: clamp(20px, 3.4vh, 44px); }
         .wrap { width: var(--wrap); margin: 0 auto; }
-        .band-name { margin: 0 0 clamp(18px, 2.8vh, 36px); font-family: var(--sans); font-size: clamp(52px, min(6.4vw, 9vh), 112px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
+        .band-name { margin: 0 0 clamp(24px, 3.8vh, 48px); font-family: var(--sans); font-size: clamp(52px, min(6.4vw, 9vh), 112px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .band-h { margin: 0; max-width: 1000px; font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(24px, min(2.9vw, 4.2vh), 40px); line-height: 1.12; text-wrap: balance; }
-        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 88px; row-gap: clamp(28px, 4.4vh, 68px); margin-top: clamp(30px, 5vh, 84px); }
-        .label { margin: 0 0 clamp(10px, 1.6vh, 16px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 104px; row-gap: clamp(36px, 5.8vh, 84px); margin-top: clamp(40px, 6.6vh, 104px); }
+        .label { margin: 0 0 clamp(12px, 2vh, 20px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .field-t { margin: 0; font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(18px, min(1.9vw, 2.8vh), 26px); line-height: 1.15; }
-        .field-d { margin: clamp(9px, 1.5vh, 14px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
+        .field-d { margin: clamp(12px, 1.9vh, 18px) 0 0; max-width: 560px; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.42; text-wrap: pretty; }
         .concepts { margin-top: clamp(26px, 3.8vh, 56px); }
         .concept-list { columns: 3; column-gap: 52px; margin: 0; padding: 0; list-style: none; max-width: 1180px; font-family: var(--sans); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.3; }
         .concept-list li { break-inside: avoid; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
@@ -167,7 +167,7 @@
         @keyframes fallLeft { to { transform: rotate(-22.5deg); } }
         @keyframes fallRight { to { transform: rotate(22.5deg); } }
         body.loading { overflow: hidden; }
-        body.loading .side-band, body.loading .corner, body.loading #progress-bar-track { opacity: 0; }
+        body.loading .site-menu, body.loading .side-band, body.loading .corner, body.loading #progress-bar-track { opacity: 0; }
         .side-band, .corner { transition: opacity 0.8s ease, background-color 0.4s ease; }
         #progress-bar-track { transition: opacity 0.8s ease, background-color 0.4s ease; }
 
@@ -177,6 +177,24 @@
         @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
 
         /* The theme button top right */
+        /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
+        .site-menu { position: fixed; z-index: 6; top: 16px; left: 18px; font-family: var(--caps); transition: opacity 0.8s ease; }
+        .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
+        .menu-btn span { display: block; height: 1.5px; background-color: currentColor; transition: transform 0.3s ease, opacity 0.3s ease; }
+        .site-menu.open .menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .site-menu.open .menu-btn span:nth-child(2) { opacity: 0; }
+        .site-menu.open .menu-btn span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+        .menu-items { list-style: none; margin: 6px 0 0; padding: 10px 0; min-width: 200px; background-color: var(--band-deep); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+        .site-menu.open .menu-items { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+        .menu-items a { display: flex; gap: 12px; padding: 9px 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-main); opacity: 0.7; transition: opacity 0.25s ease; }
+        .menu-items a b { font-weight: 500; opacity: 0.5; }
+        .menu-items a:hover, .menu-items a:focus-visible, .menu-items a[aria-current="true"] { opacity: 1; outline: none; }
+        .menu-items a[aria-current="true"] .mt { border-bottom: 1px solid currentColor; }
+        @media (min-width: 761px) {   /* on screen one the items lie open in a row */
+            .site-menu.row .menu-btn { display: none; }
+            .site-menu.row .menu-items { display: flex; gap: 4px; margin: 0; padding: 0; min-width: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+            .site-menu.row .menu-items a { padding: 11px 10px; }
+        }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         .corner.top { top: 22px; }
         .corner.bottom { bottom: 20px; }
@@ -213,6 +231,15 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18"></path><path d="M3 7.5h18"></path><path d="M3 12h18v9l-9-4.5L3 21z"></path></svg>
         </a>
     </div>
+    <nav class="site-menu row" aria-label="Screens">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-items" aria-label="Menu" title="Menu (m)"><span></span><span></span><span></span></button>
+        <ol class="menu-items" id="menu-items">
+            <li><a href="#" data-screen="0"><b>01</b><span class="mt">Home</span></a></li>
+            <li><a href="#" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
+            <li><a href="#" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
+            <li><a href="#" data-screen="3"><b>04</b><span class="mt">Concepts</span></a></li>
+        </ol>
+    </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
 
     <main class="page">
@@ -342,6 +369,29 @@
             if (typeof playClickSound === 'function') playClickSound();
             toScreen((at + 1) % screens.length);
         });
+
+        // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
+        const menu = document.querySelector('.site-menu');
+        const menuBtn = menu.querySelector('.menu-btn');
+        const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
+        const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+        let menuAt = -1;
+        const syncMenu = () => {
+            const at = screenAt();
+            menu.classList.toggle('row', at === 0);
+            if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
+            menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
+        };
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+        menuLinks.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); toScreen(+a.dataset.screen); }));
+        document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setMenu(false); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMenu(false);
+            if (e.key === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, [contenteditable]')) { if (!menu.classList.contains('row')) setMenu(!menu.classList.contains('open')); }
+        });
+        window.addEventListener('scroll', syncMenu, { passive: true });
+        window.addEventListener('resize', syncMenu);
+        syncMenu();
 
         // Over the quadrants the cursor turns light (dark over the white one), and the left column opens
         const quads = document.querySelector('.quads');
