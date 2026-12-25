@@ -35,12 +35,11 @@
         .screen { position: relative; z-index: 2; height: 100vh; height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
 
         /* The v.1 ring, scaled up: wide enough to arch across a landscape screen, tall enough to dome over a phone */
-        .ring-wrap { --r: min(90vh, max(56vw, 46vh)); position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); z-index: 1; pointer-events: none; }
+        /* Its width always spans the screen, so on screen one the arch ends in the bottom-left and bottom-right corners;
+           a circle where the screen allows, a taller oval on phones and a flatter one on very wide screens */
+        .ring-wrap { --rx: 50vw; --ry: 85vh; position: absolute; left: 0; top: 50%; width: 100vw; height: calc(var(--ry) * 2); margin-top: calc(var(--ry) * -1); z-index: 1; pointer-events: none; }
         .ring { position: absolute; inset: 0; border: 1px solid var(--accent-color); border-radius: 50%; opacity: 0.5; transition: border-color 0.4s ease; }
-        .orbit { position: absolute; inset: 0; animation: orbit 60s linear infinite; }
-        .node { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
-        @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) { .orbit { animation: none; transform: rotate(-30deg); } }
+        .node { position: absolute; top: 0; left: 0; margin: -4px 0 0 -4px; will-change: transform; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
 
         /* Screen one: under the arch */
         .screen-one { justify-content: flex-end; padding-bottom: 14vh; }
@@ -54,8 +53,8 @@
         @media (prefers-reduced-motion: reduce) { .down-wrap { animation: none; } }
 
         /* Screen two: v.1's prose inside the inverted arch; the contact line below the ring */
-        .screen-two { justify-content: flex-start; padding-top: 7vh; }
-        .prose { max-width: min(800px, 60vw); text-align: left; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.5; text-wrap: pretty; }
+        .screen-two { justify-content: flex-start; padding-top: 5vh; }
+        .prose { max-width: min(800px, 60vw); text-align: left; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.45; text-wrap: pretty; }
         .prose p { margin: 0 0 0.75em; }
         .prose strong { font-weight: 600; }
         .prose .lead { margin-bottom: 1.1em; }
@@ -66,7 +65,7 @@
 
         /* Portrait screens (phones): a larger ring, so screen two's content sits wholly inside the inverted arch */
         @media (max-aspect-ratio: 1/1) {
-            .ring-wrap { --r: 90vh; }
+            .ring-wrap { --ry: 90vh; }
             .screen-two { padding-top: 8vh; }
             .prose { max-width: 100%; font-size: 1rem; line-height: 1.42; }
             .contact { font-size: 1rem; bottom: 3vh; }
@@ -91,7 +90,7 @@
     <div class="corner right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
 
     <main class="page">
-        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="orbit"><div class="node"></div></div></div>
+        <div class="ring-wrap" aria-hidden="true"><div class="ring"></div><div class="node"></div></div>
 
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
@@ -162,13 +161,26 @@
         document.addEventListener('mouseover', (e) => { overClickable = !!e.target.closest('a, button'); syncHover(); });
         document.documentElement.addEventListener('mouseleave', () => { overClickable = false; nearRing = false; syncHover(); });
 
-        // Hovering the ring's line speeds the dot up, as on v.1
-        const ringWrap = document.querySelector('.ring-wrap'), orbit = document.querySelector('.orbit');
+        // The dot travels round the ring (circle or oval) once a minute, three times as fast while the pointer is on the line, as on v.1
+        const ringWrap = document.querySelector('.ring-wrap'), node = ringWrap.querySelector('.node');
+        const still = matchMedia('(prefers-reduced-motion: reduce)');
+        let angle = 0.35, speed = 1, last = 0;
+        function place() {
+            const rx = ringWrap.offsetWidth / 2, ry = ringWrap.offsetHeight / 2;
+            node.style.transform = `translate(${rx + rx * Math.sin(angle)}px, ${ry - ry * Math.cos(angle)}px)`;
+        }
+        function tick(now) {
+            if (last && !still.matches) angle += (now - last) / 1000 * (2 * Math.PI / 60) * speed;
+            last = now;
+            place();
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
         document.addEventListener('pointermove', (e) => {
-            const box = ringWrap.getBoundingClientRect();
-            const d = Math.hypot(e.clientX - (box.left + box.width / 2), e.clientY - (box.top + box.height / 2));
-            const near = Math.abs(d - box.width / 2) < 24;
-            orbit.getAnimations().forEach(a => { a.playbackRate = near ? 3 : 1; });
+            const box = ringWrap.getBoundingClientRect(), rx = box.width / 2, ry = box.height / 2;
+            const dx = (e.clientX - box.left - rx) / rx, dy = (e.clientY - box.top - ry) / ry;
+            const near = Math.abs(Math.hypot(dx, dy) - 1) * Math.min(rx, ry) < 24;
+            speed = near ? 3 : 1;
             if (near !== nearRing) { nearRing = near; syncHover(); }
         }, { passive: true });
     </script>
