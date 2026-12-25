@@ -54,6 +54,9 @@
             --bg-color: #0d1330;
             --text-main: #f1f3fa;
             --accent-color: #ffffff;
+            --cursor-dot: #ffffff;
+            --cursor-outline: rgba(255, 255, 255, 0.5);
+            --cursor-hover: rgba(255, 255, 255, 0.15);
             --text-muted: #767c99;
             --border-color: #1d2449;
         }
@@ -62,6 +65,9 @@
             --bg-color: #1a1c23;
             --text-main: #f4f5f8;
             --accent-color: #ffffff;
+            --cursor-dot: #ffffff;
+            --cursor-outline: rgba(255, 255, 255, 0.5);
+            --cursor-hover: rgba(255, 255, 255, 0.15);
             --text-muted: #8b92a5;
             --border-color: #2d313d;
         }
@@ -70,6 +76,9 @@
             --bg-color: #f4ecd8;
             --text-main: #1e1914;
             --accent-color: #000000;
+            --cursor-dot: #000000;
+            --cursor-outline: rgba(0, 0, 0, 0.5);
+            --cursor-hover: rgba(0, 0, 0, 0.08);
             --text-muted: #7a6e60;
             --border-color: #d5c7b3;
         }
@@ -78,6 +87,9 @@
             --bg-color: #ffffff;
             --text-main: #000000;
             --accent-color: #000000;
+            --cursor-dot: #000000;
+            --cursor-outline: rgba(0, 0, 0, 0.5);
+            --cursor-hover: rgba(0, 0, 0, 0.08);
             --text-muted: #666666;
             --border-color: #eeeeee;
         }
@@ -86,11 +98,20 @@
             --bg-color: #000000;
             --text-main: #fafafa;
             --accent-color: #ffffff;
+            --cursor-dot: #ffffff;
+            --cursor-outline: rgba(255, 255, 255, 0.5);
+            --cursor-hover: rgba(255, 255, 255, 0.15);
             --text-muted: #888888;
             --border-color: #222222;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+
+        /* The custom cursor, as on the homepage: a dot, and a ring that trails it and swells over anything clickable */
+        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 9999999; pointer-events: none; will-change: transform; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); backface-visibility: hidden; }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--cursor-dot); transition: background-color 0.4s ease; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--cursor-outline); transition: width 0.2s ease-out, height 0.2s ease-out, margin 0.2s ease-out, background-color 0.2s ease-out, border-color 0.4s ease; }
+        .cursor-hover .cursor-outline { width: 60px; height: 60px; background-color: var(--cursor-hover); border-color: transparent; }
         html { scrollbar-width: none; -ms-overflow-style: none; }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
@@ -218,6 +239,8 @@
     </script>
 </head>
 <body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
     <script>
         if (window.initialTheme !== 'midnight-blue') document.body.classList.add(`theme-${window.initialTheme}`);
@@ -598,5 +621,20 @@
     <script src="topo.js"></script>
     <script src="piano.js"></script>
     <script src="sound.js"></script>
+    <script>
+        // The custom cursor, as on the homepage: the dot follows at once, the ring trails it and swells over links, buttons and the divider line
+        (function () {
+            const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-outline');
+            window.addEventListener('mousemove', (e) => {
+                const at = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+                dot.style.transform = at;
+                ring.animate({ transform: at }, { duration: 500, fill: 'forwards' });
+            });
+            document.addEventListener('mouseover', (e) => {
+                document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button, .section-divider-hitbox'));
+            });
+            document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        })();
+    </script>
 </body>
 </html>
