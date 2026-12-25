@@ -119,6 +119,7 @@
         .quad { position: relative; display: flex; align-items: center; min-width: 0; min-height: 0; overflow: hidden; color: #f3efe6; }
         /* each panel draws the contour lines over its colour in its own ink (dark on the white and orange panels, light on the others), whatever the theme */
         .quad::before { content: ''; position: absolute; inset: 0; z-index: 0; background-color: var(--q); }
+        @media (min-aspect-ratio: 1001/1000) { .quads > .quad:nth-child(odd) { justify-content: flex-end; } }   /* left panels' text keeps to the middle line, as the right panels' does, so it travels with the divider */
         .q1 { --q: #c2410c; } .q2 { --q: #ffffff; color: #111111; } .q3 { --q: #0d1330; } .q4 { --q: #000000; }
         .q-topo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
         .q-topo canvas { display: block; width: 100%; height: 100%; }
