@@ -88,6 +88,20 @@
         .band { background-color: var(--band); transition: background-color 0.4s ease; }
         .band-main { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(40px, 6vh, 120px) 0 clamp(36px, 5.2vh, 104px); }
         .band-deep { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; background-color: var(--band-deep); padding: clamp(48px, 8vh, 120px) 0; }
+        /* Cybersynergetic and Molochian: the quadrants' panels, as two halves side by side */
+        .screen-duo { z-index: 2; display: flex; height: 100vh; height: 100svh; overflow: hidden; }
+        .duo { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1); }
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
+            .duo:has(.duo-a:hover) { grid-template-columns: 1.2fr 0.8fr; }
+            .duo:has(.duo-b:hover) { grid-template-columns: 0.8fr 1.2fr; }
+        }
+        .duo .duo-a { --q: #e8891c; color: #1a1208; } .duo .duo-b { --q: #9b1028; }
+        .duo .q-in { max-width: 720px; }
+        .duo .q-t { font-size: clamp(40px, 4.4vw, 76px); }
+        .duo .q-s { font-size: clamp(19px, 1.6vw, 24px); max-width: 30ch; }
+        .duo .q-go { margin-top: clamp(24px, 4vh, 40px); }
+        .duo .duo-a .q-n { opacity: 0.75; }
+        @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         .screen-writings { z-index: 2; display: flex; align-items: center; padding: clamp(64px, 9.5vh, 140px) 0; }
         .wp .wp-h { margin-bottom: clamp(28px, 5vh, 64px); }
@@ -388,8 +402,9 @@
             <li><a href="#" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
             <li><a href="#" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#" data-screen="4"><b>05</b><span class="mt">More</span></a></li>
-            <li><a href="#" data-screen="5"><b>06</b><span class="mt">Contact</span></a></li>
+            <li><a href="#" data-screen="4"><b>05</b><span class="mt">Projects</span></a></li>
+            <li><a href="#" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
+            <li><a href="#" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button></div>
@@ -473,6 +488,14 @@
             <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-duo" aria-label="Cybersynergetic and Molochian">
+            <div class="duo">
+            <a class="quad duo-a" href="https://cybersynergetic.com" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Literature Map</p><h2 class="q-t">Cybersynergetic</h2><p class="q-s">A literature map of the civilisational superintelligence alignment problem.</p><span class="q-go">cybersynergetic.com <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad duo-b" href="https://maxramsahoye1.wixstudio.com/molochian" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Timeline</p><h2 class="q-t">Molochian</h2><p class="q-s">The (in)human history of a memetic entity.</p><span class="q-go">Open the timeline <span aria-hidden="true">↗</span></span></div></a>
+            </div>
+            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+
         <section class="screen screen-writings" aria-labelledby="writings-h">
             <div class="wrap wp">
                 <h2 class="band-h wp-h" id="writings-h">Further Writings &amp; Other Projects</h2>
@@ -493,7 +516,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -727,6 +750,8 @@
             if (inView && !quads.classList.contains('left-open')) quads.classList.add('left-open', 'hold');   // the left column opens as screen three arrives
             if (!inView) quads.classList.remove('left-open', 'hold');
         }, { threshold: [0, 0.5, 1] }).observe(quads);
+        const duo = document.querySelector('.duo');
+        new IntersectionObserver(([entry]) => { if (entry.intersectionRatio > 0.5) document.body.classList.add('ui-light'); else if (!quads.getBoundingClientRect || quads.getBoundingClientRect().bottom < 0 || quads.getBoundingClientRect().top > innerHeight) document.body.classList.remove('ui-light'); }, { threshold: [0, 0.5, 1] }).observe(duo);
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
 
@@ -766,7 +791,7 @@
         });
         document.addEventListener('mouseover', (e) => {
             document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button'));
-            document.body.classList.toggle('over-white', !!e.target.closest('.q2'));
+            document.body.classList.toggle('over-white', !!e.target.closest('.q2, .duo-a'));
         });
         document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     </script>
