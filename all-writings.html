@@ -110,7 +110,45 @@
         .status { font-size: 19px; }
         .status a { text-decoration: underline; }
 
-        @media (max-width: 900px) { .collection-group { columns: 1; } }
+        /* View switch: the full list, or one collection at a time as on v.1's Writings section */
+        .views { display: inline-flex; margin-top: clamp(28px, 4.4vh, 48px); padding: 3px; border: 1px solid color-mix(in srgb, var(--text-main) 28%, transparent); border-radius: 999px; }
+        .view-btn { padding: 7px 16px; border: none; border-radius: 999px; background: none; color: var(--text-main); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: background-color 0.3s ease, color 0.3s ease; }
+        .view-btn[aria-pressed="true"] { background-color: var(--text-main); color: var(--bg-color); }
+        .views + .filters { margin-top: 18px; }
+        body.view-collections .filters, body.view-collections #collections { display: none; }
+        .aw-tabs[hidden] { display: none; }
+        /* Collections view: the collections down the left (grouped, as on v.1), the chosen one on the right */
+        .aw-tabs { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: start; }
+        .tabs-nav { position: sticky; top: 90px; display: flex; flex-direction: column; }
+        .tabs-break { height: 1px; margin: 12px 0; background-color: color-mix(in srgb, var(--text-main) 22%, transparent); }
+        .tab-btn { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 8px 0 8px 16px; border: none; background: none; color: var(--text-main); font-family: var(--sans); font-size: 15.5px; font-weight: 500; line-height: 1.3; text-align: left; opacity: 0.55; transition: opacity 0.25s ease; }
+        .tab-btn .n { flex: none; min-width: 1.6em; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.06em; color: var(--accent); }
+        .tab-btn::before { content: ''; position: absolute; left: 0; top: 50%; width: 3px; height: 0; background-color: var(--accent); transform: translateY(-50%); transition: height 0.3s ease; }
+        .tab-btn:hover, .tab-btn:focus-visible { opacity: 0.9; outline: none; }
+        .tab-btn[aria-selected="true"] { opacity: 1; font-weight: 700; }
+        .tab-btn[aria-selected="true"]::before { height: 70%; }
+        .tab-panel h2 { display: flex; align-items: baseline; gap: 14px; margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(30px, 3vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
+        .tab-panel h2 .count { font-family: var(--caps); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--accent); }
+        .tab-desc { margin: 12px 0 0; font-size: clamp(19px, 1.5vw, 22px); font-style: italic; opacity: 0.8; }
+        .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .subtab-btn { padding: 6px 13px; border: 1px solid color-mix(in srgb, var(--text-main) 28%, transparent); border-radius: 999px; background: none; color: var(--text-main); font-family: var(--sans); font-size: 14px; font-weight: 500; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+        .subtab-btn:hover { border-color: var(--text-main); }
+        .subtab-btn[aria-selected="true"] { background-color: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }
+        .tab-panel .collection { padding: 0; margin-top: 26px; }
+        .tab-panel.swap .tab-body { opacity: 0; transform: translateY(6px); }
+        .tab-body { transition: opacity 0.25s ease, transform 0.25s ease; }
+        .badge { flex: none; margin-left: auto; padding: 1px 6px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; }
+        .collection li a .badge + .t { order: -1; }
+        @media (max-width: 900px) {
+            .collection-group { columns: 1; }
+            .aw-tabs { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+            .tabs-nav { position: static; flex-direction: row; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+            .tabs-nav::-webkit-scrollbar { display: none; }
+            .tabs-break { width: 1px; height: auto; margin: 4px 4px; flex: none; }
+            .tab-btn { flex: none; padding: 7px 13px; border: 1px solid color-mix(in srgb, var(--text-main) 28%, transparent); border-radius: 999px; white-space: nowrap; opacity: 0.8; }
+            .tab-btn::before { display: none; }
+            .tab-btn[aria-selected="true"] { background-color: var(--text-main); color: var(--bg-color); opacity: 1; }
+        }
         @media (max-width: 760px) {
             :root { --wrap: calc(100vw - 40px); }
             .back-link { top: 22px; left: 20px; }
@@ -145,12 +183,20 @@
                 <p class="label">Writings</p>
                 <h1>All Writings</h1>
                 <p class="page-sub" id="summary">&nbsp;</p>
+                <div class="views" role="group" aria-label="View">
+                    <button type="button" class="view-btn" data-view="list" aria-pressed="true">List</button>
+                    <button type="button" class="view-btn" data-view="collections" aria-pressed="false">Collections</button>
+                </div>
                 <div class="filters" id="filters" role="group" aria-label="Filter by collection"></div>
             </div>
         </header>
         <section class="aw-body">
             <div class="wrap" id="collections">
                 <p class="status">Loading&hellip;</p>
+            </div>
+            <div class="wrap aw-tabs" id="tabs" hidden>
+                <nav class="tabs-nav" id="tabs-nav" aria-label="Collections"></nav>
+                <div class="tab-panel" id="tab-panel" aria-live="polite"></div>
             </div>
         </section>
     </main>
@@ -226,7 +272,8 @@
                     if (!h3) return;
                     const link = wrapper.querySelector('a[href]');
                     if (link) {
-                        items.push({ title: cleanTitle(h3), href: link.getAttribute('href'), nested: wrapper !== li.querySelector('.project-title-wrapper') });
+                        const first = wrapper === li.querySelector('.project-title-wrapper'), badge = first ? li.querySelector('.badge') : null;
+                        items.push({ title: cleanTitle(h3), href: link.getAttribute('href'), nested: !first, badge: badge ? badge.textContent.trim() : '' });
                     } else {
                         items.push({ title: cleanTitle(h3), label: true });
                     }
@@ -250,7 +297,8 @@
                         return { name: btn ? btn.textContent.trim() : '', items: readEntries(sub) };
                     })
                     : [{ name: '', items: readEntries(tab) }];
-                groups[groups.length - 1].push({ name, sections });
+                const desc = tab.querySelector('.tab-header p');
+                groups[groups.length - 1].push({ name, sections, desc: desc ? desc.textContent.trim() : '' });
             });
             return groups.filter(g => g.length);
         }
@@ -322,7 +370,9 @@
                                 const a = document.createElement('a');
                                 a.href = item.href; a.target = '_blank'; a.rel = 'noopener';
                                 const t = document.createElement('span'); t.className = 't'; t.appendChild(item.title);
-                                a.appendChild(t); li.appendChild(a);
+                                a.appendChild(t);
+                                if (item.badge) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = item.badge; a.appendChild(b); }
+                                li.appendChild(a);
                             }
                             ul.appendChild(li);
                         });
@@ -334,7 +384,103 @@
                 root.appendChild(groupEl);
             });
             buildFilters();
+            buildTabs(groups);
         }
+        // --- Collections view, after v.1's Writings section: the collections listed down the side, one shown at a time,
+        // with its sections as tabs; the arrow keys move through the collections ---
+        function listFor(items) {
+            const ul = document.createElement('ul');
+            items.forEach(item => {
+                const li = document.createElement('li');
+                if (item.label) { li.className = 'group-label'; li.appendChild(item.title.cloneNode(true)); }
+                else {
+                    if (item.nested) li.className = 'nested';
+                    const a = document.createElement('a'); a.href = item.href; a.target = '_blank'; a.rel = 'noopener';
+                    const t = document.createElement('span'); t.className = 't'; t.appendChild(item.title.cloneNode(true)); a.appendChild(t);
+                    if (item.badge) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = item.badge; a.appendChild(b); }
+                    li.appendChild(a);
+                }
+                ul.appendChild(li);
+            });
+            const wrap = document.createElement('div'); wrap.className = 'collection'; wrap.appendChild(ul);
+            return wrap;
+        }
+        let tabButtons = [], showTab;
+        function buildTabs(groups) {
+            const nav = document.getElementById('tabs-nav'), panel = document.getElementById('tab-panel');
+            const all = [];
+            groups.forEach((group, gi) => {
+                if (gi) { const br = document.createElement('div'); br.className = 'tabs-break'; br.setAttribute('aria-hidden', 'true'); nav.appendChild(br); }
+                group.forEach(c => all.push(c));
+                group.forEach(c => {
+                    const count = c.sections.reduce((n, s) => n + s.items.filter(i => !i.label).length, 0);
+                    const btn = document.createElement('button');
+                    btn.type = 'button'; btn.className = 'tab-btn'; btn.setAttribute('aria-selected', 'false');
+                    btn.innerHTML = `<span class="n">${count}</span><span>${c.name}</span>`;
+                    btn.addEventListener('click', () => showTab(all.indexOf(c)));
+                    nav.appendChild(btn); tabButtons.push(btn);
+                    c.count = count;
+                });
+            });
+            let current = -1, timer;
+            showTab = (i, instant) => {
+                if (i === current) return;
+                current = i;
+                tabButtons.forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
+                const c = all[i];
+                const fill = () => {
+                    panel.innerHTML = '';
+                    const body = document.createElement('div'); body.className = 'tab-body';
+                    const h2 = document.createElement('h2'); h2.textContent = c.name;
+                    const n = document.createElement('span'); n.className = 'count'; n.textContent = c.count; h2.appendChild(n);
+                    body.appendChild(h2);
+                    if (c.desc) { const d = document.createElement('p'); d.className = 'tab-desc'; d.textContent = c.desc.charAt(0).toUpperCase() + c.desc.slice(1) + '.'; body.appendChild(d); }
+                    const holder = document.createElement('div');
+                    const named = c.sections.filter(s => s.name);
+                    if (named.length) {
+                        const bar = document.createElement('div'); bar.className = 'subtabs'; bar.setAttribute('role', 'tablist');
+                        const subBtns = named.map((s, k) => {
+                            const b = document.createElement('button'); b.type = 'button'; b.className = 'subtab-btn'; b.setAttribute('role', 'tab'); b.textContent = s.name;
+                            b.addEventListener('click', () => pick(k)); bar.appendChild(b); return b;
+                        });
+                        const pick = (k) => { subBtns.forEach((b, m) => b.setAttribute('aria-selected', String(m === k))); holder.innerHTML = ''; holder.appendChild(listFor(named[k].items)); updateProgress(); };
+                        body.appendChild(bar); body.appendChild(holder); pick(0);
+                    } else {
+                        holder.appendChild(listFor(c.sections.flatMap(s => s.items))); body.appendChild(holder);
+                    }
+                    panel.appendChild(body);
+                    updateProgress();
+                };
+                clearTimeout(timer);
+                if (instant) { fill(); return; }
+                panel.classList.add('swap');
+                timer = setTimeout(() => { fill(); requestAnimationFrame(() => panel.classList.remove('swap')); }, 180);
+            };
+            showTab(0, true);
+            nav.addEventListener('keydown', (e) => {
+                if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+                e.preventDefault();
+                const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+                const next = (current + step + tabButtons.length) % tabButtons.length;
+                showTab(next); tabButtons[next].focus();
+            });
+        }
+        // --- The view switch (remembered on this device; ?view=collections opens straight into it) ---
+        const viewBtns = [...document.querySelectorAll('.view-btn')];
+        function setView(v) {
+            document.body.classList.toggle('view-collections', v === 'collections');
+            document.getElementById('tabs').hidden = v !== 'collections';
+            viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+            try { localStorage.setItem('aw-view', v); } catch (e) {}
+            updateProgress();
+        }
+        viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+        (function () {
+            let v = new URLSearchParams(location.search).get('view');
+            if (!v) { try { v = localStorage.getItem('aw-view'); } catch (e) {} }
+            setView(v === 'collections' ? 'collections' : 'list');
+        })();
+
         fetch('v1/index.html')
             .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
             .then(html => {
