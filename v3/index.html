@@ -167,8 +167,8 @@
         .concept-list .ar { flex: none; color: #ea580c; opacity: 0.85; transition: opacity 0.3s ease, transform 0.3s ease; }
         .concept-list a:hover .ar, .concept-list a:focus-visible .ar { opacity: 1; transform: translate(2px, -2px); }
         .concept-list a:hover .ct, .concept-list a:focus-visible .ct { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-        @media (max-width: 1100px) { .concept-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 640px) { .concept-groups { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 1100px) { .concept-groups { column-gap: 32px !important; } }
+        @media (max-width: 760px) { .concept-groups { grid-template-columns: minmax(0, 1fr); } }   /* three columns down to tablets, one on phones */
         .close { margin: 0; max-width: 820px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; text-wrap: pretty; }
 
         /* Screen three: the Companion page's panels, as four quadrants; a quadrant grows a little under the pointer */
@@ -588,9 +588,21 @@
                 current = null; show(keep || links[0], true);
                 panel.style.minHeight = h + 'px';
             };
-            size();
-            let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
-            document.fonts && document.fonts.ready.then(size);
+            // whatever the window, screen four's contents scale down just enough to stay on one screen (phones scroll instead)
+            const s4 = document.querySelector('.screen-four'), wrap4 = s4.querySelector('.wrap');
+            const fit = () => {
+                wrap4.style.zoom = '';
+                if (innerWidth < 761) return;
+                const over = s4.offsetHeight - innerHeight;
+                if (over <= 0) return;
+                const ch = wrap4.offsetHeight;
+                wrap4.style.zoom = Math.max(0.68, (ch - over - 4) / ch).toFixed(3);
+            };
+            const refit = () => { wrap4.style.zoom = ''; size(); fit(); };
+            refit();
+            let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 150); });
+            document.fonts && document.fonts.ready.then(refit);
+            window.addEventListener('load', refit);
         })();
 
         // Screen three's header band rises after three seconds on the screen, so the quadrants fill it; pointing where it was brings it back
