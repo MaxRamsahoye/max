@@ -7,11 +7,11 @@
     <meta name="robots" content="noindex">
     <script>
         // GitHub Pages serves this page for any address it has no file for. The homepage's screen addresses
-        // (/about, /research-projects, …) are sent on to the homepage, which opens on that screen and puts the address back.
+        // (/about, /research-projects, …) are sent on to the homepage's #about-style address, which opens on that screen.
         (function () {
             var slugs = ['about', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
             var m = location.pathname.match(new RegExp('^(.*/)(' + slugs.join('|') + ')/?$'));
-            if (m) location.replace(m[1] + '?s=' + m[2] + location.hash);
+            if (m) location.replace(m[1] + '#' + m[2]);
         })();
     </script>
     <style>

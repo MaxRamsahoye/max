@@ -500,12 +500,12 @@
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-items" aria-label="Menu" title="Menu (m)"><span></span><span></span><span></span></button>
         <ol class="menu-items" id="menu-items">
             <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
-            <li><a href="./about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
-            <li><a href="./research-projects" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
-            <li><a href="./conceptual-engineering" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="./companions" data-screen="4"><b>05</b><span class="mt">Companions</span></a></li>
-            <li><a href="./more" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
-            <li><a href="./contact" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
+            <li><a href="#about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
+            <li><a href="#research-projects" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#companions" data-screen="4"><b>05</b><span class="mt">Companions</span></a></li>
+            <li><a href="#more" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button></div>
@@ -869,8 +869,9 @@
             place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
         })();
 
-        // Each screen has its own address: /about, /research-projects, /conceptual-engineering, /companions, /more, /contact
+        // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
+        // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
         const SLUGS = ['', 'about', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
@@ -880,8 +881,8 @@
             return i > 0 ? i : 0;
         })();
         let urlReady = false, urlAt = -1;
-        const setAddress = (at) => { if (!urlReady || at === urlAt) return; urlAt = at; history.replaceState(null, '', BASE + SLUGS[at]); };
-        document.querySelectorAll('.menu-items a[data-screen]').forEach(a => { a.href = BASE + SLUGS[+a.dataset.screen]; });
+        const setAddress = (at) => { if (!urlReady || at === urlAt) return; urlAt = at; history.replaceState(null, '', BASE + (at ? '#' + SLUGS[at] : '')); };
+        document.querySelectorAll('.menu-items a[data-screen]').forEach(a => { const i = +a.dataset.screen; a.href = BASE + (i ? '#' + SLUGS[i] : ''); });
         function openStartScreen() {
             if (startScreen > 0) window.scrollTo(0, screens[startScreen].offsetTop);
             urlReady = true; setAddress(startScreen);
