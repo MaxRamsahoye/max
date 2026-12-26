@@ -95,17 +95,17 @@
         .wp-all { display: block; margin-top: clamp(18px, 3vh, 32px); padding: clamp(16px, 2.4vh, 24px) clamp(20px, 2vw, 28px); border-radius: 6px; background-color: var(--band-deep); transition: transform 0.35s ease, background-color 0.4s ease; }
         .wp-all-t { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--sans); font-weight: 700; font-size: clamp(20px, min(1.8vw, 3vh), 28px); letter-spacing: -0.025em; line-height: 1.1; }
         .wp-all-t span { color: #ea580c; transition: transform 0.35s ease; }
-        .wp-all-d { display: block; margin-top: 8px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; opacity: 0.85; }
+        .wp-all-d { display: block; margin-top: 8px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; }
         .wp-all:hover, .wp-all:focus-visible { transform: translateY(-3px); outline: none; }
         .wp-all:hover .wp-all-t span, .wp-all:focus-visible .wp-all-t span { transform: translateX(6px); }
         .wp-list { margin: 0; padding: 0; list-style: none; }
         .wp-list li { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
         .wp-list li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
         .wp-list a { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 20px; row-gap: 4px; padding: clamp(10px, 1.6vh, 16px) 0; outline: none; }
-        .wp-k { padding-top: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+        .wp-k { padding-top: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .wp-t { font-family: var(--sans); font-size: clamp(16px, 1.2vw, 18.5px); font-weight: 600; line-height: 1.3; }
         .wp-ar { color: #ea580c; transition: transform 0.3s ease; display: inline-block; }
-        .wp-d { font-size: clamp(15.5px, 1.1vw, 17.5px); line-height: 1.4; opacity: 0.8; }
+        .wp-d { font-size: clamp(15.5px, 1.1vw, 17.5px); line-height: 1.4; }
         .wp-list a:hover .wp-t, .wp-list a:focus-visible .wp-t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
         .wp-list a:hover .wp-ar, .wp-list a:focus-visible .wp-ar { transform: translate(2px, -2px); }
         @media (max-width: 900px) { .wp-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -129,7 +129,7 @@
         .foot-links a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
         .foot-links a:hover, .foot-links a:focus-visible { border-bottom-color: currentColor; outline: none; }
         .foot-links a span[aria-hidden="true"] { color: #ea580c; }   /* the ↗ arrows only */
-        .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-top: clamp(48px, 9vh, 120px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; }
+        .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-top: clamp(48px, 9vh, 120px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .foot .foot-main { margin-block: auto; }   /* the contact block sits in the middle of the screen */
         /* The definitions panel under the concepts: it shows the concept under the pointer (the first to begin with) */
         .concept-list li { position: relative; }
@@ -233,12 +233,12 @@
         .q-topo canvas { display: block; width: 100%; height: 100%; }
         @media (max-width: 900px) { .q-topo { opacity: .18; } }
         .q-in { container-type: inline-size; position: relative; z-index: 2; width: 100%; max-width: 640px; padding: 0 clamp(28px, 4.5vw, 72px); }
-        .q-n { margin: 0 0 16px; font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+        .q-n { margin: 0 0 16px; font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
         .q-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.03; }
         .q-s { margin: 14px 0 0; font-style: italic; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.35; text-wrap: pretty; }
         @media (min-aspect-ratio: 1001/1000) { .q-s.q-one-line-s { white-space: nowrap; font-size: min(clamp(17px, 1.45vw, 21px), 3.75cqi); } }
         .q-t.q-one-line { white-space: nowrap; font-size: min(clamp(30px, 3.3vw, 52px), 9.4cqi); }
-        .q-d { margin: 14px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; opacity: 0.82; text-wrap: pretty; }
+        .q-d { margin: 14px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; text-wrap: pretty; }
         .q-go { display: inline-block; margin-top: 24px; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; overflow-wrap: anywhere; transition: opacity 0.3s ease; }
         .quad:hover .q-go, .quad:focus-visible .q-go { opacity: 0.7; }
         .quad:focus-visible { outline: none; }
@@ -323,8 +323,8 @@
         .menu-items { list-style: none; margin: 6px 0 0; padding: 10px 0; min-width: 200px; background-color: var(--band-deep); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
         .site-menu.no-anim .menu-items, .site-menu.no-anim .menu-btn span { transition: none !important; }
         .site-menu.open .menu-items { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }
-        .menu-items a { display: flex; align-items: baseline; gap: 10px; padding: 9px 18px; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-main); opacity: 0.7; transition: opacity 0.25s ease; }
-        .menu-items a b { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; opacity: 0.5; }
+        .menu-items a { display: flex; align-items: baseline; gap: 10px; padding: 9px 18px; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-main); transition: opacity 0.25s ease; }
+        .menu-items a b { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; }
         .menu-items a:hover, .menu-items a:focus-visible, .menu-items a[aria-current="true"] { opacity: 1; outline: none; }
         .menu-items a[aria-current="true"] .mt { border-bottom: 1px solid currentColor; }
         @media (min-width: 761px) {   /* on screen one the items lie open in a row */
@@ -334,7 +334,7 @@
         }
         /* Notes on the theme button and the arrows: what they do and their key, on hover */
         .note { position: absolute; z-index: 7; top: 50%; right: calc(100% + 12px); display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background-color: var(--text-main); color: var(--bg-color); font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(6px, -50%); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; }
-        .note kbd { padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font: inherit; letter-spacing: 0.04em; opacity: 0.75; }
+        .note kbd { padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font: inherit; letter-spacing: 0.04em; }
         .theme-btn:hover .note, .theme-btn:focus-visible .note, .screen-arrow:hover .note, .screen-arrow:focus-visible .note, .down:hover .note, .down:focus-visible .note { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity 0.25s ease, transform 0.25s ease; }
         .theme-btn { position: relative; }
         .theme-btn:hover .note { transform: translate(0, -50%) scale(0.87); transform-origin: right center; }   /* undo the button's own hover growth */
