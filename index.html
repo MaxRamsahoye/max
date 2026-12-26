@@ -129,12 +129,14 @@
         @media (max-width: 900px) { .wp-grid { grid-template-columns: minmax(0, 1fr); } }
         /* Screen five: the footer, contact first */
         .screen-five { z-index: 2; display: flex; flex-direction: column; }
-        .foot { flex: 1 0 auto; display: flex; flex-direction: column; padding: clamp(110px, 16vh, 200px) 0 clamp(20px, 3.4vh, 36px); }
+        .foot { flex: 1 0 auto; display: flex; flex-direction: column; padding: clamp(110px, 16vh, 200px) 0 0; }
+        .foot.band { background-color: transparent; }   /* the contour landscape shows above the row of links */
+        .foot-band { background-color: var(--band); padding: clamp(34px, 5.6vh, 64px) 0 clamp(20px, 3.4vh, 36px); transition: background-color 0.4s ease; }
         .foot-h { margin: clamp(20px, 3vh, 32px) 0 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, min(4.2vw, 6.6vh), 64px); letter-spacing: -0.035em; line-height: 1.04; }
         .foot-email { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-top: clamp(36px, 6vh, 68px); padding: 0 0 5px; border: none; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: none; color: var(--text-main); font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); text-align: left; transition: border-color 0.3s ease; }
         .foot-email:hover, .foot-email:focus-visible { border-bottom-color: currentColor; outline: none; }
         .fe-tip { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #ea580c; }
-        .foot-links { display: flex; flex-direction: column; gap: clamp(24px, 3.8vh, 44px); margin-top: clamp(44px, 7vh, 84px); font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
+        .foot-links { display: flex; flex-direction: column; gap: clamp(24px, 3.8vh, 44px); margin-top: 0; font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
         .fl-row { display: flex; flex-wrap: wrap; gap: 12px 36px; }
         .fl-row[hidden] { display: none; }
         .fl-projects { gap: 20px 48px; }
@@ -147,8 +149,8 @@
         .foot-links a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
         .foot-links a:hover, .foot-links a:focus-visible { border-bottom-color: currentColor; outline: none; }
         .foot-links a span[aria-hidden="true"] { color: #ea580c; }   /* the ↗ arrows only */
-        .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-top: clamp(48px, 9vh, 120px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-        .foot .foot-main { margin-block: auto; }   /* the contact block sits in the middle of the screen */
+        .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-top: clamp(30px, 5vh, 60px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        .foot .foot-main { margin-block: auto; padding-bottom: clamp(40px, 7vh, 90px); }   /* the contact block sits in the middle of the screen */
         /* The definitions panel under the concepts: it shows the concept under the pointer (the first to begin with) */
         .concept-list li { position: relative; }
         .concept-list li::before { content: ''; position: absolute; left: 0; top: 50%; width: 3px; height: 0; background-color: #ea580c; transform: translateY(-50%); transition: height 0.3s ease; }
@@ -345,7 +347,7 @@
         .menu-items a b { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; }
         .menu-items a:hover, .menu-items a:focus-visible, .menu-items a[aria-current="true"] { opacity: 1; outline: none; }
         .menu-items a[aria-current="true"] .mt { border-bottom: 1px solid currentColor; }
-        @media (min-width: 761px) {   /* on screen one the items lie open in a row */
+        @media (min-width: 1100px) {   /* on screen one the items lie open in a row (narrower screens keep the hamburger) */
             .site-menu.row .menu-btn { display: none; }
             .site-menu.row .menu-items { display: flex; gap: 4px; margin: 0; padding: 0; min-width: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
             .site-menu.row .menu-items a { padding: 10px 12px; }
@@ -536,22 +538,26 @@
                     <p class="label reveal" style="--i: 0">Contact</p>
                     <h2 class="foot-h reveal" id="contact-h" style="--i: 1">Correspondence, conversation<br>and collaboration welcome.</h2>
                     <button type="button" class="foot-email reveal" style="--i: 2" data-email="maxjosephholly@outlook.com"><span class="fe-addr">maxjosephholly@outlook.com</span><span class="fe-tip">click to copy</span></button>
-                    <nav class="foot-links reveal" style="--i: 3" aria-label="Elsewhere">
-                        <div class="fl-row fl-projects">
-                            <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Papers <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="8" width="17" height="21" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></span></a>
-                            <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Map <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="currentColor"/></svg></span></a>
-                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><span class="fl-t">Global Maxima <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.7H3zM3 6.6h18v2.7H3zM3 11.2h18V22l-9-5.1L3 22z"/></svg></span></a>
-                            <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><span class="fl-t">The Metacrisis Defined <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 966.5 966.5" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="44" stroke-linejoin="round" d="M42.6 782.1L42.6 782.1Q46.5 774.3 54.8 775.2L54.8 775.2Q59.7 775.2 64 775.2L64 775.2Q83.6 774.7 96.3 771.8L96.3 771.8Q111.9 767.9 119.2 753Q126.5 738.1 128.7 726.6Q130.9 715.2 132.9 684.9L132.9 684.9Q133.9 677.1 133.9 672.2L133.9 672.2Q136.8 625.3 144.4 534.8Q151.9 444.2 155.8 371.7Q159.8 299.2 159.8 234.2L159.8 234.2Q159.8 211.3 148.8 203.2Q137.8 195.2 104.6 192.2L104.6 192.2Q90.9 190.8 90.9 176.1L90.9 176.1Q90.9 172.2 91.9 167.8L91.9 167.8Q94.3 154.6 106.5 154.6L106.5 154.6Q108.5 154.6 110.9 155.1L110.9 155.1Q145.6 157.1 186.1 157.1L186.1 157.1Q213 157.1 241.8 156.1L241.8 156.1Q260.8 156.1 265.7 165.9L265.7 165.9L479.6 653.2Q482.5 659 489.1 652.9Q495.7 646.8 498.6 641L498.6 641L703.7 167.8Q710.5 155.6 728.6 156.1L728.6 156.1Q763.8 157.1 796.5 157.1Q829.2 157.1 859.9 156.1L859.9 156.1Q860.9 156.1 864.3 156.1Q867.8 156.1 868.2 156.1Q868.7 156.1 870.7 157.1Q872.6 158 873.1 159.5Q873.6 161 874.6 163.9L874.6 163.9Q877.5 187.8 869.7 188.8L869.7 188.8L859 189.8Q822.8 192.7 813.3 201.7Q803.8 210.8 803.8 231.8L803.8 231.8Q803.8 240.6 805.3 255.7Q806.7 270.8 806.7 273.8L806.7 273.8L833.6 669.8Q838.5 741.5 850.7 757.2Q862.9 772.8 909.8 772.8L909.8 772.8Q925.9 772.8 927.8 784L927.8 784L927.8 801.1Q926.8 808.9 912.7 808.9L912.7 808.9Q878.5 809.9 830.7 809.9L830.7 809.9Q758.4 809.9 653.9 807.9L653.9 807.9Q647.1 807.9 644.6 801.1L644.6 801.1Q642.7 792.3 644.6 782.1L644.6 782.1Q644.6 774.3 661.7 773.8L661.7 773.8Q715.9 773.8 729.6 752.8L729.6 752.8Q739.3 737.1 739.3 703L739.3 703Q739.3 690.3 737.9 675.1L737.9 675.1Q723.7 433.9 714 287L714 287Q714 279.1 705.7 287.9L705.7 287.9Q702.7 290.9 701.7 294.8L701.7 294.8L481.5 807Q480.6 811.9 466.1 811.9Q451.7 811.9 449.8 807L449.8 807L223.7 296.2Q220.8 289.4 214.9 289.9L214.9 289.9Q212 290.9 211.5 293.8L211.5 293.8L188.6 666.8Q186.6 706.9 186.6 717.1L186.6 717.1Q186.6 745.9 201.3 758.4Q215.9 770.8 256.9 775.2L256.9 775.2Q268.2 775.2 269.6 784L269.6 784Q273.5 798.2 267.7 804L267.7 804Q266.7 805 255.9 807.9L255.9 807.9Q216.4 808.9 164.4 808.9Q112.4 808.9 47.9 807.9L47.9 807.9Q38.7 806 38.7 797.2L38.7 797.2Q38.7 790.9 42.6 782.1Z"/></svg></span></a>
-                        </div>
-                        <div class="fl-row" hidden>
-                            <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
-                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
-                            <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </nav>
                 </div>
-                <div class="wrap foot-bot">
-                    <span>© 2026 Max Ramsahoye · Civilisation Theory</span>
+                <div class="foot-band">
+                    <div class="wrap">
+                        <nav class="foot-links reveal" style="--i: 3" aria-label="Elsewhere">
+                            <div class="fl-row fl-projects">
+                                <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Papers <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="8" width="17" height="21" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></span></a>
+                                <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Map <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="currentColor"/></svg></span></a>
+                                <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><span class="fl-t">Global Maxima <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.7H3zM3 6.6h18v2.7H3zM3 11.2h18V22l-9-5.1L3 22z"/></svg></span></a>
+                                <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><span class="fl-t">The Metacrisis Defined <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 966.5 966.5" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="44" stroke-linejoin="round" d="M42.6 782.1L42.6 782.1Q46.5 774.3 54.8 775.2L54.8 775.2Q59.7 775.2 64 775.2L64 775.2Q83.6 774.7 96.3 771.8L96.3 771.8Q111.9 767.9 119.2 753Q126.5 738.1 128.7 726.6Q130.9 715.2 132.9 684.9L132.9 684.9Q133.9 677.1 133.9 672.2L133.9 672.2Q136.8 625.3 144.4 534.8Q151.9 444.2 155.8 371.7Q159.8 299.2 159.8 234.2L159.8 234.2Q159.8 211.3 148.8 203.2Q137.8 195.2 104.6 192.2L104.6 192.2Q90.9 190.8 90.9 176.1L90.9 176.1Q90.9 172.2 91.9 167.8L91.9 167.8Q94.3 154.6 106.5 154.6L106.5 154.6Q108.5 154.6 110.9 155.1L110.9 155.1Q145.6 157.1 186.1 157.1L186.1 157.1Q213 157.1 241.8 156.1L241.8 156.1Q260.8 156.1 265.7 165.9L265.7 165.9L479.6 653.2Q482.5 659 489.1 652.9Q495.7 646.8 498.6 641L498.6 641L703.7 167.8Q710.5 155.6 728.6 156.1L728.6 156.1Q763.8 157.1 796.5 157.1Q829.2 157.1 859.9 156.1L859.9 156.1Q860.9 156.1 864.3 156.1Q867.8 156.1 868.2 156.1Q868.7 156.1 870.7 157.1Q872.6 158 873.1 159.5Q873.6 161 874.6 163.9L874.6 163.9Q877.5 187.8 869.7 188.8L869.7 188.8L859 189.8Q822.8 192.7 813.3 201.7Q803.8 210.8 803.8 231.8L803.8 231.8Q803.8 240.6 805.3 255.7Q806.7 270.8 806.7 273.8L806.7 273.8L833.6 669.8Q838.5 741.5 850.7 757.2Q862.9 772.8 909.8 772.8L909.8 772.8Q925.9 772.8 927.8 784L927.8 784L927.8 801.1Q926.8 808.9 912.7 808.9L912.7 808.9Q878.5 809.9 830.7 809.9L830.7 809.9Q758.4 809.9 653.9 807.9L653.9 807.9Q647.1 807.9 644.6 801.1L644.6 801.1Q642.7 792.3 644.6 782.1L644.6 782.1Q644.6 774.3 661.7 773.8L661.7 773.8Q715.9 773.8 729.6 752.8L729.6 752.8Q739.3 737.1 739.3 703L739.3 703Q739.3 690.3 737.9 675.1L737.9 675.1Q723.7 433.9 714 287L714 287Q714 279.1 705.7 287.9L705.7 287.9Q702.7 290.9 701.7 294.8L701.7 294.8L481.5 807Q480.6 811.9 466.1 811.9Q451.7 811.9 449.8 807L449.8 807L223.7 296.2Q220.8 289.4 214.9 289.9L214.9 289.9Q212 290.9 211.5 293.8L211.5 293.8L188.6 666.8Q186.6 706.9 186.6 717.1L186.6 717.1Q186.6 745.9 201.3 758.4Q215.9 770.8 256.9 775.2L256.9 775.2Q268.2 775.2 269.6 784L269.6 784Q273.5 798.2 267.7 804L267.7 804Q266.7 805 255.9 807.9L255.9 807.9Q216.4 808.9 164.4 808.9Q112.4 808.9 47.9 807.9L47.9 807.9Q38.7 806 38.7 797.2L38.7 797.2Q38.7 790.9 42.6 782.1Z"/></svg></span></a>
+                            </div>
+                            <div class="fl-row" hidden>
+                                <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
+                                <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
+                                <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="wrap foot-bot">
+                        <span>© 2026 Max Ramsahoye · Civilisation Theory</span>
+                    </div>
                 </div>
             </footer>
             <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Back to top <kbd>Backspace</kbd></span></button>
