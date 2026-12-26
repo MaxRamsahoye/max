@@ -244,16 +244,17 @@
         body .screen-four .s4-mid .label { margin-bottom: clamp(14px, 2.4vh, 30px); }
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         @media (min-width: 761px) {   /* screen four side by side: the title across the top, the concepts on the left, the definition on the right */
-            body .screen-four .s4 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto minmax(0, 1fr); }
+            body .screen-four .s4 { display: grid; --l4: clamp(48px, 4.4vw, 72px); --r4: calc((100vw - var(--wrap)) / 2); --m4: calc((var(--l4) + var(--r4)) / 2);   /* equal margins either side, the layout's widths kept */
+                grid-template-columns: calc(var(--r4) + var(--wrap) * 0.4 + var(--m4) - var(--l4)) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
             body .screen-four .s4-top { background-color: var(--band-edge); }
             body .screen-four .s4-mid { background-color: color-mix(in srgb, var(--band-edge) 50%, var(--band-deep)); transition: background-color 0.4s ease; }   /* the concepts between the top band's shade and the definition's */
             body .screen-four .s4-top { grid-column: 1 / -1; grid-row: 1; }
             body .screen-four .s4-mid { grid-column: 1; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
             body .screen-four .s4-bot { grid-column: 2; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
-            body .screen-four .s4-top > .wrap { width: auto; margin: 0; padding-left: clamp(48px, 4.4vw, 72px); padding-right: clamp(48px, 4.4vw, 72px); }   /* level with the concepts' first column */
-            body .screen-four .s4-top .close { font-size: min(clamp(22px, min(2.1vw, 3.6vh), 32px), calc((100vw - clamp(48px, 4.4vw, 72px) - 96px) / var(--close-em, 39.2))); }
-            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: clamp(48px, 4.4vw, 72px); padding-right: clamp(24px, 2.4vw, 44px); }
-            body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(40px, 4vw, 72px); padding-right: clamp(48px, 4.4vw, 72px); }   /* out to the screen's right margin, as the concepts reach its left */
+            body .screen-four .s4-top > .wrap { width: auto; margin: 0; padding-left: var(--m4); padding-right: var(--m4); }   /* level with the concepts' first column */
+            body .screen-four .s4-top .close { font-size: min(clamp(22px, min(2.1vw, 3.6vh), 32px), calc((100vw - 2 * var(--m4)) / var(--close-em, 39.2))); }
+            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: var(--m4); padding-right: clamp(24px, 2.4vw, 44px); }
+            body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(32px, 3.4vw, 64px); padding-right: var(--m4); }
             body .screen-four .s4-mid .concept-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(18px, 3vh, 36px); }   /* the four groups two by two */
             body .screen-four .s4-mid .concept-groups { column-gap: clamp(16px, 1.6vw, 30px) !important; }
             body .screen-four .s4-mid .concept-list .ct { hyphens: auto; }
