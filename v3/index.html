@@ -171,6 +171,18 @@
             body .cd-kicker { margin: 0; } .cd-go { margin-top: 0; }
             body .screen-four .label { margin-bottom: clamp(18px, 2.8vh, 46px); }
         }
+        /* Screen four in three bands: the title and line above and the definition below on the darker shade, the concepts between */
+        body.theme-pure-black { --band-edge: #000000; } body.theme-pure-white { --band-edge: #d5e1ef; }
+        body .screen-four .s4 { padding: 0; justify-content: flex-start; }
+        .s4-top, .s4-bot { flex: none; background-color: var(--band-edge); transition: background-color 0.4s ease; }
+        .s4-top { padding: clamp(70px, 10.5vh, 130px) 0 clamp(24px, 4vh, 48px); }
+        .s4-mid { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(22px, 3.8vh, 52px) 0; }
+        .s4-mid > .wrap { width: var(--wrap); }
+        .s4-bot { padding: clamp(18px, 3vh, 36px) 0 clamp(26px, 4.6vh, 60px); }
+        body .screen-four .s4-mid .concepts { margin-top: 0; }
+        body .s4-bot .concept-def { margin-top: 0; padding-top: 0; border-top: none; }
+        /* the line under the title runs on one line, shrinking a little where the screen is narrow */
+        @media (min-width: 761px) { body .screen-four .s4-top .close { max-width: none; white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 27px), calc(((100vw + var(--wrap)) / 2 - 96px) / 71)); } }   /* it may run past the column, to the screen's right margin */
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
@@ -463,10 +475,12 @@
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
-            <div class="band band-deep">
-                <div class="wrap">
+            <div class="band band-deep s4">
+                <div class="s4-top"><div class="wrap">
                     <h2 class="band-h reveal" id="concepts-h" style="--i: 0">Conceptual Engineering: Designing Novel Concepts</h2>
                     <p class="close reveal" style="--i: 1">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for <em>critically</em> understanding the world in the age of AI.</p>
+                </div></div>
+                <div class="s4-mid"><div class="wrap">
                     <div class="concepts reveal" style="--i: 2">
                         <p class="label"><span class="concept-count">16</span> Concepts: Critical Philosophy of Political Economy</p>
                         <div class="concept-groups">
@@ -496,13 +510,15 @@
                                 <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#philosophical-zombie-apocalypse" target="_blank" rel="noopener" data-def="The &lt;em&gt;philosophical zombie apocalypse&lt;/em&gt; borrows the philosopher’s “zombie” – a being behaviourally identical to a person but without conscious experience – to describe a world increasingly populated by artificial agents that speak, persuade and act like people. Whether or not such systems are conscious, a society saturated by them faces deep confusion about personhood, trust and moral status."><span class="ct">The Philosophical Zombie Apocalypse</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             </ul></div>
                         </div>
+                        <script>(function () { var c = document.querySelector('.concept-count'); if (c) c.textContent = document.querySelectorAll('.concept-list li').length; })();</script>
+                    </div>
+                </div></div>
+                <div class="s4-bot"><div class="wrap">
                         <div class="concept-def" aria-live="polite">
                             <div class="cd-side"><p class="cd-kicker">Definition</p><h4 class="cd-t"></h4><a class="cd-go" href="#" target="_blank" rel="noopener"></a></div>
                             <p class="cd-d"></p>
                         </div>
-                        <script>(function () { var c = document.querySelector('.concept-count'); if (c) c.textContent = document.querySelectorAll('.concept-list li').length; })();</script>
-                    </div>
-                </div>
+                </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
@@ -698,7 +714,7 @@
                 panel.style.minHeight = h + 'px';
             };
             // whatever the window, screen four's contents scale down just enough to stay on one screen (phones scroll instead)
-            const s4 = document.querySelector('.screen-four'), wrap4 = s4.querySelector('.wrap');
+            const s4 = document.querySelector('.screen-four'), wrap4 = s4.querySelector('.s4');
             const fit = () => {
                 wrap4.style.zoom = '';
                 if (innerWidth < 761) return;
