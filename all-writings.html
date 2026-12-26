@@ -139,6 +139,26 @@
         .tab-body { transition: opacity 0.25s ease, transform 0.25s ease; }
         .badge { flex: none; margin-left: auto; padding: 1px 6px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; }
         .collection li a .badge + .t { order: -1; }
+        /* Collections view fits the screen: a compact header, then the collections and the chosen one filling the rest,
+           each scrolling on its own when it runs long (phones scroll the page as usual) */
+        @media (min-width: 901px) {
+            html:has(body.view-collections), body.view-collections { height: 100%; overflow: hidden; }
+            body.view-collections main { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+            body.view-collections .aw-head { flex: none; padding: clamp(72px, 10vh, 112px) 0 clamp(16px, 2.6vh, 30px); }
+            body.view-collections .aw-head .label { display: none; }
+            body.view-collections h1 { font-size: clamp(32px, min(4vw, 6.4vh), 68px); }
+            body.view-collections .page-sub { margin-top: clamp(8px, 1.4vh, 16px); font-size: clamp(17px, min(1.4vw, 2.4vh), 22px); }
+            body.view-collections .views { margin-top: clamp(14px, 2.4vh, 28px); }
+            body.view-collections .aw-body { flex: 1 1 auto; min-height: 0; padding: clamp(22px, 3.6vh, 44px) 0; }
+            body.view-collections .aw-tabs { height: 100%; grid-template-rows: minmax(0, 1fr); }
+            body.view-collections .tabs-nav { position: static; height: 100%; overflow-y: auto; scrollbar-width: none; }
+            body.view-collections .tab-panel { height: 100%; overflow-y: auto; scrollbar-width: none; padding-right: 8px; }
+            body.view-collections .tabs-nav::-webkit-scrollbar, body.view-collections .tab-panel::-webkit-scrollbar { display: none; }
+            body.view-collections .aw-tabs { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); }
+            body.view-collections .tab-btn { padding-top: clamp(3px, 0.6vh, 7px); padding-bottom: clamp(3px, 0.6vh, 7px); font-size: clamp(13.5px, min(1.05vw, 1.9vh), 15.5px); }
+            body.view-collections .tabs-break { margin: clamp(4px, 0.9vh, 12px) 0; }
+            body.view-collections #progress-bar-track, body.view-collections .to-top { display: none; }
+        }
         @media (max-width: 900px) {
             .collection-group { columns: 1; }
             .aw-tabs { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
