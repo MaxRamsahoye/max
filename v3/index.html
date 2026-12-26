@@ -125,6 +125,9 @@
         .fl-row { display: flex; flex-wrap: wrap; gap: 12px 36px; }
         .fl-row[hidden] { display: none; }
         .fl-projects { gap: 20px 48px; }
+        .fl-projects .fl-li { margin-left: clamp(36px, 5vw, 96px); }   /* LinkedIn stands a little apart from the four projects */
+        .fe-ic { flex: none; align-self: center; width: 0.85em; height: 0.85em; margin-right: -2px; }
+        @media (max-width: 760px) { .fl-projects .fl-li { margin-left: 0; margin-top: 14px; } }
         .fl-projects a { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 24px; border-bottom: none !important; }
         .fl-projects .fl-t { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
         .fl-projects a:hover .fl-t, .fl-projects a:focus-visible .fl-t { border-bottom-color: currentColor; }
@@ -354,7 +357,7 @@
         .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
         .screen-three .screen-arrow .note { background-color: #f3efe6; color: #111111; }
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
-        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
+        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band, body.on-s7 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
@@ -528,7 +531,7 @@
                 <div class="wrap foot-main">
                     <p class="label reveal" style="--i: 0">Contact</p>
                     <h2 class="foot-h reveal" id="contact-h" style="--i: 1">Correspondence, conversation<br>and collaboration welcome.</h2>
-                    <button type="button" class="foot-email reveal" style="--i: 2" data-email="maxjosephholly@outlook.com"><span class="fe-addr">maxjosephholly@outlook.com</span><span class="fe-tip">click to copy</span></button>
+                    <button type="button" class="foot-email reveal" style="--i: 2" data-email="maxjosephholly@outlook.com"><svg class="fe-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="fe-addr">maxjosephholly@outlook.com</span><span class="fe-tip">click to copy</span></button>
                 </div>
                 <div class="foot-band">
                     <div class="wrap">
@@ -538,6 +541,7 @@
                                 <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Map <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="currentColor"/></svg></span></a>
                                 <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><span class="fl-t">Global Maxima <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.7H3zM3 6.6h18v2.7H3zM3 11.2h18V22l-9-5.1L3 22z"/></svg></span></a>
                                 <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><span class="fl-t">The Metacrisis Defined <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 966.5 966.5" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="44" stroke-linejoin="round" d="M42.6 782.1L42.6 782.1Q46.5 774.3 54.8 775.2L54.8 775.2Q59.7 775.2 64 775.2L64 775.2Q83.6 774.7 96.3 771.8L96.3 771.8Q111.9 767.9 119.2 753Q126.5 738.1 128.7 726.6Q130.9 715.2 132.9 684.9L132.9 684.9Q133.9 677.1 133.9 672.2L133.9 672.2Q136.8 625.3 144.4 534.8Q151.9 444.2 155.8 371.7Q159.8 299.2 159.8 234.2L159.8 234.2Q159.8 211.3 148.8 203.2Q137.8 195.2 104.6 192.2L104.6 192.2Q90.9 190.8 90.9 176.1L90.9 176.1Q90.9 172.2 91.9 167.8L91.9 167.8Q94.3 154.6 106.5 154.6L106.5 154.6Q108.5 154.6 110.9 155.1L110.9 155.1Q145.6 157.1 186.1 157.1L186.1 157.1Q213 157.1 241.8 156.1L241.8 156.1Q260.8 156.1 265.7 165.9L265.7 165.9L479.6 653.2Q482.5 659 489.1 652.9Q495.7 646.8 498.6 641L498.6 641L703.7 167.8Q710.5 155.6 728.6 156.1L728.6 156.1Q763.8 157.1 796.5 157.1Q829.2 157.1 859.9 156.1L859.9 156.1Q860.9 156.1 864.3 156.1Q867.8 156.1 868.2 156.1Q868.7 156.1 870.7 157.1Q872.6 158 873.1 159.5Q873.6 161 874.6 163.9L874.6 163.9Q877.5 187.8 869.7 188.8L869.7 188.8L859 189.8Q822.8 192.7 813.3 201.7Q803.8 210.8 803.8 231.8L803.8 231.8Q803.8 240.6 805.3 255.7Q806.7 270.8 806.7 273.8L806.7 273.8L833.6 669.8Q838.5 741.5 850.7 757.2Q862.9 772.8 909.8 772.8L909.8 772.8Q925.9 772.8 927.8 784L927.8 784L927.8 801.1Q926.8 808.9 912.7 808.9L912.7 808.9Q878.5 809.9 830.7 809.9L830.7 809.9Q758.4 809.9 653.9 807.9L653.9 807.9Q647.1 807.9 644.6 801.1L644.6 801.1Q642.7 792.3 644.6 782.1L644.6 782.1Q644.6 774.3 661.7 773.8L661.7 773.8Q715.9 773.8 729.6 752.8L729.6 752.8Q739.3 737.1 739.3 703L739.3 703Q739.3 690.3 737.9 675.1L737.9 675.1Q723.7 433.9 714 287L714 287Q714 279.1 705.7 287.9L705.7 287.9Q702.7 290.9 701.7 294.8L701.7 294.8L481.5 807Q480.6 811.9 466.1 811.9Q451.7 811.9 449.8 807L449.8 807L223.7 296.2Q220.8 289.4 214.9 289.9L214.9 289.9Q212 290.9 211.5 293.8L211.5 293.8L188.6 666.8Q186.6 706.9 186.6 717.1L186.6 717.1Q186.6 745.9 201.3 758.4Q215.9 770.8 256.9 775.2L256.9 775.2Q268.2 775.2 269.6 784L269.6 784Q273.5 798.2 267.7 804L267.7 804Q266.7 805 255.9 807.9L255.9 807.9Q216.4 808.9 164.4 808.9Q112.4 808.9 47.9 807.9L47.9 807.9Q38.7 806 38.7 797.2L38.7 797.2Q38.7 790.9 42.6 782.1Z"/></svg></span></a>
+                                <a class="fl-li" href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener"><span class="fl-t">LinkedIn <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect fill="currentColor" x="2" y="9" width="4" height="12"/><circle fill="currentColor" cx="4" cy="4" r="2"/></svg></span></a>
                             </div>
                             <div class="fl-row" hidden>
                                 <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
@@ -768,6 +772,7 @@
             document.body.classList.toggle('on-s3', at === 2);
             document.body.classList.toggle('on-s4', at === 3);
             document.body.classList.toggle('on-s5', at === 4);
+            document.body.classList.toggle('on-s7', at === 6);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
