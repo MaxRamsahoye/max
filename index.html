@@ -74,7 +74,7 @@
         @keyframes arrow-nudge { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(6px); } }
         @media (prefers-reduced-motion: reduce) { .down svg { animation: none; } }
         /* Bobbing arrows in the bottom right: down on screens two and three, back to the top on screen four */
-        .screen-arrow { position: absolute; z-index: 4; right: 28px; bottom: 22px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.6s ease; }
+        .screen-arrow { position: absolute; z-index: 4; right: 40px; bottom: 34px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.6s ease; }
         .screen-three .screen-arrow { color: #f3efe6; }
         .screen-arrow svg { width: 30px; height: 30px; animation: arrow-bob 2s ease-in-out infinite; }
         .screen-arrow.up svg { animation-name: arrow-bob-up; }
@@ -169,11 +169,11 @@
         .screen-three { display: flex; flex-direction: column; height: 100vh; height: 100svh; }
         .q-head { flex: 0 0 auto; position: relative; z-index: 2; background-color: var(--band-deep); padding: clamp(28px, 5vh, 64px) 0 clamp(24px, 4vh, 52px); transition: background-color 0.4s ease; }
         .q-head .band-h { font-size: clamp(24px, min(2.6vw, 4vh), 36px); }
-        .q-head .wrap { width: auto; margin: 0; padding: 0 clamp(28px, 4.5vw, 72px); }   /* top left, in line with the left panels' text */
+        .q-head .wrap { width: auto; margin: 0; padding: 0 clamp(28px, 4.5vw, 72px) 0 max(88px, 4.5vw); }   /* top left, clear of the menu button */   /* top left, in line with the left panels' text */
         .q-intro-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: opacity 0.3s ease; }
         .q-intro-link:hover, .q-intro-link:focus-visible { opacity: 0.65; outline: none; }
         .q-head .q-intro {  margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; }
-        @media (min-width: 1100px) { .q-head .q-intro { white-space: nowrap; font-size: min(clamp(17px, 1.4vw, 21px), 1.17vw); } }   /* the whole subtitle on one line */
+        @media (min-width: 1100px) { .q-head .q-intro { white-space: nowrap; font-size: min(clamp(17px, 1.4vw, 21px), 1.13vw); } }   /* the whole subtitle on one line */
         .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
         /* on arriving at screen three the left column is already open, as if the pointer were over it */
@@ -267,7 +267,7 @@
 
         /* The theme button top right */
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
-        .site-menu { position: fixed; z-index: 6; top: 16px; left: 18px; font-family: var(--caps); transition: opacity 0.8s ease; }
+        .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
         .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
         .menu-btn span { display: block; height: 1.5px; background-color: currentColor; transition: transform 0.3s ease, opacity 0.3s ease; }
         .site-menu.open .menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -286,10 +286,11 @@
             .site-menu.row .menu-items a { padding: 10px 12px; }
         }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
-        .corner.top { top: 22px; }
+        @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
+        .corner.top { top: 33px; }
         .corner.bottom { bottom: 20px; }
         .corner.left { left: 24px; }
-        .corner.right { right: 24px; }
+        .corner.right { right: 36px; }
         /* The icon bar as a short vertical band on the left edge, in the bands' colour */
         .side-band { position: fixed; z-index: 5; left: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 13px 20px 12px; background-color: var(--band-deep); border-radius: 0 6px 6px 0; transition: background-color 0.4s ease; }
         .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; transition: opacity 0.3s ease, color 0.4s ease; }
