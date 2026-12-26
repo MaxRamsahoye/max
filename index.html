@@ -108,11 +108,7 @@
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
         body.theme-pure-black { --split-a: #1b2433; } body.theme-pure-white { --split-a: #dce6f2; }
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; }
-        .wsplit { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1); }
-        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
-            .wsplit:has(.wpn-a:hover) { grid-template-columns: 1.12fr 0.88fr; }
-            .wsplit:has(.wpn-b:hover) { grid-template-columns: 0.88fr 1.12fr; }
-        }
+        .wsplit { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; }
         .wpn { position: relative; display: flex; align-items: center; min-width: 0; overflow: hidden; transition: background-color 0.4s ease; }
         .wpn-a { background-color: var(--split-a); } .wpn-b { background-color: var(--band); }
         .wpn-in { width: 100%; max-width: 680px; padding: clamp(96px, 14vh, 150px) clamp(32px, 5vw, 96px) clamp(40px, 7vh, 90px); }
@@ -226,7 +222,9 @@
         /* the line under the title runs on one line, shrinking a little where the screen is narrow */
         @media (min-width: 761px) { body .screen-four .s4-top .close { max-width: none; white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 27px), calc(((100vw + var(--wrap)) / 2 - 96px) / 71)); } }   /* it may run past the column, to the screen's right margin */
         /* screen four, reordered: the definition sits under the title, larger; the concepts below it, a little smaller */
-        .s4 .s4-bot { padding: clamp(6px, 1.2vh, 16px) 0 clamp(26px, 4.4vh, 56px); }
+        .s4 .s4-bot { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(6px, 1.2vh, 16px) 0 clamp(26px, 4.4vh, 56px); }
+        .s4 .s4-bot > .wrap { width: var(--wrap); }
+        .s4 .s4-mid { flex: none; padding: clamp(20px, 3.4vh, 44px) 0 clamp(28px, 4.6vh, 60px); }
         .s4 .s4-top { padding-bottom: clamp(14px, 2.4vh, 30px); }
         body .s4-bot .cd-t { font-size: clamp(21px, min(1.8vw, 3.2vh), 30px); }
         body .s4-bot .cd-d { font-size: clamp(18px, min(1.55vw, 2.7vh), 24px); line-height: 1.45; }
@@ -451,7 +449,7 @@
         .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
         .screen-three .screen-arrow .note { background-color: #f3efe6; color: #111111; }
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
-        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band, body.on-s7 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
+        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s4 .side-band, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band, body.on-s7 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
