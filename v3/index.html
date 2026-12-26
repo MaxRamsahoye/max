@@ -391,10 +391,11 @@
 
         /* The theme button top right */
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
-        body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }   /* black, not the darker grey, on screens one and two */
+        body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }
+        body.s1-faded.on-s1 .side-band { opacity: 0; pointer-events: none; }   /* on screen one the bar fades two seconds after it appears */   /* black, not the darker grey, on screens one and two */
         @media (min-width: 761px) {   /* on screen one the bar lies along the bottom edge */
-            body.on-s1 .side-band { top: auto; bottom: clamp(22px, 4vh, 44px); left: auto; right: 28px; transform: none; flex-direction: row; gap: 26px; padding: 10px 18px; border-radius: 6px; background-color: transparent; }
-            body.on-s1 .copy-email-tooltip { top: auto; bottom: 100%; left: 0; margin: 0 0 16px; transform: translate(0, 5px); }
+            body.on-s1 .side-band { top: 26px; bottom: auto; left: 74px; right: auto; transform: none; flex-direction: row; align-items: center; gap: 22px; height: 36px; padding: 0 10px; border-radius: 6px; background-color: transparent; }
+            body.on-s1 .copy-email-tooltip { top: 100%; bottom: auto; left: 0; margin: 12px 0 0; transform: translate(0, -5px); }
             body.on-s1 .copy-email-btn:hover .copy-email-tooltip, body.on-s1 .copy-email-btn:focus-visible .copy-email-tooltip, body.on-s1 .copy-email-btn.copied .copy-email-tooltip { transform: translate(0, 0); }
         }
         .site-menu.row.collapsing .menu-btn { display: flex; position: absolute; top: 2px; left: 0; animation: chev-in 0.3s ease both; }
@@ -404,6 +405,11 @@
         .menu-btn.chev span:nth-child(1) { transform: translate(0, 3.06px) rotate(-35deg) scaleX(0.6); }
         .menu-btn.chev span:nth-child(2) { opacity: 0; }
         .menu-btn.chev span:nth-child(3) { transform: translate(0, -3.06px) rotate(35deg) scaleX(0.6); }
+        body .site-menu .menu-btn.chev-d span:nth-child(1) { transform: translate(-4.2px, 4.75px) rotate(40deg) scaleX(0.55); }
+        body .site-menu .menu-btn.chev-d span:nth-child(2), body .site-menu .menu-btn.chev-u span:nth-child(2) { opacity: 0; }
+        body .site-menu .menu-btn.chev-d span:nth-child(3) { transform: translate(4.2px, -8.25px) rotate(-40deg) scaleX(0.55); }
+        body .site-menu .menu-btn.chev-u span:nth-child(1) { transform: translate(-4.2px, 8.25px) rotate(-40deg) scaleX(0.55); }
+        body .site-menu .menu-btn.chev-u span:nth-child(3) { transform: translate(4.2px, -4.75px) rotate(40deg) scaleX(0.55); }
         .menu-btn.chev-r span:nth-child(1) { transform: translate(5px, 3.06px) rotate(35deg) scaleX(0.6); }
         .menu-btn.chev-r span:nth-child(2) { opacity: 0; }
         .menu-btn.chev-r span:nth-child(3) { transform: translate(5px, -3.06px) rotate(-35deg) scaleX(0.6); }
@@ -876,7 +882,7 @@
         const menu = document.querySelector('.site-menu');
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
-        const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+        const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); if (!open) menuBtn.classList.remove('chev-d'); };
         let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
             const at = screenAt();
@@ -898,7 +904,7 @@
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
-        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (peekable()) { peeking ? endPeek() : startPeek(); return; } setMenu(!menu.classList.contains('open')); });
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (onScreenOne()) { menu.classList.contains('open') ? closeS1() : openS1(); return; } setMenu(!menu.classList.contains('open')); });
         // On screen one, once the row has folded away, the hamburger opens it again: its lines turn into a > and the items slide back out
         const peekable = () => false;   // screen one now opens the same vertical list, without its box
         const onScreenOne = () => menuSettled && screenAt() === 0;
@@ -934,9 +940,18 @@
             peekT = setTimeout(finish, 750);
         }
         let s1CloseT;
-        menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) { clearTimeout(s1CloseT); setMenu(true); } });
-        menu.addEventListener('pointerenter', () => clearTimeout(s1CloseT));
-        menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) { clearTimeout(s1CloseT); s1CloseT = setTimeout(() => setMenu(false), 450); } });
+        // on screen one the menu opens with its lines folded into a v, and closes by way of a ^
+        function openS1() { clearTimeout(s1CloseT); menuBtn.classList.remove('chev-u'); setMenu(true); menuBtn.classList.add('chev-d'); }
+        function closeS1() { clearTimeout(s1CloseT); if (!menu.classList.contains('open')) return; menuBtn.classList.remove('chev-d'); menuBtn.classList.add('chev-u'); setMenu(false); s1CloseT = setTimeout(() => menuBtn.classList.remove('chev-u'), 380); }
+        menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) openS1(); });
+        menu.addEventListener('pointerenter', () => { if (menu.classList.contains('open')) clearTimeout(s1CloseT); });
+        menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && onScreenOne() && menu.classList.contains('open')) { clearTimeout(s1CloseT); s1CloseT = setTimeout(closeS1, 450); } });
+        // arriving: on screen one the menu shows open, then two seconds later it closes and the social bar fades
+        function arriveS1() {
+            if (screenAt() !== 0) { document.body.classList.add('s1-faded'); return; }
+            openS1();
+            setTimeout(() => { document.body.classList.add('s1-faded'); if (!menu.matches(':hover')) closeS1(); }, 2000);
+        }
         menu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); if (menu.classList.contains('collapsing')) startPeek(); } });
         menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); peekT = setTimeout(() => endPeek(), 450); } });
         menuLinks.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); toScreen(+a.dataset.screen); }));
@@ -996,7 +1011,7 @@
             document.body.classList.remove('loading');
             const introMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
             setTimeout(() => document.body.classList.remove('intro'), introMs);
-            setTimeout(settleScreenOne, introMs + 2000);
+            setTimeout(arriveS1, introMs);
             setTimeout(() => loader.remove(), 800);
         }
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
