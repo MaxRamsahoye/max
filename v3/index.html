@@ -859,6 +859,19 @@
             place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
         })();
 
+        // Screen six: centre both halves vertically as one block, their tops kept level
+        (function () {
+            const sw = document.querySelector('.screen-writings'), ins = [...sw.querySelectorAll('.wpn-in')];
+            const place = () => {
+                ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = ''; });
+                if (matchMedia('(max-aspect-ratio: 1/1)').matches) return;
+                const h = Math.max(...ins.map(el => { const k = el.children; return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top; }));
+                const pad = Math.max(40, Math.round((sw.clientHeight - h) / 2)) + 'px';
+                ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = pad; });
+            };
+            place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
+        })();
+
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
