@@ -286,6 +286,15 @@
             .wrap { margin-left: 64px; }   /* clear of the icon band on the left edge */
             .screen-one { padding: 0 16px 0 56px; }
         }
+        /* The Papers title stays on one line at the same size as the other three: its panel gives it room instead,
+           widening a little on wide screens and drawing its side margins in when its column is narrow */
+        @media (min-aspect-ratio: 1001/1000) {
+            .quads .q2 .q-in { --qt: clamp(30px, 3.3vw, 52px); max-width: max(640px, calc(10.15 * var(--qt) + 144px));
+                padding-left: max(20px, min(clamp(28px, 4.5vw, 72px), calc((100% - 10.15 * var(--qt)) / 2)));
+                padding-right: max(20px, min(clamp(28px, 4.5vw, 72px), calc((100% - 10.15 * var(--qt)) / 2))); }
+            .quads .q2 .q-t.q-one-line { font-size: min(var(--qt), 9.85cqi); }
+        }
+        @media (min-aspect-ratio: 1001/1000) and (max-height: 760px) { .quads .q2 .q-in { --qt: clamp(26px, 2.6vw, 34px); } }
         /* Each description runs to exactly two lines: the break is set, and the text shrinks a little where a column is too narrow for its longer line */
         @media (min-aspect-ratio: 1001/1000) {
             .quads .q-d.q-two { white-space: nowrap; font-size: min(clamp(16px, 1.3vw, 19px), calc(var(--k) * 1cqi)); }
