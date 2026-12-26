@@ -85,7 +85,7 @@
         .duo .q-t { font-size: clamp(40px, 4.4vw, 76px); }
         .duo .q-s { font-size: clamp(21px, 1.85vw, 28px); }
         .duo .q-d { max-width: 34em; font-size: clamp(17.5px, 1.45vw, 22px); }
-        @media (min-aspect-ratio: 1001/1000) { .duo .q-s { white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 28px), calc(var(--k, 3.5) * 1cqi)); } }   /* subtitles on one line */
+        @media (min-aspect-ratio: 1001/1000) { .duo .q-s { font-size: min(clamp(21px, 1.85vw, 28px), calc(var(--k, 3.5) * (min(820px, 50vw - 8px) - 2 * clamp(28px, 4.5vw, 72px)) / 100)); } }   /* subtitles on one line at rest, sized from the resting panel so the size holds while the split moves */
         .duo .q-go { margin-top: clamp(32px, 5.4vh, 56px); }
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
@@ -218,7 +218,7 @@
         .s4 .s4-bot { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(6px, 1.2vh, 16px) 0 clamp(26px, 4.4vh, 56px); }
         .s4 .s4-bot > .wrap { width: var(--wrap); }
         .s4 .s4-mid { flex: none; padding: clamp(20px, 3.4vh, 44px) 0 clamp(28px, 4.6vh, 60px); }
-        .s4 .s4-top { padding-bottom: clamp(14px, 2.4vh, 30px); }
+        .s4 .s4-top { padding-bottom: clamp(32px, 5.4vh, 68px); }
         body .s4-bot .cd-t { font-size: clamp(21px, min(1.8vw, 3.2vh), 30px); }
         body .s4-bot .cd-d { font-size: clamp(18px, min(1.55vw, 2.7vh), 24px); line-height: 1.45; }
         body .s4-bot .cd-kicker, body .s4-bot .cd-go { font-size: 12.5px; }
@@ -234,13 +234,17 @@
             body .screen-four .s4-top { grid-column: 1 / -1; grid-row: 1; }
             body .screen-four .s4-mid { grid-column: 1; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
             body .screen-four .s4-bot { grid-column: 2; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
+            body .screen-four .s4-top > .wrap { width: auto; margin: 0; padding-left: clamp(48px, 4.4vw, 72px); padding-right: calc((100vw - var(--wrap)) / 2); }   /* level with the concepts' first column */
+            body .screen-four .s4-top .close { font-size: min(clamp(22px, min(2.1vw, 3.6vh), 32px), calc((100vw - clamp(48px, 4.4vw, 72px) - 96px) / var(--close-em, 39.2))); }
             body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: clamp(48px, 4.4vw, 72px); padding-right: clamp(24px, 2.4vw, 44px); }
             body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(32px, 3.4vw, 64px); padding-right: calc((100vw - var(--wrap)) / 2); }
             body .screen-four .s4-mid .concept-groups { column-gap: clamp(16px, 1.6vw, 30px) !important; }
             body .screen-four .s4-mid .concept-list .ct { hyphens: auto; }
-            body .screen-four .s4 .concept-def { grid-template-columns: minmax(0, 1fr); row-gap: clamp(10px, 1.6vh, 18px); }
-            body .screen-four .s4 .cd-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
-            body .screen-four .s4 .cd-kicker { flex-basis: 100%; margin: 0; } body .screen-four .s4 .cd-t { flex-basis: 100%; } body .screen-four .s4 .cd-go { margin-top: 2px; }
+            body .screen-four .s4 .concept-def { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+            body .screen-four .s4 .cd-side { display: contents; }   /* kicker and name, then the paragraph, then the link below it */
+            body .screen-four .s4 .cd-kicker { order: 0; margin: 0 0 clamp(8px, 1.2vh, 14px); } body .screen-four .s4 .cd-t { order: 0; }
+            body .screen-four .s4 .cd-d { order: 1; margin-top: clamp(16px, 2.6vh, 28px); }
+            body .screen-four .s4 .cd-go { order: 2; margin-top: clamp(30px, 4.8vh, 52px); }
         }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
