@@ -227,9 +227,8 @@
         body.flat-bands.theme-pure-white { --band: #ffffff; --band-deep: #ffffff; --band-edge: #ffffff; }
         /* b's third setting: the plain bands, with a rail down the left edge holding the menu and the icons (screens two and six) */
         body { --rail: 88px; --rail-color: #12161d; } body.theme-pure-white { --rail-color: #e3ecf7; }
-        .rail { position: fixed; z-index: 4; top: 0; bottom: 0; left: 0; width: var(--rail); background-color: var(--rail-color); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, background-color 0.4s ease; }
-        @media (min-width: 761px) {
-            body.band-rail.on-s2 .rail, body.band-rail.on-s6 .rail { opacity: 1; }
+                @media (min-width: 761px) {
+            body.band-rail .screen-two::before, body.band-rail .screen-writings::before { content: ''; position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--rail); background-color: var(--rail-color); transition: background-color 0.4s ease; pointer-events: none; }   /* part of the screen, scrolling with it */
             body.band-rail .screen-two, body.band-rail .screen-writings { padding-left: var(--rail); }
         }
         /* with the bands all one colour, thin rules mark where the layout's bands meet */
@@ -534,7 +533,6 @@
     </style>
 </head>
 <body class="theme-pure-black flat-bands loading">
-    <div class="rail" aria-hidden="true"></div>
     <div id="loader" aria-hidden="true"><div class="domino-wrapper"><div class="domino d1"></div><div class="domino d2"></div><div class="domino d3"></div><div class="domino d4"></div></div></div>
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
