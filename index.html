@@ -365,7 +365,12 @@
 
         /* The theme button top right */
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
-        body.s1-settled.on-s1 .side-band { opacity: 0; pointer-events: none; }
+        body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }   /* black, not the darker grey, on screens one and two */
+        @media (min-width: 761px) {   /* on screen one the bar lies along the bottom edge */
+            body.on-s1 .side-band { top: auto; bottom: 0; left: 50%; transform: translateX(-50%); flex-direction: row; gap: 24px; padding: 13px 22px; border-radius: 6px 6px 0 0; }
+            body.on-s1 .copy-email-tooltip { top: auto; bottom: 100%; left: 50%; margin: 0 0 16px; transform: translate(-50%, 5px); }
+            body.on-s1 .copy-email-btn:hover .copy-email-tooltip, body.on-s1 .copy-email-btn:focus-visible .copy-email-tooltip, body.on-s1 .copy-email-btn.copied .copy-email-tooltip { transform: translate(-50%, 0); }
+        }
         .site-menu.row.collapsing .menu-btn { display: flex; position: absolute; top: 2px; left: 0; animation: chev-in 0.3s ease both; }
         @keyframes chev-in { from { opacity: 0; } to { opacity: 1; } }
         .site-menu.collapsing .menu-items li { transform: translateX(var(--slide, 0)); opacity: 0; transition: transform 0.55s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.4s ease 0.15s; }
@@ -373,6 +378,12 @@
         .menu-btn.chev span:nth-child(1) { transform: translate(0, 3.06px) rotate(-35deg) scaleX(0.6); }
         .menu-btn.chev span:nth-child(2) { opacity: 0; }
         .menu-btn.chev span:nth-child(3) { transform: translate(0, -3.06px) rotate(35deg) scaleX(0.6); }
+        .menu-btn.chev-r span:nth-child(1) { transform: translate(5px, 3.06px) rotate(35deg) scaleX(0.6); }
+        .menu-btn.chev-r span:nth-child(2) { opacity: 0; }
+        .menu-btn.chev-r span:nth-child(3) { transform: translate(5px, -3.06px) rotate(-35deg) scaleX(0.6); }
+        .site-menu.row.peek .menu-btn { display: flex; position: absolute; top: 2px; left: 0; }
+        .site-menu.row.peek .menu-items { padding-left: 40px; }
+        .site-menu.peek .menu-items li { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
         .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
         .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
@@ -810,11 +821,13 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
-        let menuAt = -1, menuSettled = false;
+        let menuAt = -1, menuSettled = false, peeking = false;
         const syncMenu = () => {
             const at = screenAt();
             document.body.classList.toggle('on-s1', at === 0);
-            const wantRow = at === 0 && !menuSettled;
+            document.body.classList.toggle('on-s2', at === 1);
+            if (at !== 0 && peeking) endPeek(true);
+            const wantRow = at === 0 && (!menuSettled || peeking);
             if (menu.classList.contains('row') !== wantRow) {   // switching between row and hamburger is instant, so the row never fades out as a dropdown
                 menu.classList.add('no-anim');
                 menu.classList.toggle('row', wantRow);
@@ -828,7 +841,43 @@
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
-        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (peekable()) { peeking ? endPeek() : startPeek(); return; } setMenu(!menu.classList.contains('open')); });
+        // On screen one, once the row has folded away, the hamburger opens it again: its lines turn into a > and the items slide back out
+        const peekable = () => menuSettled && screenAt() === 0 && innerWidth >= 1100 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let peekT;
+        function startPeek() {
+            clearTimeout(peekT);
+            if (peeking) { menu.classList.remove('collapsing'); menuBtn.classList.remove('chev'); menuBtn.classList.add('chev-r'); return; }
+            peeking = true;
+            setMenu(false);
+            menuBtn.classList.add('chev-r');
+            menu.classList.add('no-anim', 'row', 'peek', 'collapsing');
+            const items = [...menu.querySelectorAll('.menu-items li')];
+            items.forEach((li, i) => { li.style.setProperty('--slide', -(li.offsetLeft) + 'px'); li.style.transitionDelay = (i * 40) + 'ms'; });
+            void menu.offsetWidth;
+            menu.classList.remove('no-anim');
+            requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('collapsing')));
+        }
+        function endPeek(now) {
+            clearTimeout(peekT);
+            if (!peeking) return;
+            const finish = () => {
+                peeking = false;
+                menu.classList.add('no-anim');
+                menu.classList.remove('row', 'peek', 'collapsing');
+                menu.querySelectorAll('.menu-items li').forEach(li => { li.style.removeProperty('--slide'); li.style.transitionDelay = ''; });
+                void menu.offsetWidth;
+                requestAnimationFrame(() => requestAnimationFrame(() => { menu.classList.remove('no-anim'); setTimeout(() => menuBtn.classList.remove('chev'), 200); }));
+            };
+            menuBtn.classList.remove('chev-r');
+            if (now) { menuBtn.classList.remove('chev'); finish(); return; }
+            menuBtn.classList.add('chev');   // the > turns back into a < as the items slide home
+            menu.classList.add('collapsing');
+            peekT = setTimeout(finish, 750);
+        }
+        menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && peekable()) startPeek(); });
+        menu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); if (menu.classList.contains('collapsing')) startPeek(); } });
+        menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); peekT = setTimeout(() => endPeek(), 450); } });
         menuLinks.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); toScreen(+a.dataset.screen); }));
         document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setMenu(false); });
         document.addEventListener('keydown', (e) => {
