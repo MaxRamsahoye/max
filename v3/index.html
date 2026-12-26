@@ -51,7 +51,7 @@
         .screen-one { z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
         h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
         .sub { margin: 30px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-style: italic; }
-        .screen-one .down { position: absolute; left: 50%; bottom: clamp(56px, 13vh, 140px); margin: 0 0 0 -17px; }   /* the arrow sits low, so the title and subtitle are centred on their own */
+        .screen-one .down { position: absolute; left: 50%; top: var(--down-top, 78%); margin: -17px 0 0 -17px; }   /* placed by script halfway between the subtitle and the bottom of the screen */   /* the arrow sits low, so the title and subtitle are centred on their own */
         /* The way down, as on The Civilisational Papers: an outlined arrowhead under the heading, nudging down now and then */
         .down { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 52px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.3s ease; }
         .down svg { width: 32px; height: 32px; animation: arrow-nudge 2.4s ease-in-out infinite; }
@@ -209,6 +209,16 @@
         body .s4-bot .concept-def { margin-top: 0; padding-top: 0; border-top: none; }
         /* the line under the title runs on one line, shrinking a little where the screen is narrow */
         @media (min-width: 761px) { body .screen-four .s4-top .close { max-width: none; white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 27px), calc(((100vw + var(--wrap)) / 2 - 96px) / 71)); } }   /* it may run past the column, to the screen's right margin */
+        /* screen four, reordered: the definition sits under the title, larger; the concepts below it, a little smaller */
+        .s4 .s4-bot { padding: clamp(6px, 1.2vh, 16px) 0 clamp(26px, 4.4vh, 56px); }
+        .s4 .s4-top { padding-bottom: clamp(14px, 2.4vh, 30px); }
+        body .s4-bot .cd-t { font-size: clamp(21px, min(1.8vw, 3.2vh), 30px); }
+        body .s4-bot .cd-d { font-size: clamp(18px, min(1.55vw, 2.7vh), 24px); line-height: 1.45; }
+        body .s4-bot .cd-kicker, body .s4-bot .cd-go { font-size: 12.5px; }
+        body .screen-four .s4-mid .concept-list { font-size: clamp(13.5px, min(1vw, 1.9vh), 15.5px); }
+        body .screen-four .s4-mid .concept-list a { padding: clamp(4px, 0.85vh, 10px) 0; }
+        body .screen-four .s4-mid .concept-group-h { font-size: clamp(15px, min(1.15vw, 2.1vh), 18px); margin-bottom: clamp(4px, 0.8vh, 10px); }
+        body .screen-four .s4-mid .label { margin-bottom: clamp(14px, 2.4vh, 30px); }
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
@@ -377,7 +387,7 @@
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
         body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }   /* black, not the darker grey, on screens one and two */
         @media (min-width: 761px) {   /* on screen one the bar lies along the bottom edge */
-            body.on-s1 .side-band { top: auto; bottom: 0; left: 50%; transform: translateX(-50%); flex-direction: row; gap: 24px; padding: 13px 22px; border-radius: 6px 6px 0 0; }
+            body.on-s1 .side-band { top: auto; bottom: clamp(22px, 4vh, 44px); left: 50%; transform: translateX(-50%); flex-direction: row; gap: 26px; padding: 10px 18px; border-radius: 6px; background-color: transparent; }
             body.on-s1 .copy-email-tooltip { top: auto; bottom: 100%; left: 50%; margin: 0 0 16px; transform: translate(-50%, 5px); }
             body.on-s1 .copy-email-btn:hover .copy-email-tooltip, body.on-s1 .copy-email-btn:focus-visible .copy-email-tooltip, body.on-s1 .copy-email-btn.copied .copy-email-tooltip { transform: translate(-50%, 0); }
         }
@@ -393,6 +403,7 @@
         .menu-btn.chev-r span:nth-child(3) { transform: translate(5px, -3.06px) rotate(-35deg) scaleX(0.6); }
         .site-menu.row.peek .menu-btn { display: flex; position: absolute; top: 2px; left: 0; }
         .site-menu.row.peek .menu-items { padding-left: 40px; }
+        body.on-s1 .site-menu .menu-items { background-color: transparent; box-shadow: none; }   /* on screen one the menu opens as a clear list over the landscape */
         .site-menu.peek .menu-items li { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
         .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
@@ -517,6 +528,12 @@
                     <h2 class="band-h reveal" id="concepts-h" style="--i: 0">Conceptual Engineering: Designing Novel Concepts</h2>
                     <p class="close reveal" style="--i: 1">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for <em>critically</em> understanding the world in the age of AI.</p>
                 </div></div>
+                <div class="s4-bot"><div class="wrap">
+                        <div class="concept-def" aria-live="polite">
+                            <div class="cd-side"><p class="cd-kicker">Definition</p><h4 class="cd-t"></h4><a class="cd-go" href="#" target="_blank" rel="noopener"></a></div>
+                            <p class="cd-d"></p>
+                        </div>
+                </div></div>
                 <div class="s4-mid"><div class="wrap">
                     <div class="concepts reveal" style="--i: 2">
                         <p class="label"><span class="concept-count">16</span> Concepts: Critical Philosophy of Political Economy</p>
@@ -549,12 +566,6 @@
                         </div>
                         <script>(function () { var c = document.querySelector('.concept-count'); if (c) c.textContent = document.querySelectorAll('.concept-list li').length; })();</script>
                     </div>
-                </div></div>
-                <div class="s4-bot"><div class="wrap">
-                        <div class="concept-def" aria-live="polite">
-                            <div class="cd-side"><p class="cd-kicker">Definition</p><h4 class="cd-t"></h4><a class="cd-go" href="#" target="_blank" rel="noopener"></a></div>
-                            <p class="cd-d"></p>
-                        </div>
                 </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
@@ -828,6 +839,13 @@
             fields.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(resumeT); resumeT = setTimeout(() => { manual = false; if (inView) { fields.classList.add('autoplay'); step(); run(); } }, 2500); });
         })();
 
+        // Screen one's down arrow sits halfway between the subtitle and the bottom of the screen
+        (function () {
+            const s1 = document.querySelector('.screen-one'), sub = s1.querySelector('.sub');
+            const place = () => { const r1 = s1.getBoundingClientRect(), rs = sub.getBoundingClientRect(); s1.style.setProperty('--down-top', Math.round((rs.bottom - r1.top + r1.height) / 2) + 'px'); };
+            place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
+        })();
+
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
         const menuBtn = menu.querySelector('.menu-btn');
@@ -855,7 +873,8 @@
         };
         menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (peekable()) { peeking ? endPeek() : startPeek(); return; } setMenu(!menu.classList.contains('open')); });
         // On screen one, once the row has folded away, the hamburger opens it again: its lines turn into a > and the items slide back out
-        const peekable = () => menuSettled && screenAt() === 0 && innerWidth >= 1100 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const peekable = () => false;   // screen one now opens the same vertical list, without its box
+        const onScreenOne = () => menuSettled && screenAt() === 0;
         let peekT;
         function startPeek() {
             clearTimeout(peekT);
@@ -887,7 +906,10 @@
             menu.classList.add('collapsing');
             peekT = setTimeout(finish, 750);
         }
-        menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && peekable()) startPeek(); });
+        let s1CloseT;
+        menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) { clearTimeout(s1CloseT); setMenu(true); } });
+        menu.addEventListener('pointerenter', () => clearTimeout(s1CloseT));
+        menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) { clearTimeout(s1CloseT); s1CloseT = setTimeout(() => setMenu(false), 450); } });
         menu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); if (menu.classList.contains('collapsing')) startPeek(); } });
         menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && peeking) { clearTimeout(peekT); peekT = setTimeout(() => endPeek(), 450); } });
         menuLinks.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); toScreen(+a.dataset.screen); }));
