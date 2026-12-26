@@ -88,6 +88,23 @@
         .band { background-color: var(--band); transition: background-color 0.4s ease; }
         .band-main { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(40px, 6vh, 120px) 0 clamp(36px, 5.2vh, 104px); }
         .band-deep { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; background-color: var(--band-deep); padding: clamp(48px, 8vh, 120px) 0; }
+        /* Screen five: the footer, contact first */
+        .screen-five { z-index: 2; display: flex; flex-direction: column; }
+        .foot { flex: 1 0 auto; display: flex; flex-direction: column; padding: clamp(96px, 14vh, 180px) 0 clamp(24px, 4vh, 40px); }
+        .foot-h { margin: clamp(14px, 2vh, 22px) 0 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, min(4.2vw, 6.6vh), 64px); letter-spacing: -0.035em; line-height: 1.04; }
+        .foot-email { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-top: clamp(24px, 4vh, 44px); padding: 0 0 5px; border: none; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: none; color: var(--text-main); font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); text-align: left; transition: border-color 0.3s ease; }
+        .foot-email:hover, .foot-email:focus-visible { border-bottom-color: currentColor; outline: none; }
+        .fe-tip { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #ea580c; }
+        .foot-links { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-top: clamp(30px, 5vh, 56px); font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
+        .foot-links a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
+        .foot-links a:hover, .foot-links a:focus-visible { border-bottom-color: currentColor; outline: none; }
+        .foot-links a span { color: #ea580c; }
+        .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(48px, 9vh, 120px); padding-top: 22px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; }
+        .foot-top { padding: 0; border: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+        .foot-top:hover, .foot-top:focus-visible { opacity: 0.6; outline: none; }
+        .screen-five .screen-arrow { bottom: clamp(70px, 11vh, 110px); }   /* clear of the footer's bottom row */
+        .foot .foot-main { margin-block: auto; }   /* the contact block sits in the middle of the screen */
+        @media (max-width: 760px) { .screen-five .screen-arrow { bottom: 150px; } }
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
@@ -281,6 +298,7 @@
             <li><a href="#" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
             <li><a href="#" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#" data-screen="4"><b>05</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
@@ -357,6 +375,28 @@
                     </div>
                 </div>
             </div>
+            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+        </section>
+
+        <section class="screen screen-five" aria-labelledby="contact-h">
+            <footer class="band foot">
+                <div class="wrap foot-main">
+                    <p class="label reveal" style="--i: 0">Contact</p>
+                    <h2 class="foot-h reveal" id="contact-h" style="--i: 1">Correspondence, collaboration<br>and conversation welcome.</h2>
+                    <button type="button" class="foot-email reveal" style="--i: 2" data-email="maxjosephholly@outlook.com"><span class="fe-addr">maxjosephholly@outlook.com</span><span class="fe-tip">click to copy</span></button>
+                    <nav class="foot-links reveal" style="--i: 3" aria-label="Elsewhere">
+                        <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                        <a href="all-writings.html">All Writings</a>
+                        <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The Civilisational Papers <span aria-hidden="true">↗</span></a>
+                        <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener">The Map <span aria-hidden="true">↗</span></a>
+                    </nav>
+                </div>
+                <div class="wrap foot-bot">
+                    <span>© 2026 Max Ramsahoye · Civilisation Theory</span>
+                    <button type="button" class="foot-top" data-to="0">Back to top <span aria-hidden="true">↑</span></button>
+                </div>
+            </footer>
             <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)" title="click or (backspace) for the top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
     </main>
@@ -438,6 +478,16 @@
             if (typeof playClickSound === 'function') playClickSound();
             toScreen(0);
         });
+
+        // The footer: the address copies on a click; Back to top goes to screen one
+        document.querySelectorAll('.foot-email').forEach(b => {
+            const tip = b.querySelector('.fe-tip'); let t;
+            b.addEventListener('click', () => {
+                copyText(b.dataset.email).then(() => { tip.textContent = 'copied'; }).catch(() => { tip.textContent = 'select to copy'; })
+                    .finally(() => { clearTimeout(t); t = setTimeout(() => { tip.textContent = 'click to copy'; }, 1800); });
+            });
+        });
+        document.querySelectorAll('.foot-top').forEach(b => b.addEventListener('click', () => toScreen(0)));
 
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
