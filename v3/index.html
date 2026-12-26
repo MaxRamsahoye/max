@@ -79,13 +79,12 @@
         .foot-email { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-top: clamp(36px, 6vh, 68px); padding: 0 0 5px; border: none; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: none; color: var(--text-main); font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); text-align: left; transition: border-color 0.3s ease; }
         .foot-email:hover, .foot-email:focus-visible { border-bottom-color: currentColor; outline: none; }
         .fe-tip { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #ea580c; }
-        .foot-links { display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 24px); margin-top: clamp(44px, 7vh, 84px); font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
+        .foot-links { display: flex; flex-direction: column; gap: clamp(24px, 3.8vh, 44px); margin-top: clamp(44px, 7vh, 84px); font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
         .fl-row { display: flex; flex-wrap: wrap; gap: 12px 36px; }
         .foot-links a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
         .foot-links a:hover, .foot-links a:focus-visible { border-bottom-color: currentColor; outline: none; }
         .foot-links a span { color: #ea580c; }
         .foot .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-top: clamp(48px, 9vh, 120px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; }
-        .foot-bot .screen-arrow { position: static; margin-right: -6px; color: var(--text-main); }   /* the up arrow sits in the bottom row, where Back to top was */
         .foot .foot-main { margin-block: auto; }   /* the contact block sits in the middle of the screen */
         /* The definitions panel under the concepts: it shows the concept under the pointer (the first to begin with) */
         .concept-list li { position: relative; }
@@ -132,6 +131,30 @@
         .wrap { width: var(--wrap); margin: 0 auto; }
         .band-name { margin: 0 0 clamp(24px, 3.8vh, 48px); font-family: var(--sans); font-size: clamp(52px, min(6.4vw, 9vh), 112px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .band-h { margin: 0; max-width: 1000px; font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(24px, min(2.9vw, 4.2vh), 40px); line-height: 1.12; text-wrap: balance; }
+        /* Screen two: the four fields answer the pointer (the others fade back, the title's underline draws in) */
+        .fields article > * { transition: opacity 0.35s ease, transform 0.35s ease, color 0.35s ease; }
+        .fields .field-t { display: inline; background-image: linear-gradient(#ea580c, #ea580c); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px; padding-bottom: 3px; transition: background-size 0.45s ease; }
+        .fields .label { transition: color 0.35s ease; }
+        @media (hover: hover) {
+            .fields:hover article > * { opacity: 0.45; }
+            .fields article:hover > * { opacity: 1; transform: translateY(-3px); }
+            .fields article:hover .field-t { background-size: 100% 2px; }
+            .fields article:hover .label { color: #ea580c; }
+        }
+        .fields .field-d { display: block; }
+        /* "Civilisation" in the line above them carries an underline that sweeps back and forth */
+        #about-h em { position: relative; }
+        #about-h em::after { content: ''; position: absolute; left: 0; right: 0.08em; bottom: -0.04em; height: 0.07em; min-height: 2px; background-color: #ea580c; transform: scaleX(0); transform-origin: left; animation: civ-sweep 6s ease-in-out infinite; }
+        @keyframes civ-sweep {
+            0% { transform: scaleX(0); transform-origin: left; }
+            25% { transform: scaleX(1); transform-origin: left; }
+            25.01% { transform: scaleX(1); transform-origin: right; }
+            50% { transform: scaleX(0); transform-origin: right; }
+            75% { transform: scaleX(1); transform-origin: right; }
+            75.01% { transform: scaleX(1); transform-origin: left; }
+            100% { transform: scaleX(0); transform-origin: left; }
+        }
+        @media (prefers-reduced-motion: reduce) { #about-h em::after { animation: none; transform: none; } .fields article > * { transition: none; } }
         .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 104px; row-gap: clamp(36px, 5.8vh, 84px); margin-top: clamp(40px, 6.6vh, 104px); }
         .label { margin: 0 0 clamp(12px, 2vh, 20px); font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .field-t { margin: 0; font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(18px, min(1.9vw, 2.8vh), 26px); line-height: 1.15; }
@@ -401,27 +424,27 @@
             <footer class="band foot">
                 <div class="wrap foot-main">
                     <p class="label reveal" style="--i: 0">Contact</p>
-                    <h2 class="foot-h reveal" id="contact-h" style="--i: 1">Correspondence, collaboration<br>and conversation welcome.</h2>
+                    <h2 class="foot-h reveal" id="contact-h" style="--i: 1">Correspondence, conversation<br>and collaboration welcome.</h2>
                     <button type="button" class="foot-email reveal" style="--i: 2" data-email="maxjosephholly@outlook.com"><span class="fe-addr">maxjosephholly@outlook.com</span><span class="fe-tip">click to copy</span></button>
                     <nav class="foot-links reveal" style="--i: 3" aria-label="Elsewhere">
-                        <div class="fl-row">
-                            <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
-                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
-                            <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-                        </div>
                         <div class="fl-row">
                             <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The Civilisational Papers <span aria-hidden="true">↗</span></a>
                             <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener">The Civilisational Map <span aria-hidden="true">↗</span></a>
                             <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Global Maxima <span aria-hidden="true">↗</span></a>
                             <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener">The Metacrisis Defined <span aria-hidden="true">↗</span></a>
                         </div>
+                        <div class="fl-row">
+                            <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
+                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                        </div>
                     </nav>
                 </div>
                 <div class="wrap foot-bot">
                     <span>© 2026 Max Ramsahoye · Civilisation Theory</span>
-                    <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)" title="click or (backspace) for the top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
                 </div>
             </footer>
+            <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)" title="click or (backspace) for the top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
     </main>
 
