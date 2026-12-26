@@ -540,6 +540,7 @@
     <nav class="site-menu row" aria-label="Screens">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-items" aria-label="Menu" title="Menu (m)"><span></span><span></span><span></span></button>
         <ol class="menu-items" id="menu-items">
+            <li><a href="../menu.html" class="mi-page"><b>00</b><span class="mt">Menu</span></a></li>
             <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
             <li><a href="#about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
             <li><a href="#research-projects" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
@@ -885,7 +886,7 @@
         });
 
         // All Writings opens in the theme the visitor is using
-        document.querySelectorAll('a[href$="all-writings.html"]').forEach(a => a.addEventListener('click', () => {
+        document.querySelectorAll('a[href$="all-writings.html"], a[href$="menu.html"]').forEach(a => a.addEventListener('click', () => {
             const white = document.body.classList.contains('theme-pure-white');
             a.href = a.getAttribute('href').split('?')[0] + (white ? '?theme=pure-white' : '');
         }));
