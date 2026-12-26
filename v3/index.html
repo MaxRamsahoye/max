@@ -88,11 +88,13 @@
         .duo .q-go { margin-top: clamp(24px, 4vh, 40px); }
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
-        .screen-writings { z-index: 2; display: flex; align-items: center; padding: clamp(64px, 9.5vh, 140px) 0; }
-        .wp .wp-h { margin-bottom: clamp(28px, 5vh, 64px); }
+        .screen-writings { z-index: 2; display: flex; flex-direction: column; background-color: var(--band); }   /* two bands, as on screens two and four: the title above, the lists on the darker band */
+        .wp-top { flex: none; padding: clamp(84px, 12vh, 150px) 0 clamp(26px, 4.2vh, 56px); }
+        .wp-bottom { flex: 1 0 auto; display: flex; align-items: center; background-color: var(--band-deep); padding: clamp(32px, 5.4vh, 72px) 0; transition: background-color 0.4s ease; }
+        .wp-top .wp-h { margin: 0; }
         .wp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 112px); row-gap: 48px; align-items: start; }
         .wp-sub { margin: 0 0 clamp(10px, 1.8vh, 18px); font-family: var(--sans); font-size: clamp(19px, 1.5vw, 23px); font-weight: 700; letter-spacing: -0.015em; }
-        .wp-all { display: block; margin-top: clamp(18px, 3vh, 32px); padding: clamp(16px, 2.4vh, 24px) clamp(20px, 2vw, 28px); border-radius: 6px; background-color: var(--band-deep); transition: transform 0.35s ease, background-color 0.4s ease; }
+        .wp-all { display: block; margin-top: clamp(18px, 3vh, 32px); padding: clamp(16px, 2.4vh, 24px) clamp(20px, 2vw, 28px); border-radius: 6px; background-color: var(--band); transition: transform 0.35s ease, background-color 0.4s ease; }
         .wp-all-t { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--sans); font-weight: 700; font-size: clamp(20px, min(1.8vw, 3vh), 28px); letter-spacing: -0.025em; line-height: 1.1; }
         .wp-all-t span { color: #ea580c; transition: transform 0.35s ease; }
         .wp-all-d { display: block; margin-top: 8px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; }
@@ -485,8 +487,9 @@
         </section>
 
         <section class="screen screen-writings" aria-labelledby="writings-h">
+            <div class="band wp-top"><div class="wrap"><h2 class="band-h wp-h" id="writings-h">Further Writings &amp; Reading Lists</h2></div></div>
+            <div class="wp-bottom">
             <div class="wrap wp">
-                <h2 class="band-h wp-h" id="writings-h">Further Writings &amp; Reading Lists</h2>
                 <div class="wp-grid">
                     <div class="wp-col">
                         <h3 class="wp-sub">Further Writings</h3>
@@ -506,6 +509,7 @@
                         </ul>
                     </div>
                 </div>
+            </div>
             </div>
             <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
