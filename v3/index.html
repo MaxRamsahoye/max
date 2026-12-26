@@ -226,6 +226,18 @@
         body .screen-four .s4-mid .concept-group-h { font-size: clamp(15px, min(1.15vw, 2.1vh), 18px); margin-bottom: clamp(4px, 0.8vh, 10px); }
         body .screen-four .s4-mid .label { margin-bottom: clamp(14px, 2.4vh, 30px); }
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
+        @media (min-width: 761px) {   /* screen four side by side: the title across the top, the concepts on the left, the definition on the right */
+            body .screen-four .s4 { display: grid; grid-template-columns: calc((100vw - var(--wrap)) / 2 + var(--wrap) * 0.6) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+            body .screen-four .s4-top { grid-column: 1 / -1; grid-row: 1; }
+            body .screen-four .s4-mid { grid-column: 1; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
+            body .screen-four .s4-bot { grid-column: 2; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
+            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: calc((100vw - var(--wrap)) / 2); padding-right: clamp(28px, 3vw, 56px); }
+            body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(32px, 3.4vw, 64px); padding-right: calc((100vw - var(--wrap)) / 2); }
+            body .screen-four .s4-mid .concept-groups { column-gap: clamp(20px, 2.2vw, 40px) !important; }
+            body .screen-four .s4 .concept-def { grid-template-columns: minmax(0, 1fr); row-gap: clamp(10px, 1.6vh, 18px); }
+            body .screen-four .s4 .cd-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+            body .screen-four .s4 .cd-kicker { flex-basis: 100%; margin: 0; } body .screen-four .s4 .cd-t { flex-basis: 100%; } body .screen-four .s4 .cd-go { margin-top: 2px; }
+        }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
         .screen-four .close { max-width: 940px; font-size: clamp(21px, 1.85vw, 27px); }
