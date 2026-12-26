@@ -79,13 +79,12 @@
             .duo:has(.duo-a:hover) { grid-template-columns: 1.2fr 0.8fr; }
             .duo:has(.duo-b:hover) { grid-template-columns: 0.8fr 1.2fr; }
         }
-        .duo .duo-a { --q: #e8891c; color: #1a1208; } .duo .duo-b { --q: #9b1028; }
+        .duo .duo-a { --q: #dd6a1f; } .duo .duo-b { --q: #9b1028; }
         .duo .q-in { max-width: 720px; }
         .duo .q-t { font-size: clamp(40px, 4.4vw, 76px); }
         .duo .q-s { font-size: clamp(19px, 1.6vw, 24px); max-width: 30ch; }
         .duo .q-go { margin-top: clamp(24px, 4vh, 40px); }
-        .duo .duo-a .q-n { opacity: 0.75; }
-        @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
+                @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         .screen-writings { z-index: 2; display: flex; align-items: center; padding: clamp(64px, 9.5vh, 140px) 0; }
         .wp .wp-h { margin-bottom: clamp(28px, 5vh, 64px); }
@@ -212,6 +211,8 @@
         /* Screen three's title sits over the top-left panel; it fades after three seconds and returns when the pointer is in the top of the screen */
         .q-title { position: absolute; z-index: 4; top: clamp(26px, 4.4vh, 48px); left: clamp(28px, 4.5vw, 72px); margin: 0; color: #111111; font-family: var(--sans); font-weight: 700; font-size: clamp(22px, min(2.3vw, 3.6vh), 34px); letter-spacing: -0.025em; line-height: 1.1; pointer-events: none; transition: opacity 0.6s ease; }
         .q-title.faded { opacity: 0; }
+        .q-title-light { color: #f3efe6; }
+        .screen-duo { position: relative; }
         .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
         /* on arriving at screen three the left column is already open, as if the pointer were over it */
@@ -340,7 +341,7 @@
         .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
         .screen-three .screen-arrow .note { background-color: #f3efe6; color: #111111; }
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
-        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
+        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
@@ -472,7 +473,8 @@
             <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
-        <section class="screen screen-duo" aria-label="Cybersynergetic and Molochian">
+        <section class="screen screen-duo" aria-labelledby="companions-h">
+            <h2 class="q-title q-title-light" id="companions-h">Companions: Civilisation Alignment &amp; Moloch</h2>
             <div class="duo">
             <a class="quad duo-a" href="https://cybersynergetic.com" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Literature Map</p><h2 class="q-t">Cybersynergetic</h2><p class="q-s">A literature map of the civilisational superintelligence alignment problem.</p><span class="q-go">cybersynergetic.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad duo-b" href="https://maxramsahoye1.wixstudio.com/molochian" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Timeline</p><h2 class="q-t">Molochian</h2><p class="q-s">The (in)human history of a memetic entity.</p><span class="q-go">Open the timeline <span aria-hidden="true">↗</span></span></div></a>
@@ -671,9 +673,9 @@
             window.addEventListener('load', refit);
         })();
 
-        // Screen three's title fades three seconds after the screen arrives, and comes back while the pointer is in the top of the screen
-        (function () {
-            const s3 = document.querySelector('.screen-three'), title = s3.querySelector('.q-title');
+        // Screen three's and the companions' titles fade three seconds after the screen arrives, and comes back while the pointer is in the top of the screen
+        document.querySelectorAll('.screen-three, .screen-duo').forEach(function (s3) {
+            const title = s3.querySelector('.q-title');
             let inView = false, fadeT = null;
             const fadeSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => { fadeT = null; title.classList.add('faded'); }, ms); };
             const show = () => { clearTimeout(fadeT); fadeT = null; title.classList.remove('faded'); };
@@ -691,7 +693,7 @@
             });
             s3.addEventListener('pointerdown', (e) => { if (inView && near(e)) { show(); fadeSoon(3000); } });
             s3.addEventListener('pointerleave', () => { if (inView && armed) fadeSoon(700); });
-        })();
+        });
 
         // All Writings opens in the theme the visitor is using
         document.querySelectorAll('a[href$="all-writings.html"]').forEach(a => a.addEventListener('click', () => {
@@ -715,6 +717,7 @@
             }
             document.body.classList.toggle('on-s3', at === 2);
             document.body.classList.toggle('on-s4', at === 3);
+            document.body.classList.toggle('on-s5', at === 4);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
@@ -778,7 +781,7 @@
         });
         document.addEventListener('mouseover', (e) => {
             document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button'));
-            document.body.classList.toggle('over-white', !!e.target.closest('.q2, .duo-a'));
+            document.body.classList.toggle('over-white', !!e.target.closest('.q2'));
         });
         document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     </script>
