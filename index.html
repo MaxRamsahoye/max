@@ -189,13 +189,9 @@
 
         /* Screen three: the Companion page's panels, as four quadrants; a quadrant grows a little under the pointer */
         .screen-three { display: flex; flex-direction: column; height: 100vh; height: 100svh; }
-        .q-head { flex: 0 0 auto; position: relative; z-index: 2; background-color: var(--band-deep); padding: clamp(28px, 5vh, 64px) 0 clamp(24px, 4vh, 52px); transition: background-color 0.4s ease; }
-        .q-head .band-h { font-size: clamp(24px, min(2.6vw, 4vh), 36px); }
-        .q-head .wrap { width: auto; margin: 0; padding: 0 clamp(28px, 4.5vw, 72px) 0 max(88px, 4.5vw); }   /* top left, clear of the menu button */   /* top left, in line with the left panels' text */
-        .q-intro-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: opacity 0.3s ease; }
-        .q-intro-link:hover, .q-intro-link:focus-visible { opacity: 0.65; outline: none; }
-        .q-head .q-intro {  margin: 10px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; }
-        @media (min-width: 1100px) { .q-head .q-intro { white-space: nowrap; font-size: min(clamp(17px, 1.4vw, 21px), 1.13vw); } }   /* the whole subtitle on one line */
+        /* Screen three's title sits over the top-left panel; it fades after three seconds and returns when the pointer is in the top of the screen */
+        .q-title { position: absolute; z-index: 4; top: clamp(26px, 4.4vh, 48px); left: clamp(28px, 4.5vw, 72px); margin: 0; color: #111111; font-family: var(--sans); font-weight: 700; font-size: clamp(22px, min(2.3vw, 3.6vh), 34px); letter-spacing: -0.025em; line-height: 1.1; pointer-events: none; transition: opacity 0.6s ease; }
+        .q-title.faded { opacity: 0; }
         .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
         /* on arriving at screen three the left column is already open, as if the pointer were over it */
@@ -242,7 +238,7 @@
             .quads { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(25svh, auto); }   /* taller than the screen when the text needs it, as screen two is */
             .quad { padding: 28px 0; }
             .q-in { padding: 0 20px 0 64px; }
-            .q-head .wrap { padding: 0 20px 0 64px; }
+            .q-title { left: 64px; }
             .q-n { margin-bottom: 8px; font-size: 11px; }
             .q-t { font-size: clamp(24px, 7vw, 34px); }
             .q-t.q-one-line { font-size: min(clamp(24px, 7vw, 34px), 9.4cqi); }
@@ -319,14 +315,6 @@
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
         body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
-        .q-peek { display: none; }
-        @media (min-aspect-ratio: 1001/1000) {
-            .q-head { transition: margin-top 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease; }
-            body.q-head-up .q-head { margin-top: calc(-1 * var(--qh, 160px)); }
-            .q-peek { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: var(--qh, 160px); }
-            body.q-head-up .q-peek { display: block; }
-        }
-        @media (prefers-reduced-motion: reduce) { .q-head { transition: none !important; } }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
         .corner.top { top: 33px; }
@@ -400,8 +388,7 @@
         </section>
 
         <section class="screen screen-three" aria-labelledby="mediums-h">
-            <div class="q-peek" aria-hidden="true"></div>
-            <div class="q-head"><div class="wrap"><h2 class="band-h" id="mediums-h">Four Research Projects</h2><p class="q-intro">My major research articles (collection), para-academic writings (blog), conceptual adaptive system (wiki) and metacrisis definitions map (atlas). For more of my (unpublished) writings see <a class="q-intro-link" href="all-writings.html">here</a>.</p></div></div>
+            <h2 class="q-title" id="mediums-h">Major Research Projects</h2>
             <div class="quads">
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s">Research on civilisational mechanics, design and transition.</p><p class="q-d">A collection of 12 papers on metatheory, the metacrisis, macrohistory and civilisational mechanics &amp; civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s q-one-line-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d">A map of the concepts needed to understand civilisation <br>– its mechanics, design, transition and alignment.</p><span class="q-go">Open the Map <span aria-hidden="true">↗</span></span></div></a>
@@ -466,8 +453,8 @@
                         <div class="fl-row fl-projects">
                             <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Papers <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="8" width="17" height="21" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></span></a>
                             <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><span class="fl-t">The Civilisational Map <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="currentColor"/></svg></span></a>
-                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><span class="fl-t">Global Maxima <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18"/><path d="M3 7.5h18"/><path d="M3 12h18v9l-9-4.5L3 21z"/></svg></span></a>
-                            <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><span class="fl-t">The Metacrisis Defined <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 966.5 966.5" aria-hidden="true"><path fill="currentColor" d="M42.6 782.1L42.6 782.1Q46.5 774.3 54.8 775.2L54.8 775.2Q59.7 775.2 64 775.2L64 775.2Q83.6 774.7 96.3 771.8L96.3 771.8Q111.9 767.9 119.2 753Q126.5 738.1 128.7 726.6Q130.9 715.2 132.9 684.9L132.9 684.9Q133.9 677.1 133.9 672.2L133.9 672.2Q136.8 625.3 144.4 534.8Q151.9 444.2 155.8 371.7Q159.8 299.2 159.8 234.2L159.8 234.2Q159.8 211.3 148.8 203.2Q137.8 195.2 104.6 192.2L104.6 192.2Q90.9 190.8 90.9 176.1L90.9 176.1Q90.9 172.2 91.9 167.8L91.9 167.8Q94.3 154.6 106.5 154.6L106.5 154.6Q108.5 154.6 110.9 155.1L110.9 155.1Q145.6 157.1 186.1 157.1L186.1 157.1Q213 157.1 241.8 156.1L241.8 156.1Q260.8 156.1 265.7 165.9L265.7 165.9L479.6 653.2Q482.5 659 489.1 652.9Q495.7 646.8 498.6 641L498.6 641L703.7 167.8Q710.5 155.6 728.6 156.1L728.6 156.1Q763.8 157.1 796.5 157.1Q829.2 157.1 859.9 156.1L859.9 156.1Q860.9 156.1 864.3 156.1Q867.8 156.1 868.2 156.1Q868.7 156.1 870.7 157.1Q872.6 158 873.1 159.5Q873.6 161 874.6 163.9L874.6 163.9Q877.5 187.8 869.7 188.8L869.7 188.8L859 189.8Q822.8 192.7 813.3 201.7Q803.8 210.8 803.8 231.8L803.8 231.8Q803.8 240.6 805.3 255.7Q806.7 270.8 806.7 273.8L806.7 273.8L833.6 669.8Q838.5 741.5 850.7 757.2Q862.9 772.8 909.8 772.8L909.8 772.8Q925.9 772.8 927.8 784L927.8 784L927.8 801.1Q926.8 808.9 912.7 808.9L912.7 808.9Q878.5 809.9 830.7 809.9L830.7 809.9Q758.4 809.9 653.9 807.9L653.9 807.9Q647.1 807.9 644.6 801.1L644.6 801.1Q642.7 792.3 644.6 782.1L644.6 782.1Q644.6 774.3 661.7 773.8L661.7 773.8Q715.9 773.8 729.6 752.8L729.6 752.8Q739.3 737.1 739.3 703L739.3 703Q739.3 690.3 737.9 675.1L737.9 675.1Q723.7 433.9 714 287L714 287Q714 279.1 705.7 287.9L705.7 287.9Q702.7 290.9 701.7 294.8L701.7 294.8L481.5 807Q480.6 811.9 466.1 811.9Q451.7 811.9 449.8 807L449.8 807L223.7 296.2Q220.8 289.4 214.9 289.9L214.9 289.9Q212 290.9 211.5 293.8L211.5 293.8L188.6 666.8Q186.6 706.9 186.6 717.1L186.6 717.1Q186.6 745.9 201.3 758.4Q215.9 770.8 256.9 775.2L256.9 775.2Q268.2 775.2 269.6 784L269.6 784Q273.5 798.2 267.7 804L267.7 804Q266.7 805 255.9 807.9L255.9 807.9Q216.4 808.9 164.4 808.9Q112.4 808.9 47.9 807.9L47.9 807.9Q38.7 806 38.7 797.2L38.7 797.2Q38.7 790.9 42.6 782.1Z"/></svg></span></a>
+                            <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><span class="fl-t">Global Maxima <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.7H3zM3 6.6h18v2.7H3zM3 11.2h18V22l-9-5.1L3 22z"/></svg></span></a>
+                            <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><span class="fl-t">The Metacrisis Defined <span aria-hidden="true">↗</span></span><span class="fl-ic"><svg viewBox="0 0 966.5 966.5" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="44" stroke-linejoin="round" d="M42.6 782.1L42.6 782.1Q46.5 774.3 54.8 775.2L54.8 775.2Q59.7 775.2 64 775.2L64 775.2Q83.6 774.7 96.3 771.8L96.3 771.8Q111.9 767.9 119.2 753Q126.5 738.1 128.7 726.6Q130.9 715.2 132.9 684.9L132.9 684.9Q133.9 677.1 133.9 672.2L133.9 672.2Q136.8 625.3 144.4 534.8Q151.9 444.2 155.8 371.7Q159.8 299.2 159.8 234.2L159.8 234.2Q159.8 211.3 148.8 203.2Q137.8 195.2 104.6 192.2L104.6 192.2Q90.9 190.8 90.9 176.1L90.9 176.1Q90.9 172.2 91.9 167.8L91.9 167.8Q94.3 154.6 106.5 154.6L106.5 154.6Q108.5 154.6 110.9 155.1L110.9 155.1Q145.6 157.1 186.1 157.1L186.1 157.1Q213 157.1 241.8 156.1L241.8 156.1Q260.8 156.1 265.7 165.9L265.7 165.9L479.6 653.2Q482.5 659 489.1 652.9Q495.7 646.8 498.6 641L498.6 641L703.7 167.8Q710.5 155.6 728.6 156.1L728.6 156.1Q763.8 157.1 796.5 157.1Q829.2 157.1 859.9 156.1L859.9 156.1Q860.9 156.1 864.3 156.1Q867.8 156.1 868.2 156.1Q868.7 156.1 870.7 157.1Q872.6 158 873.1 159.5Q873.6 161 874.6 163.9L874.6 163.9Q877.5 187.8 869.7 188.8L869.7 188.8L859 189.8Q822.8 192.7 813.3 201.7Q803.8 210.8 803.8 231.8L803.8 231.8Q803.8 240.6 805.3 255.7Q806.7 270.8 806.7 273.8L806.7 273.8L833.6 669.8Q838.5 741.5 850.7 757.2Q862.9 772.8 909.8 772.8L909.8 772.8Q925.9 772.8 927.8 784L927.8 784L927.8 801.1Q926.8 808.9 912.7 808.9L912.7 808.9Q878.5 809.9 830.7 809.9L830.7 809.9Q758.4 809.9 653.9 807.9L653.9 807.9Q647.1 807.9 644.6 801.1L644.6 801.1Q642.7 792.3 644.6 782.1L644.6 782.1Q644.6 774.3 661.7 773.8L661.7 773.8Q715.9 773.8 729.6 752.8L729.6 752.8Q739.3 737.1 739.3 703L739.3 703Q739.3 690.3 737.9 675.1L737.9 675.1Q723.7 433.9 714 287L714 287Q714 279.1 705.7 287.9L705.7 287.9Q702.7 290.9 701.7 294.8L701.7 294.8L481.5 807Q480.6 811.9 466.1 811.9Q451.7 811.9 449.8 807L449.8 807L223.7 296.2Q220.8 289.4 214.9 289.9L214.9 289.9Q212 290.9 211.5 293.8L211.5 293.8L188.6 666.8Q186.6 706.9 186.6 717.1L186.6 717.1Q186.6 745.9 201.3 758.4Q215.9 770.8 256.9 775.2L256.9 775.2Q268.2 775.2 269.6 784L269.6 784Q273.5 798.2 267.7 804L267.7 804Q266.7 805 255.9 807.9L255.9 807.9Q216.4 808.9 164.4 808.9Q112.4 808.9 47.9 807.9L47.9 807.9Q38.7 806 38.7 797.2L38.7 797.2Q38.7 790.9 42.6 782.1Z"/></svg></span></a>
                         </div>
                         <div class="fl-row" hidden>
                             <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
@@ -621,23 +608,26 @@
             window.addEventListener('load', refit);
         })();
 
-        // Screen three's header band rises after three seconds on the screen, so the quadrants fill it; pointing where it was brings it back
+        // Screen three's title fades three seconds after the screen arrives, and comes back while the pointer is in the top of the screen
         (function () {
-            const s3 = document.querySelector('.screen-three'), head = s3.querySelector('.q-head'), peek = s3.querySelector('.q-peek');
-            const wide = matchMedia('(min-aspect-ratio: 1001/1000)');
-            let inView = false, upT, downT;
-            const measure = () => s3.style.setProperty('--qh', head.offsetHeight + 'px');
-            const up = () => { if (inView && wide.matches && !head.matches(':hover')) document.body.classList.add('q-head-up'); };
-            const down = () => document.body.classList.remove('q-head-up');
+            const s3 = document.querySelector('.screen-three'), title = s3.querySelector('.q-title');
+            let inView = false, fadeT = null;
+            const fadeSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => { fadeT = null; title.classList.add('faded'); }, ms); };
+            const show = () => { clearTimeout(fadeT); fadeT = null; title.classList.remove('faded'); };
             new IntersectionObserver(([en]) => {
                 const was = inView; inView = en.intersectionRatio > 0.6;
-                if (inView && !was) { measure(); clearTimeout(upT); upT = setTimeout(up, 3000); }
-                if (!inView && was) { clearTimeout(upT); clearTimeout(downT); down(); }
+                if (inView && !was) { show(); fadeSoon(3000); }
+                if (!inView && was) show();
             }, { threshold: [0, 0.6, 1] }).observe(s3);
-            peek.addEventListener('pointerenter', () => { clearTimeout(downT); down(); });
-            head.addEventListener('pointerenter', () => clearTimeout(downT));
-            head.addEventListener('pointerleave', () => { clearTimeout(downT); downT = setTimeout(up, 700); });
-            window.addEventListener('resize', () => { if (!document.body.classList.contains('q-head-up')) measure(); });
+            const near = (e) => e.clientY - s3.getBoundingClientRect().top < Math.max(120, title.offsetTop + title.offsetHeight + 60);   // the strip where the band was
+            let armed = false;   // only after the first fade does the pointer bring it back
+            title.addEventListener('transitionend', () => { if (title.classList.contains('faded')) armed = true; });
+            s3.addEventListener('pointermove', (e) => {
+                if (!inView || !armed) return;
+                if (near(e)) show(); else if (!title.classList.contains('faded') && fadeT === null) fadeSoon(700);
+            });
+            s3.addEventListener('pointerdown', (e) => { if (inView && near(e)) { show(); fadeSoon(3000); } });
+            s3.addEventListener('pointerleave', () => { if (inView && armed) fadeSoon(700); });
         })();
 
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
