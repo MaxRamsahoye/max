@@ -184,8 +184,8 @@
                 <h1>All Writings</h1>
                 <p class="page-sub" id="summary">&nbsp;</p>
                 <div class="views" role="group" aria-label="View">
-                    <button type="button" class="view-btn" data-view="list" aria-pressed="true">List</button>
-                    <button type="button" class="view-btn" data-view="collections" aria-pressed="false">Collections</button>
+                    <button type="button" class="view-btn" data-view="collections" aria-pressed="true">Collections</button>
+                    <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
                 </div>
                 <div class="filters" id="filters" role="group" aria-label="Filter by collection"></div>
             </div>
@@ -465,7 +465,7 @@
                 showTab(next); tabButtons[next].focus();
             });
         }
-        // --- The view switch (remembered on this device; ?view=collections opens straight into it) ---
+        // --- The view switch: Collections by default (the last choice is remembered on this device; ?view=list opens the list) ---
         const viewBtns = [...document.querySelectorAll('.view-btn')];
         function setView(v) {
             document.body.classList.toggle('view-collections', v === 'collections');
@@ -478,7 +478,7 @@
         (function () {
             let v = new URLSearchParams(location.search).get('view');
             if (!v) { try { v = localStorage.getItem('aw-view'); } catch (e) {} }
-            setView(v === 'collections' ? 'collections' : 'list');
+            setView(v === 'list' ? 'list' : 'collections');   // Collections by default
         })();
 
         fetch('v1/index.html')
