@@ -207,7 +207,7 @@
         body .screen-four .s4-mid .concepts { margin-top: 0; }
         body .s4-bot .concept-def { margin-top: 0; padding-top: 0; border-top: none; }
         /* the line under the title runs on one line, shrinking a little where the screen is narrow */
-        @media (min-width: 761px) { body .screen-four .s4-top .close { max-width: none; white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 27px), calc(((100vw + var(--wrap)) / 2 - 96px) / 71)); } }   /* it may run past the column, to the screen's right margin */
+        @media (min-width: 761px) { body .screen-four .s4-top .close { max-width: none; white-space: nowrap; font-size: min(clamp(22px, min(2.1vw, 3.6vh), 32px), calc(((100vw + var(--wrap)) / 2 - 96px) / var(--close-em, 39.2))); line-height: 1.35; } }   /* it may run past the column, to the screen's right margin */
         /* screen four, reordered: the definition sits under the title, larger; the concepts below it, a little smaller */
         .s4 .s4-bot { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(6px, 1.2vh, 16px) 0 clamp(26px, 4.4vh, 56px); }
         .s4 .s4-bot > .wrap { width: var(--wrap); }
@@ -527,7 +527,7 @@
             <div class="band band-deep s4">
                 <div class="s4-top"><div class="wrap">
                     <h2 class="band-h reveal" id="concepts-h" style="--i: 0">Conceptual Engineering: Designing Novel Concepts</h2>
-                    <p class="close reveal" style="--i: 1">Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> – to architect novel frames for <em>critically</em> understanding the world in the age of AI.</p>
+                    <p class="close reveal" style="--i: 1"><span>Across my writings, I principally draw on philosophy – and its method of <em>conceptual engineering</em> –</span> <br><span>to architect novel frames for <em>critically</em> understanding the world in the age of AI.</span></p>
                 </div></div>
                 <div class="s4-bot"><div class="wrap">
                         <div class="concept-def" aria-live="polite">
