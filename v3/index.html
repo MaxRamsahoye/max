@@ -99,6 +99,7 @@
         .wpn .label { margin-bottom: clamp(8px, 1.4vh, 14px); }
         .wpn .wpn-in { padding-left: clamp(64px, 8.5vw, 160px); padding-right: clamp(40px, 5vw, 96px); }   /* both halves: the same insets */
         .wpn { align-items: flex-start; }
+        @media not (max-aspect-ratio: 1/1) { .wpn-a { justify-content: flex-end; } .wpn.wpn-a .wpn-in { padding-left: clamp(56px, 5vw, 96px); padding-right: clamp(64px, 8.5vw, 160px); } }   /* the left half mirrors the right: equal gaps either side of the centre line */
         .wpn-intro-ghost { visibility: hidden; }   /* keeps the right half's list level with the left's */
         @media (max-aspect-ratio: 1/1) { .wpn-intro-ghost { display: none; } }
         .wpn-intro { margin: calc(-1 * clamp(4px, 1vh, 12px)) 0 clamp(14px, 2.6vh, 28px); font-size: clamp(18px, min(1.45vw, 2.6vh), 22px); line-height: 1.4; }
@@ -227,13 +228,15 @@
         body .screen-four .s4-mid .label { margin-bottom: clamp(14px, 2.4vh, 30px); }
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         @media (min-width: 761px) {   /* screen four side by side: the title across the top, the concepts on the left, the definition on the right */
-            body .screen-four .s4 { display: grid; grid-template-columns: calc((100vw - var(--wrap)) / 2 + var(--wrap) * 0.6) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+            body .screen-four .s4 { display: grid; grid-template-columns: calc((100vw - var(--wrap)) / 2 + var(--wrap) * 0.4) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+            body .screen-four .s4-top { background-color: color-mix(in srgb, var(--band-edge) 50%, var(--band-deep)); }   /* between the two bands below it */
             body .screen-four .s4-top { grid-column: 1 / -1; grid-row: 1; }
             body .screen-four .s4-mid { grid-column: 1; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
             body .screen-four .s4-bot { grid-column: 2; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
-            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: calc((100vw - var(--wrap)) / 2); padding-right: clamp(28px, 3vw, 56px); }
+            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: calc((100vw - var(--wrap)) / 2); padding-right: clamp(24px, 2.4vw, 44px); }
             body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(32px, 3.4vw, 64px); padding-right: calc((100vw - var(--wrap)) / 2); }
-            body .screen-four .s4-mid .concept-groups { column-gap: clamp(20px, 2.2vw, 40px) !important; }
+            body .screen-four .s4-mid .concept-groups { column-gap: clamp(16px, 1.6vw, 30px) !important; }
+            body .screen-four .s4-mid .concept-list .ct { hyphens: auto; }
             body .screen-four .s4 .concept-def { grid-template-columns: minmax(0, 1fr); row-gap: clamp(10px, 1.6vh, 18px); }
             body .screen-four .s4 .cd-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
             body .screen-four .s4 .cd-kicker { flex-basis: 100%; margin: 0; } body .screen-four .s4 .cd-t { flex-basis: 100%; } body .screen-four .s4 .cd-go { margin-top: 2px; }
@@ -293,7 +296,8 @@
         /* Screen three's title sits over the top-left panel; it fades after three seconds and returns when the pointer is in the top of the screen */
         .q-title { position: absolute; z-index: 4; top: clamp(26px, 4.4vh, 48px); left: clamp(28px, 4.5vw, 72px); margin: 0; color: #111111; font-family: var(--sans); font-weight: 700; font-size: clamp(22px, min(2.3vw, 3.6vh), 34px); letter-spacing: -0.025em; line-height: 1.1; pointer-events: none; transition: opacity 0.6s ease; }
         .q-title.faded { opacity: 0; }
-        .q-title-light { color: #f3efe6; }
+        .q-title-light { color: #111111; }
+        .duo .quad { color: #111111; }   /* Companions: dark text on both panels */
         .screen-duo { position: relative; }
         .quads { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             transition: grid-template-columns 0.6s cubic-bezier(.2, .7, .2, 1), grid-template-rows 0.6s cubic-bezier(.2, .7, .2, 1); }
