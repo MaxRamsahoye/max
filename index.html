@@ -97,12 +97,12 @@
             .duo:has(.duo-b:hover) { grid-template-columns: 0.8fr 1.2fr; }
         }
         .duo .duo-a { --q: #dd6a1f; } .duo .duo-b { --q: #9b1028; }
-        .duo .q-in { max-width: 720px; }
+        .duo .q-in { max-width: 820px; }
         .duo .q-t { font-size: clamp(40px, 4.4vw, 76px); }
-        .duo .q-s { font-size: clamp(19px, 1.6vw, 24px); }
-        .duo .q-d { max-width: 34em; font-size: clamp(16px, 1.25vw, 19px); }
-        @media (min-aspect-ratio: 1001/1000) { .duo .q-s { white-space: nowrap; font-size: min(clamp(19px, 1.6vw, 24px), calc(var(--k, 3.5) * 1cqi)); } }   /* subtitles on one line */
-        .duo .q-go { margin-top: clamp(24px, 4vh, 40px); }
+        .duo .q-s { font-size: clamp(21px, 1.85vw, 28px); }
+        .duo .q-d { max-width: 34em; font-size: clamp(17.5px, 1.45vw, 22px); }
+        @media (min-aspect-ratio: 1001/1000) { .duo .q-s { white-space: nowrap; font-size: min(clamp(21px, 1.85vw, 28px), calc(var(--k, 3.5) * 1cqi)); } }   /* subtitles on one line */
+        .duo .q-go { margin-top: clamp(32px, 5.4vh, 56px); }
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
@@ -328,21 +328,21 @@
         .q-topo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
         .q-topo canvas { display: block; width: 100%; height: 100%; }
         @media (max-width: 900px) { .q-topo { opacity: .18; } }
-        .q-in { container-type: inline-size; position: relative; z-index: 2; width: 100%; max-width: 640px; padding: 0 clamp(28px, 4.5vw, 72px); }
-        .q-n { margin: 0 0 16px; font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+        .q-in { container-type: inline-size; position: relative; z-index: 2; width: 100%; max-width: 760px; padding: 0 clamp(28px, 4.5vw, 72px); }
+        .q-n { margin: 0 0 clamp(18px, 2.8vh, 28px); font-family: var(--caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
         .q-t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.3vw, 52px); line-height: 1.03; }
-        .q-s { margin: 14px 0 0; font-style: italic; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.35; text-wrap: pretty; }
-        @media (min-aspect-ratio: 1001/1000) { .q-s.q-one-line-s { white-space: nowrap; font-size: min(clamp(17px, 1.45vw, 21px), 3.75cqi); } }
+        .q-s { margin: clamp(16px, 2.6vh, 28px) 0 0; font-style: italic; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.35; text-wrap: pretty; }
+        @media (min-aspect-ratio: 1001/1000) { .q-s.q-one-line-s { white-space: nowrap; font-size: min(clamp(19px, 1.7vw, 25px), calc(var(--ks, 3.75) * 1cqi)); } }
         .q-t.q-one-line { white-space: nowrap; font-size: min(clamp(30px, 3.3vw, 52px), 9.4cqi); }
-        .q-d { margin: 14px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; text-wrap: pretty; }
-        .q-go { display: inline-block; margin-top: 24px; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; overflow-wrap: anywhere; transition: opacity 0.3s ease; }
+        .q-d { margin: clamp(16px, 2.6vh, 28px) 0 0; font-size: clamp(17.5px, 1.5vw, 22px); line-height: 1.55; text-wrap: pretty; }
+        .q-go { display: inline-block; margin-top: clamp(28px, 4.6vh, 48px); font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; overflow-wrap: anywhere; transition: opacity 0.3s ease; }
         .quad:hover .q-go, .quad:focus-visible .q-go { opacity: 0.7; }
         .quad:focus-visible { outline: none; }
 
         /* short wide screens (laptops): slightly smaller panel text, so it fits the shorter quadrants */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 760px) {
-            .q-n { margin-bottom: 10px; } .q-t { font-size: clamp(26px, 2.6vw, 34px); } .q-t.q-one-line { font-size: min(clamp(26px, 2.6vw, 34px), 9.4cqi); }
-            .q-s { margin-top: 8px; font-size: 16px; } .q-s.q-one-line-s { font-size: min(16px, 3.75cqi); } .q-d { margin-top: 8px; font-size: 15px; line-height: 1.4; } .q-go { margin-top: 14px; }
+            .q-n { margin-bottom: 14px; } .q-t { font-size: clamp(26px, 2.6vw, 34px); } .q-t.q-one-line { font-size: min(clamp(26px, 2.6vw, 34px), 9.4cqi); }
+            .q-s { margin-top: 12px; font-size: 17.5px; } .q-s.q-one-line-s { font-size: min(17.5px, calc(var(--ks, 3.75) * 1cqi)); } .q-d { margin-top: 12px; font-size: 16px; line-height: 1.45; } .q-go { margin-top: 20px; }
         }
 
         /* Phones: the bands' fields in one column; the quadrants stacked as four bands */
@@ -355,7 +355,7 @@
         /* The Papers title stays on one line at the same size as the other three: its panel gives it room instead,
            widening a little on wide screens and drawing its side margins in when its column is narrow */
         @media (min-aspect-ratio: 1001/1000) {
-            .quads .q2 .q-in { --qt: clamp(30px, 3.3vw, 52px); max-width: max(640px, calc(10.15 * var(--qt) + 144px));
+            .quads .q2 .q-in { --qt: clamp(30px, 3.3vw, 52px); max-width: max(760px, calc(10.15 * var(--qt) + 144px));
                 padding-left: max(20px, min(clamp(28px, 4.5vw, 72px), calc((100% - 10.15 * var(--qt)) / 2)));
                 padding-right: max(20px, min(clamp(28px, 4.5vw, 72px), calc((100% - 10.15 * var(--qt)) / 2))); }
             .quads .q2 .q-t.q-one-line { font-size: min(var(--qt), 9.85cqi); }
@@ -363,10 +363,10 @@
         @media (min-aspect-ratio: 1001/1000) and (max-height: 760px) { .quads .q2 .q-in { --qt: clamp(26px, 2.6vw, 34px); } }
         /* Each description runs to exactly two lines: the break is set, and the text shrinks a little where a column is too narrow for its longer line */
         @media (min-aspect-ratio: 1001/1000) {
-            .quads .q-d.q-two { white-space: nowrap; font-size: min(clamp(16px, 1.3vw, 19px), calc(var(--k) * 1cqi)); }
+            .quads .q-d.q-two { white-space: nowrap; font-size: min(clamp(17.5px, 1.5vw, 22px), calc(var(--k) * 1cqi)); }
         }
         @media (min-aspect-ratio: 1001/1000) and (max-height: 760px) {
-            .quads .q-d.q-two { font-size: min(15px, calc(var(--k) * 1cqi)); }
+            .quads .q-d.q-two { font-size: min(16px, calc(var(--k) * 1cqi)); }
         }
         @media (max-aspect-ratio: 1/1) {
             .screen-three { height: auto; }
@@ -554,10 +554,10 @@
         <section class="screen screen-three" aria-labelledby="mediums-h">
             <h2 class="q-title" id="mediums-h">Major Research Projects</h2>
             <div class="quads">
-            <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s">Research on civilisational mechanics, design and transition.</p><p class="q-d q-two" style="--k: 3.52"><span>A collection of 12 papers on metatheory, the metacrisis, macrohistory</span> <br><span>and civilisational mechanics &amp; civilisation design and transition.</span></p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s q-one-line-s" style="--ks: 4.58">Research on civilisational mechanics, design and transition.</p><p class="q-d q-two" style="--k: 3.52"><span>A collection of 12 papers on metatheory, the metacrisis, macrohistory</span> <br><span>and civilisational mechanics &amp; civilisation design and transition.</span></p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q3" href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion I</p><h2 class="q-t">The Civilisational Map</h2><p class="q-s q-one-line-s">A conceptual adaptive system for a complex adaptive world-system.</p><p class="q-d q-two" style="--k: 4.37"><span>A map of the concepts needed to understand civilisation</span> <br><span>– its mechanics, design, transition and alignment.</span></p><span class="q-go">civilisationtheory.map <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d q-two" style="--k: 3.73"><span>A platform for my writings at the frontier of civilisation research,</span> <br><span>AI macrostrategy and metacrisis theory.</span></p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
-            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A central reference for definitions of the metacrisis.</p><p class="q-d q-two" style="--k: 3.62"><span>Definitions of the metacrisis from the theorists who have employed</span> <br><span>the concept – classified into structuralist, culturalist and holistic.</span></p><span class="q-go">themetacrisis.defined <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s q-one-line-s" style="--ks: 4.69">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d q-two" style="--k: 3.73"><span>A platform for my writings at the frontier of civilisation research,</span> <br><span>AI macrostrategy and metacrisis theory.</span></p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s q-one-line-s" style="--ks: 5.29">A central reference for definitions of the metacrisis.</p><p class="q-d q-two" style="--k: 3.62"><span>Definitions of the metacrisis from the theorists who have employed</span> <br><span>the concept – classified into structuralist, culturalist and holistic.</span></p><span class="q-go">themetacrisis.defined <span aria-hidden="true">↗</span></span></div></a>
             </div>
             <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
