@@ -106,15 +106,16 @@
         .wpn-intro a:hover, .wpn-intro a:focus-visible { color: #ea580c; outline: none; }
         .wpn-h { margin: 0 0 clamp(14px, 2.6vh, 28px); white-space: nowrap; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, min(3.8vw, 6.4vh), 64px); line-height: 1; }
         .er { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); column-gap: 0; row-gap: 4px; padding: clamp(10px, 1.8vh, 18px) 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); outline: none; }
-        .er-n { grid-row: span 3; padding-top: 0.55em; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #ea580c; }
+        .er-n { grid-row: span 3; padding-top: 0.15em; font-family: var(--sans); font-size: clamp(17px, min(1.4vw, 2.4vh), 22px); line-height: 1.2; color: #ea580c; transition: transform 0.3s ease; }
+        .er:hover .er-n, .er:focus-visible .er-n { transform: translate(2px, -2px); }
         .er-t { font-family: var(--serif); font-size: clamp(19px, min(1.75vw, 3vh), 27px); line-height: 1.18; }
         .er-ar { color: #ea580c; display: inline-block; transition: transform 0.3s ease; }
         .er-k { font-family: var(--caps); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         .er-k-top { order: -1; grid-column: 2; }
+        .er:has(.er-k-top) .er-n { grid-row: 2 / span 2; }
         .er-d { font-size: clamp(15px, min(1.1vw, 1.9vh), 17px); line-height: 1.4; }
         .er:hover .er-t, .er:focus-visible .er-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-        .er:hover .er-ar, .er:focus-visible .er-ar { transform: translate(2px, -2px); }
-        .wpn-all { display: inline-block; margin-top: clamp(16px, 3vh, 30px); font-family: var(--caps); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+                .wpn-all { display: inline-block; margin-top: clamp(16px, 3vh, 30px); font-family: var(--caps); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
         .wpn-all span { color: #ea580c; display: inline-block; transition: transform 0.3s ease; }
         .wpn-all:hover span, .wpn-all:focus-visible span { transform: translateX(4px); }
         @media (max-aspect-ratio: 1/1) { .screen-writings { height: auto; } .wsplit { grid-template-columns: minmax(0, 1fr); } .wpn-in { padding: 96px 20px 48px 64px; } .wpn-b .wpn-in { padding-top: 56px; } .wsplit-title { left: 64px; } }
@@ -202,7 +203,8 @@
         /* Screen four in three bands: the title and line above and the definition below on the darker shade, the concepts between */
         body.theme-pure-black { --band-edge: #000000; } body.theme-pure-white { --band-edge: #d5e1ef; }
         body .screen-four .s4 { padding: 0; justify-content: flex-start; }
-        .s4-top, .s4-bot { flex: none; background-color: var(--band-edge); transition: background-color 0.4s ease; }
+        .s4-top, .s4-bot { flex: none; background-color: var(--band-deep); transition: background-color 0.4s ease; }
+        .screen-four .s4 { background-color: var(--band-edge); }   /* the concepts on the darker shade, the title and definition on the lighter */
         .s4-top { padding: clamp(70px, 10.5vh, 130px) 0 clamp(24px, 4vh, 48px); }
         .s4-mid { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(22px, 3.8vh, 52px) 0; }
         .s4-mid > .wrap { width: var(--wrap); }
@@ -391,9 +393,9 @@
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
         body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }   /* black, not the darker grey, on screens one and two */
         @media (min-width: 761px) {   /* on screen one the bar lies along the bottom edge */
-            body.on-s1 .side-band { top: auto; bottom: clamp(22px, 4vh, 44px); left: 50%; transform: translateX(-50%); flex-direction: row; gap: 26px; padding: 10px 18px; border-radius: 6px; background-color: transparent; }
-            body.on-s1 .copy-email-tooltip { top: auto; bottom: 100%; left: 50%; margin: 0 0 16px; transform: translate(-50%, 5px); }
-            body.on-s1 .copy-email-btn:hover .copy-email-tooltip, body.on-s1 .copy-email-btn:focus-visible .copy-email-tooltip, body.on-s1 .copy-email-btn.copied .copy-email-tooltip { transform: translate(-50%, 0); }
+            body.on-s1 .side-band { top: auto; bottom: clamp(22px, 4vh, 44px); left: auto; right: 28px; transform: none; flex-direction: row; gap: 26px; padding: 10px 18px; border-radius: 6px; background-color: transparent; }
+            body.on-s1 .copy-email-tooltip { top: auto; bottom: 100%; left: 0; margin: 0 0 16px; transform: translate(0, 5px); }
+            body.on-s1 .copy-email-btn:hover .copy-email-tooltip, body.on-s1 .copy-email-btn:focus-visible .copy-email-tooltip, body.on-s1 .copy-email-btn.copied .copy-email-tooltip { transform: translate(0, 0); }
         }
         .site-menu.row.collapsing .menu-btn { display: flex; position: absolute; top: 2px; left: 0; animation: chev-in 0.3s ease both; }
         @keyframes chev-in { from { opacity: 0; } to { opacity: 1; } }
@@ -584,8 +586,7 @@
             <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
-        <section class="screen screen-writings" aria-labelledby="writings-h">
-            <h2 class="wsplit-title" id="writings-h">Further Writings &amp; Reading Lists</h2>
+        <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
             <div class="wsplit">
                 <div class="wpn wpn-a">
                     <div class="wpn-in">
@@ -593,9 +594,9 @@
                         <h3 class="wpn-h">Further Writings</h3>
                         <p class="wpn-intro">For more of my (unpublished) writings see <a href="../all-writings.html">here</a>. Below is a selection of three:</p>
                         <div class="er-list">
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener"><span class="er-n">01</span><span class="er-t">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-k">Fearful Symmetries · Capitalist Problem of Evil</span></a>
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener"><span class="er-n">02</span><span class="er-t">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-k">Fearful Symmetries · Critical Alien Phenomenology</span></a>
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener"><span class="er-n">03</span><span class="er-t">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-k">Fearful Symmetries · Critical Alien Phenomenology</span></a>
+                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History</span><span class="er-k">Fearful Symmetries · Capitalist Problem of Evil</span></a>
+                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy</span><span class="er-k">Fearful Symmetries · Critical Alien Phenomenology</span></a>
+                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands</span><span class="er-k">Fearful Symmetries · Critical Alien Phenomenology</span></a>
                         </div>
                         <a class="wpn-all" href="../all-writings.html">All Writings – the full repository <span aria-hidden="true">→</span></a>
                     </div>
@@ -606,9 +607,9 @@
                         <h3 class="wpn-h">Reading Lists</h3>
                         <p class="wpn-intro">Courses and reading lists I have put together on coordination, effective altruism and the metacrisis:</p>
                         <div class="er-list">
-                            <a class="er" href="https://docs.google.com/document/d/1tfhKQxr0g3SqPQcEINfQW--HZK9F5_2XIJvDvLOAuMU/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n">04</span><span class="er-k er-k-top">Course</span><span class="er-t">Coordination (Studies) Fundamentals <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-d">Introducing researchers in AI strategy to a new field targeted towards solving coordination problems and designing new coordination mechanisms.</span></a>
-                            <a class="er" href="https://docs.google.com/document/d/1Qj85wI0mtgWq4Mv5NA8lbBILMn8iQIbHrYHuFIK4xpw/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n">05</span><span class="er-k er-k-top">Reading List</span><span class="er-t">Redteaming Effective Altruism Fellowship <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-d">On the epistemics, redteaming and criticism (R&amp;C) of actually-existing EA.</span></a>
-                            <a class="er" href="https://docs.google.com/document/d/1Ycc9ONbqi7IqL4yHg86EteVg3NJBaySBMA-Q8bXPAXA/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n">06</span><span class="er-k er-k-top">Reading List</span><span class="er-t">Sensemaking Summerschool <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-d">For a foundational understanding of the current civilisational condition we are in: the metacrisis and metamodernism.</span></a>
+                            <a class="er" href="https://docs.google.com/document/d/1tfhKQxr0g3SqPQcEINfQW--HZK9F5_2XIJvDvLOAuMU/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-k er-k-top">Course</span><span class="er-t">Coordination (Studies) Fundamentals</span><span class="er-d">Introducing researchers in AI strategy to a new field targeted towards solving coordination problems and designing new coordination mechanisms.</span></a>
+                            <a class="er" href="https://docs.google.com/document/d/1Qj85wI0mtgWq4Mv5NA8lbBILMn8iQIbHrYHuFIK4xpw/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-k er-k-top">Reading List</span><span class="er-t">Redteaming Effective Altruism Fellowship</span><span class="er-d">On the epistemics, redteaming and criticism (R&amp;C) of actually-existing EA.</span></a>
+                            <a class="er" href="https://docs.google.com/document/d/1Ycc9ONbqi7IqL4yHg86EteVg3NJBaySBMA-Q8bXPAXA/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-k er-k-top">Reading List</span><span class="er-t">Sensemaking Summerschool</span><span class="er-d">For a foundational understanding of the current civilisational condition we are in: the metacrisis and metamodernism.</span></a>
                         </div>
                     </div>
                 </div>
@@ -857,7 +858,7 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
-        let menuAt = -1, menuSettled = false, peeking = false;
+        let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
             const at = screenAt();
             document.body.classList.toggle('on-s1', at === 0);
