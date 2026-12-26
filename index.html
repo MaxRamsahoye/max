@@ -97,6 +97,7 @@
         .fe-tip { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #ea580c; }
         .foot-links { display: flex; flex-direction: column; gap: clamp(24px, 3.8vh, 44px); margin-top: clamp(44px, 7vh, 84px); font-family: var(--sans); font-size: clamp(15px, 1.15vw, 17px); }
         .fl-row { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+        .fl-row[hidden] { display: none; }
         .foot-links a { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
         .foot-links a:hover, .foot-links a:focus-visible { border-bottom-color: currentColor; outline: none; }
         .foot-links a span { color: #ea580c; }
@@ -122,7 +123,7 @@
             body .screen-four .band-deep { padding: clamp(26px, 4.2vh, 64px) 0; }
             body .screen-four .band-deep .band-h { margin-bottom: clamp(10px, 1.5vh, 22px); }
             body .screen-four .close { font-size: clamp(18px, 1.5vw, 23px); }
-            body .screen-four .concepts { margin-top: clamp(16px, 2.6vh, 40px); }
+            body .screen-four .concepts { margin-top: clamp(8px, 1.4vh, 26px); }
             body .screen-four .label { margin-bottom: clamp(20px, 3.2vh, 46px); }
             body .screen-four .concept-group-h { margin-bottom: clamp(4px, 0.8vh, 12px); font-size: clamp(16px, 1.2vw, 19px); }
             body .screen-four .concept-list { font-size: clamp(14.5px, 1.08vw, 17px); }
@@ -138,7 +139,7 @@
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
         .screen-four .close { max-width: 940px; font-size: clamp(21px, 1.85vw, 27px); }
-        .screen-four .concepts { margin-top: clamp(36px, 6vh, 84px); }
+        .screen-four .concepts { margin-top: clamp(22px, 3.6vh, 52px); }
         .screen-four .label { margin-bottom: clamp(38px, 6vh, 66px); font-size: 13.5px; }
         .screen-four .concept-groups { column-gap: 64px; }
         .screen-four .concept-list { font-size: clamp(16px, 1.22vw, 18.5px); }
@@ -308,6 +309,27 @@
             .site-menu.row .menu-items { display: flex; gap: 4px; margin: 0; padding: 0; min-width: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
             .site-menu.row .menu-items a { padding: 10px 12px; }
         }
+        /* Notes on the theme button and the arrows: what they do and their key, on hover */
+        .note { position: absolute; z-index: 7; top: 50%; right: calc(100% + 12px); display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background-color: var(--text-main); color: var(--bg-color); font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(6px, -50%); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; }
+        .note kbd { padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font: inherit; letter-spacing: 0.04em; opacity: 0.75; }
+        .theme-btn:hover .note, .theme-btn:focus-visible .note, .screen-arrow:hover .note, .screen-arrow:focus-visible .note, .down:hover .note, .down:focus-visible .note { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity 0.25s ease, transform 0.25s ease; }
+        .theme-btn { position: relative; }
+        .theme-btn:hover .note { transform: translate(0, -50%) scale(0.87); transform-origin: right center; }   /* undo the button's own hover growth */
+        .down { position: relative; }
+        .down .note { top: calc(100% + 10px); right: auto; left: 50%; transform: translate(-50%, -4px); }
+        .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
+        .screen-three .screen-arrow .note { background-color: #f3efe6; color: #111111; }
+        /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
+        body.on-s3 .site-menu { opacity: 0; pointer-events: none; }
+        .screen-three { overflow: hidden; }
+        .q-peek { display: none; }
+        @media (min-aspect-ratio: 1001/1000) {
+            .q-head { transition: margin-top 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease; }
+            body.q-head-up .q-head { margin-top: calc(-1 * var(--qh, 160px)); }
+            .q-peek { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: var(--qh, 160px); }
+            body.q-head-up .q-peek { display: block; }
+        }
+        @media (prefers-reduced-motion: reduce) { .q-head { transition: none !important; } }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
         .corner.top { top: 33px; }
@@ -355,13 +377,13 @@
             <li><a href="#" data-screen="4"><b>05</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
-    <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)" title="click or (t) to toggle themes"></button></div>
+    <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button></div>
 
     <main class="page">
         <section class="screen screen-one">
             <h1>Max Ramsahoye</h1>
             <p class="sub">Civilisation Theory</p>
-            <button class="down" id="down" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+            <button class="down" id="down" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-two" aria-labelledby="about-h">
@@ -377,10 +399,11 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="2" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+            <button class="screen-arrow" type="button" data-to="2" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-three" aria-labelledby="mediums-h">
+            <div class="q-peek" aria-hidden="true"></div>
             <div class="q-head"><div class="wrap"><h2 class="band-h" id="mediums-h">Four Research Projects</h2><p class="q-intro">My major research articles (collection), para-academic writings (blog), conceptual adaptive system (wiki) and metacrisis definitions map (atlas). For more of my (unpublished) writings see <a class="q-intro-link" href="all-writings.html">here</a>.</p></div></div>
             <div class="quads">
             <a class="quad q2" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Papers</p><h2 class="q-t q-one-line">The Civilisational Papers</h2><p class="q-s">Research on civilisational mechanics, design and transition.</p><p class="q-d">A collection of 12 papers on metatheory, the metacrisis, macrohistory and civilisational mechanics &amp; civilisation design and transition.</p><span class="q-go">civilisational.papers <span aria-hidden="true">↗</span></span></div></a>
@@ -388,7 +411,7 @@
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d">A platform for my writings at the frontier of civilisation research, AI macrostrategy and metacrisis theory.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A central reference for definitions of the metacrisis.</p><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept – classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+            <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -433,7 +456,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -449,7 +472,7 @@
                             <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Global Maxima <span aria-hidden="true">↗</span></a>
                             <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener">The Metacrisis Defined <span aria-hidden="true">↗</span></a>
                         </div>
-                        <div class="fl-row">
+                        <div class="fl-row" hidden>
                             <a href="mailto:maxjosephholly@outlook.com">Email <span aria-hidden="true">↗</span></a>
                             <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
                             <a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -460,7 +483,7 @@
                     <span>© 2026 Max Ramsahoye · Civilisation Theory</span>
                 </div>
             </footer>
-            <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)" title="click or (backspace) for the top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
+            <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Back to top <kbd>Backspace</kbd></span></button>
         </section>
     </main>
 
@@ -589,6 +612,25 @@
             document.fonts && document.fonts.ready.then(size);
         })();
 
+        // Screen three's header band rises after three seconds on the screen, so the quadrants fill it; pointing where it was brings it back
+        (function () {
+            const s3 = document.querySelector('.screen-three'), head = s3.querySelector('.q-head'), peek = s3.querySelector('.q-peek');
+            const wide = matchMedia('(min-aspect-ratio: 1001/1000)');
+            let inView = false, upT, downT;
+            const measure = () => s3.style.setProperty('--qh', head.offsetHeight + 'px');
+            const up = () => { if (inView && wide.matches && !head.matches(':hover')) document.body.classList.add('q-head-up'); };
+            const down = () => document.body.classList.remove('q-head-up');
+            new IntersectionObserver(([en]) => {
+                const was = inView; inView = en.intersectionRatio > 0.6;
+                if (inView && !was) { measure(); clearTimeout(upT); upT = setTimeout(up, 3000); }
+                if (!inView && was) { clearTimeout(upT); clearTimeout(downT); down(); }
+            }, { threshold: [0, 0.6, 1] }).observe(s3);
+            peek.addEventListener('pointerenter', () => { clearTimeout(downT); down(); });
+            head.addEventListener('pointerenter', () => clearTimeout(downT));
+            head.addEventListener('pointerleave', () => { clearTimeout(downT); downT = setTimeout(up, 700); });
+            window.addEventListener('resize', () => { if (!document.body.classList.contains('q-head-up')) measure(); });
+        })();
+
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
         const menuBtn = menu.querySelector('.menu-btn');
@@ -603,6 +645,7 @@
                 void menu.offsetWidth;
                 requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
             }
+            document.body.classList.toggle('on-s3', at === 2);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
