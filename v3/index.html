@@ -186,6 +186,7 @@
         .site-menu.open .menu-btn span:nth-child(2) { opacity: 0; }
         .site-menu.open .menu-btn span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
         .menu-items { list-style: none; margin: 6px 0 0; padding: 10px 0; min-width: 200px; background-color: var(--band-deep); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+        .site-menu.no-anim .menu-items, .site-menu.no-anim .menu-btn span { transition: none !important; }
         .site-menu.open .menu-items { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }
         .menu-items a { display: flex; gap: 12px; padding: 9px 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-main); opacity: 0.7; transition: opacity 0.25s ease; }
         .menu-items a b { font-weight: 500; opacity: 0.5; }
@@ -379,7 +380,12 @@
         let menuAt = -1;
         const syncMenu = () => {
             const at = screenAt();
-            menu.classList.toggle('row', at === 0);
+            if (menu.classList.contains('row') !== (at === 0)) {   // switching between row and hamburger is instant, so the row never fades out as a dropdown
+                menu.classList.add('no-anim');
+                menu.classList.toggle('row', at === 0);
+                void menu.offsetWidth;
+                requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
+            }
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
