@@ -499,13 +499,13 @@
     <nav class="site-menu row" aria-label="Screens">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-items" aria-label="Menu" title="Menu (m)"><span></span><span></span><span></span></button>
         <ol class="menu-items" id="menu-items">
-            <li><a href="#" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
-            <li><a href="#" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
-            <li><a href="#" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
-            <li><a href="#" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#" data-screen="4"><b>05</b><span class="mt">Companions</span></a></li>
-            <li><a href="#" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
-            <li><a href="#" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
+            <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
+            <li><a href="./about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
+            <li><a href="./research-projects" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
+            <li><a href="./conceptual-engineering" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="./companions" data-screen="4"><b>05</b><span class="mt">Companions</span></a></li>
+            <li><a href="./more" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
+            <li><a href="./contact" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button></div>
@@ -869,6 +869,24 @@
             place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
         })();
 
+        // Each screen has its own address: /about, /research-projects, /conceptual-engineering, /companions, /more, /contact
+        // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
+        const SLUGS = ['', 'about', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
+        const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
+        const startScreen = (() => {
+            const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
+            const wanted = (fromPath && fromPath[1]) || new URLSearchParams(location.search).get('s') || location.hash.slice(1);
+            const i = SLUGS.indexOf(wanted);
+            return i > 0 ? i : 0;
+        })();
+        let urlReady = false, urlAt = -1;
+        const setAddress = (at) => { if (!urlReady || at === urlAt) return; urlAt = at; history.replaceState(null, '', BASE + SLUGS[at]); };
+        document.querySelectorAll('.menu-items a[data-screen]').forEach(a => { a.href = BASE + SLUGS[+a.dataset.screen]; });
+        function openStartScreen() {
+            if (startScreen > 0) window.scrollTo(0, screens[startScreen].offsetTop);
+            urlReady = true; setAddress(startScreen);
+        }
+
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
         const menuBtn = menu.querySelector('.menu-btn');
@@ -892,6 +910,7 @@
             document.body.classList.toggle('on-s5', at === 4);
             document.body.classList.toggle('on-s7', at === 6);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
+            setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
         };
         menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (peekable()) { peeking ? endPeek() : startPeek(); return; } setMenu(!menu.classList.contains('open')); });
@@ -986,6 +1005,7 @@
         function removeLoader() {
             const loader = document.getElementById('loader');
             if (!loader || !document.body.classList.contains('loading')) return;
+            openStartScreen();
             loader.classList.add('gone');
             document.body.classList.add('intro');
             document.body.classList.remove('loading');
