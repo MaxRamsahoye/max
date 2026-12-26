@@ -67,6 +67,7 @@
         .screen-one { z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
         h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
         .sub { margin: 30px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-style: italic; }
+        .screen-one .down { position: absolute; left: 50%; bottom: clamp(56px, 13vh, 140px); margin: 0 0 0 -17px; }   /* the arrow sits low, so the title and subtitle are centred on their own */
         /* The way down, as on The Civilisational Papers: an outlined arrowhead under the heading, nudging down now and then */
         .down { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 52px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.3s ease; }
         .down svg { width: 32px; height: 32px; animation: arrow-nudge 2.4s ease-in-out infinite; }
@@ -205,6 +206,12 @@
             .fields article:hover > * { opacity: 1; transform: translateY(-3px); }
             .fields article:hover .field-t { background-size: 100% 2px; background-position: 0 100%; }   /* draws in from the left */
             .fields article:hover .label { color: #ea580c; }
+        }
+        @media (hover: hover), (hover: none) {   /* the same states, played through the four fields on their own until the pointer takes over */
+            .fields.autoplay article > * { opacity: 0.45; }
+            .fields.autoplay article.is-auto > * { opacity: 1; transform: translateY(-3px); }
+            .fields.autoplay article.is-auto .field-t { background-size: 100% 2px; background-position: 0 100%; }
+            .fields.autoplay article.is-auto .label { color: #ea580c; }
         }
         .fields .field-d { display: block; }
         /* "Civilisation" in the line above them turns orange once, shortly after the band's text comes in */
@@ -695,6 +702,19 @@
                 wrap4.style.zoom = Math.max(0.68, (ch - over - 4) / ch).toFixed(3);
             };
             const refit = () => { wrap4.style.zoom = ''; size(); fit(); };
+            // until the pointer or the keyboard takes over, the panel steps through the concepts on its own, top to bottom, column by column
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const groups = document.querySelector('.concept-groups');
+                let in4 = false, manual4 = false, resume4;
+                setInterval(() => { if (!in4 || manual4) return; show(links[(links.indexOf(current) + 1) % links.length]); }, 3800);
+                new IntersectionObserver(([en]) => { in4 = en.intersectionRatio > 0.5; }, { threshold: [0, 0.5, 1] }).observe(s4);
+                const takeOver = () => { manual4 = true; clearTimeout(resume4); };
+                const handBack = () => { clearTimeout(resume4); resume4 = setTimeout(() => { manual4 = false; }, 3000); };
+                groups.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') takeOver(); });
+                groups.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') handBack(); });
+                groups.addEventListener('focusin', takeOver); groups.addEventListener('focusout', handBack);
+                panel.addEventListener('pointerenter', takeOver); panel.addEventListener('pointerleave', handBack);   // reading the panel holds it still
+            }
             refit();
             let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 150); });
             document.fonts && document.fonts.ready.then(refit);
@@ -728,6 +748,24 @@
             const white = document.body.classList.contains('theme-pure-white');
             a.href = a.getAttribute('href').split('?')[0] + (white ? '?theme=pure-white' : '');
         }));
+
+        // Screen two plays its hover through the four fields in reading order, left to right; pointing at the fields takes over, and the play resumes a little after the pointer leaves
+        (function () {
+            const fields = document.querySelector('.fields'); if (!fields || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const arts = [...fields.querySelectorAll('article')];
+            let i = -1, inView = false, manual = false, resumeT, startT, tick;
+            const run = () => { clearInterval(tick); tick = setInterval(step, 2600); };
+            const clear = () => arts.forEach(a => a.classList.remove('is-auto'));
+            const step = () => { if (!inView || manual) return; clear(); i = (i + 1) % arts.length; arts[i].classList.add('is-auto'); };
+            new IntersectionObserver(([en]) => {
+                inView = en.intersectionRatio > 0.5;
+                clearTimeout(startT);
+                if (inView && !manual) { fields.classList.add('autoplay'); i = -1; startT = setTimeout(() => { step(); run(); }, 1400); }
+                if (!inView) { clearInterval(tick); fields.classList.remove('autoplay'); clear(); }
+            }, { threshold: [0, 0.5, 1] }).observe(document.querySelector('.screen-two'));
+            fields.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; manual = true; clearTimeout(resumeT); clearTimeout(startT); clearInterval(tick); fields.classList.remove('autoplay'); clear(); });
+            fields.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(resumeT); resumeT = setTimeout(() => { manual = false; if (inView) { fields.classList.add('autoplay'); step(); run(); } }, 2500); });
+        })();
 
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
