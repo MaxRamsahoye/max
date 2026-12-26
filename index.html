@@ -359,7 +359,7 @@
         .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
         .screen-three .screen-arrow .note { background-color: #f3efe6; color: #111111; }
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
-        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
+        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s5 .site-menu, body.on-s5 .corner.top.right { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
