@@ -24,386 +24,177 @@
     <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 fill=%22%23ffffff%22>M</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <!-- ET Bembo is the default typeface: fetch it straight away -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" href="fonts/et-book/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="fonts/et-book/et-book-display-italic-old-style-figures.woff" as="font" type="font/woff" crossorigin>
-    <link rel="preload" href="fonts/et-book/et-book-semi-bold-old-style-figures.woff" as="font" type="font/woff" crossorigin>
-
     <style>
-        /* Default typeface: ET Bembo, self-hosted from fonts/et-book (MIT licence). f switches to Cormorant Garamond. */
+        /* All Writings, in the homepage's v.3 style: black and white themes, bold Inter headings, ET Bembo text, IBM Plex labels, orange accents */
         @font-face { font-family: 'ET Bembo'; src: url('fonts/et-book/et-book-roman-line-figures.woff') format('woff'); font-weight: 300 500; font-style: normal; font-display: swap; }
         @font-face { font-family: 'ET Bembo'; src: url('fonts/et-book/et-book-display-italic-old-style-figures.woff') format('woff'); font-weight: 300 900; font-style: italic; font-display: swap; }
         @font-face { font-family: 'ET Bembo'; src: url('fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
-        @font-face { font-family: 'ET Bembo'; src: url('fonts/et-book/et-book-bold-line-figures.woff') format('woff'); font-weight: 700 900; font-style: normal; font-display: swap; }
-        :root { --font-body: 'ET Bembo', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif; }
-        html.font-cormorant { --font-body: 'Cormorant Garamond', serif; }
-        /* ET Bembo has one italic: use it for bold-italic text too, and never let the browser fake a bold or italic
-           (faked bold italics are what looked smeared on phones) */
-        html { font-synthesis: none; }
-        /* Font weights go through these so Cormorant Garamond (which reads thin) is set one weight heavier
-           than written, while ET Bembo keeps the weights as written. Cormorant's heaviest weight is 700. */
-        :root { --fw-300: 300; --fw-400: 400; --fw-500: 500; --fw-600: 600; --fw-700: 700; }
-        html.font-cormorant { --fw-300: 400; --fw-400: 500; --fw-500: 600; --fw-600: 700; --fw-700: 700; }
-        body { font-weight: var(--fw-400); }
-        h1, h2, h3, h4, h5, h6, strong, b { font-weight: var(--fw-700); }
-        /* Avoid a single word left alone on the last line of titles and paragraphs (Chrome, Edge, Safari) */
-        h1, h2, h3, p, li { text-wrap: pretty; }
-
-        :root {
-            --bg-color: #0d1330;
-            --text-main: #f1f3fa;
-            --accent-color: #ffffff;
-            --cursor-dot: #ffffff;
-            --cursor-outline: rgba(255, 255, 255, 0.5);
-            --cursor-hover: rgba(255, 255, 255, 0.15);
-            --text-muted: #767c99;
-            --border-color: #1d2449;
-        }
-
-        body.theme-dark {
-            --bg-color: #1a1c23;
-            --text-main: #f4f5f8;
-            --accent-color: #ffffff;
-            --cursor-dot: #ffffff;
-            --cursor-outline: rgba(255, 255, 255, 0.5);
-            --cursor-hover: rgba(255, 255, 255, 0.15);
-            --text-muted: #8b92a5;
-            --border-color: #2d313d;
-        }
-
-        body.theme-light {
-            --bg-color: #f4ecd8;
-            --text-main: #1e1914;
-            --accent-color: #000000;
-            --cursor-dot: #000000;
-            --cursor-outline: rgba(0, 0, 0, 0.5);
-            --cursor-hover: rgba(0, 0, 0, 0.08);
-            --text-muted: #7a6e60;
-            --border-color: #d5c7b3;
-        }
-
-        body.theme-pure-white {
-            --bg-color: #ffffff;
-            --text-main: #000000;
-            --accent-color: #000000;
-            --cursor-dot: #000000;
-            --cursor-outline: rgba(0, 0, 0, 0.5);
-            --cursor-hover: rgba(0, 0, 0, 0.08);
-            --text-muted: #666666;
-            --border-color: #eeeeee;
-        }
-
-        body.theme-pure-black {
-            --bg-color: #000000;
-            --text-main: #fafafa;
-            --accent-color: #ffffff;
-            --cursor-dot: #ffffff;
-            --cursor-outline: rgba(255, 255, 255, 0.5);
-            --cursor-hover: rgba(255, 255, 255, 0.15);
-            --text-muted: #888888;
-            --border-color: #222222;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
-
-        /* The custom cursor, as on the homepage: a dot, and a ring that trails it and swells over anything clickable */
-        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 9999999; pointer-events: none; will-change: transform; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); backface-visibility: hidden; }
-        .cursor-dot { width: 8px; height: 8px; background-color: var(--cursor-dot); transition: background-color 0.4s ease; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--cursor-outline); transition: width 0.2s ease-out, height 0.2s ease-out, margin 0.2s ease-out, background-color 0.2s ease-out, border-color 0.4s ease; }
-        .cursor-hover .cursor-outline { width: 60px; height: 60px; background-color: var(--cursor-hover); border-color: transparent; }
-        html { scrollbar-width: none; -ms-overflow-style: none; }
-        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
-
-        /* Scroll Progress Bar (replaces native scrollbar, as on the main page) */
-        #progress-bar-track { position: fixed; top: 0; right: 0; width: 4px; height: 100vh; background-color: var(--border-color); z-index: 100000; pointer-events: none; transition: background-color 0.4s ease; }
-        #progress-bar { width: 100%; height: 0%; background-color: var(--accent-color); transition: background-color 0.4s ease; }
-
-        /* Theme toggle (top right, as on the main page) */
-        #top-right-bar { position: absolute; top: 25px; right: 25px; display: flex; align-items: center; gap: 15px; z-index: 99999; }
-        .theme-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.5); cursor: pointer; transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.4s ease; }
-        .theme-btn:hover { transform: scale(1.15); }
-        .theme-toggle-wrap { position: relative; display: flex; }
-        .theme-tooltip { position: absolute; top: 100%; right: 0; margin-top: 12px; background-color: var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 4px; font-size: 0.95rem; font-weight: var(--fw-600); white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; transform: translateY(-5px); pointer-events: none; }
-        /* The note about t and f shows when hovering the theme swatch */
-        .theme-toggle-wrap:hover .theme-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
-
-        body {
-            background-color: var(--bg-color);
-            font-family: var(--font-body);
-            color: var(--text-main);
-            line-height: 1.5;
-            min-height: 100vh;
-            transition: background-color 0.4s ease, color 0.4s ease, opacity 0.45s ease;
-        }
-
-        /* Page transition: fade in on arrival, fade out before leaving */
+        :root { --serif: 'ET Bembo', Bembo, 'Times New Roman', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --caps: 'IBM Plex Sans', system-ui, sans-serif; --accent: #ea580c; --wrap: min(1180px, 100vw - 180px); }
+        html { font-synthesis: none; scrollbar-width: none; }
+        html::-webkit-scrollbar { display: none; }
+        body.theme-pure-black { --bg-color: #000000; --text-main: #fafafa; --band: #000000; --band-deep: #12161d; --cursor-dot: #ffffff; --cursor-outline: rgba(255, 255, 255, 0.5); --cursor-hover: rgba(255, 255, 255, 0.15); }
+        body.theme-pure-white { --bg-color: #ffffff; --text-main: #000000; --band: #eef4fb; --band-deep: #e3ecf7; --cursor-dot: #000000; --cursor-outline: rgba(0, 0, 0, 0.5); --cursor-hover: rgba(0, 0, 0, 0.08); }
+        * { box-sizing: border-box; cursor: none !important; }
+        body { margin: 0; background-color: var(--band); color: var(--text-main); font-family: var(--serif); transition: background-color 0.4s ease, color 0.4s ease, opacity 0.45s ease; }
         body.page-hidden, html.page-enter body { opacity: 0; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { width: var(--wrap); margin: 0 auto; }
 
-        main { max-width: 820px; margin: 0 auto; padding: 88px 16px 120px; }
+        /* The custom cursor, as on the homepage */
+        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 9999999; pointer-events: none; will-change: transform; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--cursor-dot); transition: background-color 0.4s ease; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--cursor-outline); transition: width 0.2s ease-out, height 0.2s ease-out, background-color 0.2s ease-out, border-color 0.4s ease; }
+        .cursor-hover .cursor-outline { width: 60px; height: 60px; background-color: var(--cursor-hover); border-color: transparent; }
+        @media (hover: none) { .cursor-dot, .cursor-outline { display: none; } * { cursor: auto !important; } }
 
-        /* Top-left, vertically centred with the theme toggle in the top right */
-        .back-link { position: absolute; top: 25px; left: 25px; height: 22px; display: flex; align-items: center; font-size: 1.4rem; color: var(--text-muted); text-decoration: none; z-index: 99999; transition: color 0.3s ease; }
-        .back-link:hover { color: var(--accent-color); }
-
-        h1 { font-size: 3rem; font-weight: var(--fw-600); color: var(--accent-color); margin-top: 40px; line-height: 1.2; }
-        .page-sub { font-size: 1.25rem; color: var(--text-muted); margin-top: 8px; }
-
-        /* Collection filter menu */
-        .filters { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 30px; }
-        .filter-btn { background: none; border: none; padding: 2px 0; font-family: inherit; font-size: 1.15rem; font-weight: var(--fw-600); color: var(--text-muted); cursor: pointer; text-align: left; transition: color 0.3s ease; }
-        .filter-btn:hover { color: var(--text-main); }
-        .filter-btn .n { font-weight: var(--fw-400); font-size: 0.9rem; margin-right: 6px; }
-        .filter-btn .label { border-bottom: 1px solid transparent; transition: border-color 0.3s ease; }
-        .filter-btn[aria-pressed="true"] { color: var(--accent-color); }
-        .filter-btn[aria-pressed="true"] .label { border-bottom-color: var(--accent-color); }
-        /* Vertical divider between collection groups; kept in one flex item with the group's last button so it never starts a line */
-        .filter-tail { display: inline-flex; align-items: center; gap: 24px; }
-        .filter-divider { width: 1px; height: 1.2rem; background-color: var(--accent-color); opacity: 0.5; transition: background-color 0.4s ease; }
-        .collection[hidden], .collection-group[hidden] { display: none; }
-
-        .collection-group { margin-top: 50px; }
-
-        /* Section divider (same line and sliding dot as on the main page) */
-        .section-divider { width: 100%; pointer-events: none; }
-        .section-divider-hitbox { position: relative; width: 100%; height: 22px; display: flex; align-items: center; pointer-events: auto; cursor: pointer; }
-        .section-divider-line { width: 100%; height: 22px; overflow: visible; display: block; }
-        .section-divider-line path { fill: none; stroke: var(--accent-color); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0.5; transition: stroke 0.4s ease; }
-        .section-divider-hitbox .geo-node { position: absolute; top: 50%; left: 0; margin-top: -4px; margin-left: -4px; width: 8px; height: 8px; background-color: var(--accent-color); border-radius: 50%; transition: background-color 0.4s ease; transform: translateZ(0); animation: slideDot 15s linear infinite alternate; will-change: transform; }
-        .section-divider--flip .section-divider-hitbox .geo-node { animation-direction: alternate-reverse; }
-        @keyframes slideDot { from { left: 0%; } to { left: 100%; } }
-        .collection { margin-top: 64px; }
-        .collection h2 { display: flex; align-items: baseline; gap: 15px; font-size: 1.7rem; font-weight: var(--fw-600); color: var(--accent-color); line-height: 1.3; }
-        .collection h2 .count { flex: none; min-width: 22px; text-align: right; font-size: 1.05rem; font-weight: var(--fw-400); color: var(--text-muted); }
-
-        .collection h3 { font-size: 1.35rem; font-style: italic; font-weight: var(--fw-400); color: var(--text-muted); margin: 32px 0 6px 37px; }
-
-        .collection ul { list-style: none; margin-top: 14px; padding-left: 63px; }
-        .collection li { position: relative; font-size: 1.45rem; padding: 9px 0; }
-        /* Diamond outline bullets, hung in the left gutter so titles stay aligned with the heading */
-        /* Half the cap height of each typeface: where the bullet's centre sits above the baseline */
-        :root { --bullet-raise: 0.34em; }
-        html.font-cormorant { --bullet-raise: 0.32em; }
-        /* Inline so it sits on the text's own baseline: its centre is raised half the cap height (--bullet-raise) above the baseline,
-           lining up with the middle of the capitals at any font size. The margins hang it 20px into the gutter without
-           moving the text (-20 + 6 + 14 = 0). */
-        .collection li::before { content: ''; display: inline-block; box-sizing: border-box; width: 6px; height: 6px; margin: 0 14px 0 -20px; vertical-align: calc(var(--bullet-raise) - 3px); border: 1px solid var(--text-muted); transform: rotate(45deg); transition: border-color 0.4s ease; }
-        .collection li a { color: var(--accent-color); font-weight: var(--fw-500); text-decoration: none; transition: color 0.4s ease; }
-        .collection li a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-        .collection li.group-label { color: var(--text-muted); }
-        .collection li.nested { padding-left: 24px; }
-
-        /* Back to top (as on the main page) */
-        #back-to-top { position: fixed; bottom: 30px; right: 30px; width: 45px; height: 45px; background-color: var(--bg-color); color: var(--accent-color); border: 1px solid var(--border-color); border-radius: 50%; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; text-decoration: none; z-index: 999; }
-        #back-to-top.visible { opacity: 1; pointer-events: auto; }
-        #back-to-top:hover, #back-to-top.key-pressed { background-color: var(--accent-color); color: var(--bg-color); transform: translateY(-4px); }
-
-        .status { margin-top: 50px; font-size: 1.25rem; color: var(--text-muted); }
-        .status a { color: var(--accent-color); }
-
-        @media (max-width: 600px) {
-            main { padding-top: 98px; }
-            #top-right-bar { top: 20px; right: 20px; }
-            .back-link { top: 20px; left: 16px; font-size: 1.3rem; }
-            h1 { font-size: 2.4rem; }
-            .collection h2 { font-size: 1.45rem; gap: 10px; }
-            .collection h3 { margin-left: 32px; font-size: 1.25rem; }
-            .collection ul { padding-left: 52px; }
-            .collection li { font-size: 1.3rem; }
-            .filters { gap: 6px 18px; }
-            .filter-tail { gap: 18px; }
-            .filter-btn { font-size: 1.05rem; }
-        }
-            /* Topographic background (after the Civilisational Map and The Metacrisis Defined):
-           full strength in the margins, a whisper behind the text column */
-        #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 47rem), rgba(0,0,0,.5) calc(50% - 35rem), rgba(0,0,0,.5) calc(50% + 35rem), #000 calc(50% + 47rem));
-            mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 47rem), rgba(0,0,0,.5) calc(50% - 35rem), rgba(0,0,0,.5) calc(50% + 35rem), #000 calc(50% + 47rem)); }
+        /* Contour background behind the header */
+        #topo { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         #topo canvas { display: block; width: 100%; height: 100%; }
-        @media (max-width: 900px) { #topo { -webkit-mask-image: none; mask-image: none; opacity: .18; } }
-        main { position: relative; z-index: 1; }
+        @media (max-width: 900px) { #topo { opacity: .18; } }
+
+        /* Scroll progress on the right edge */
+        #progress-bar-track { position: fixed; top: 0; right: 0; z-index: 50; width: 3px; height: 100vh; background-color: color-mix(in srgb, var(--text-main) 12%, transparent); pointer-events: none; }
+        #progress-bar { width: 100%; height: 0%; background-color: var(--text-main); }
+
+        /* Corners: back to the homepage (top left), the theme (top right), back to the top (bottom right) */
+        .back-link { position: absolute; z-index: 60; top: 30px; left: 30px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--caps); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.3s ease; }
+        .back-link span { color: var(--accent); transition: transform 0.3s ease; }
+        .back-link:hover span, .back-link:focus-visible span { transform: translateX(-4px); }
+        .back-link:hover, .back-link:focus-visible { outline: none; }
+        .theme-btn { position: fixed; z-index: 60; top: 30px; right: 36px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.5); background-color: #000; transition: transform 0.3s ease, background-color 0.4s ease; }
+        .theme-btn:hover { transform: scale(1.15); }
+        .to-top { position: fixed; z-index: 60; right: 40px; bottom: 34px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: none; background: none; color: var(--text-main); opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .to-top.visible { opacity: 1; pointer-events: auto; }
+        .to-top svg { width: 30px; height: 30px; transform: rotate(180deg); animation: bob-up 2s ease-in-out infinite; }
+        .to-top:hover, .to-top:focus-visible, .to-top.key-pressed { opacity: 0.6; outline: none; }
+        @keyframes bob-up { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(6px); } }
+        .note { position: absolute; top: 50%; right: calc(100% + 12px); display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background-color: var(--text-main); color: var(--bg-color); font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(6px, -50%); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; }
+        .note kbd { padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font: inherit; opacity: 0.75; }
+        .theme-btn:hover .note, .theme-btn:focus-visible .note, .to-top:hover .note, .to-top:focus-visible .note { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity 0.25s ease, transform 0.25s ease; }
+        .theme-btn:hover .note { transform: translate(0, -50%) scale(0.87); transform-origin: right center; }
+        @media (prefers-reduced-motion: reduce) { .to-top svg { animation: none; } }
+
+        /* Header band: title, count and the collection filter, over the contour landscape */
+        .aw-head { position: relative; z-index: 1; padding: clamp(120px, 18vh, 190px) 0 clamp(40px, 6vh, 72px); background: transparent; }
+        .label { margin: 0 0 14px; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        h1 { margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(44px, 6vw, 96px); letter-spacing: -0.04em; line-height: 0.95; }
+        .page-sub { margin: clamp(16px, 2.4vh, 26px) 0 0; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; }
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4.4vh, 48px); }
+        .filter-btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--text-main) 28%, transparent); border-radius: 999px; background: none; color: var(--text-main); font-family: var(--sans); font-size: 14.5px; font-weight: 500; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+        .filter-btn .n { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.06em; color: var(--accent); }
+        .filter-btn:hover { border-color: var(--text-main); }
+        .filter-btn[aria-pressed="true"] { background-color: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }
+        .filter-tail { display: inline-flex; align-items: center; gap: 10px; }
+        .filter-divider { width: 1px; height: 22px; margin: 0 6px; background-color: color-mix(in srgb, var(--text-main) 35%, transparent); }
+
+        /* The collections, on the darker band, as rows with rules and orange arrows (like the homepage's concepts) */
+        .aw-body { position: relative; z-index: 1; background-color: var(--band-deep); padding: clamp(40px, 7vh, 90px) 0 clamp(100px, 16vh, 180px); transition: background-color 0.4s ease; }
+        .collection[hidden], .collection-group[hidden] { display: none; }
+        .collection-group { columns: 2; column-gap: clamp(48px, 5vw, 88px); }
+        .collection-group + .collection-group { margin-top: clamp(40px, 6vh, 72px); padding-top: clamp(40px, 6vh, 72px); border-top: 1px solid color-mix(in srgb, var(--text-main) 22%, transparent); }
+        .collection { break-inside: avoid; padding-bottom: clamp(36px, 5.4vh, 60px); }
+        .collection h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font-family: var(--sans); font-weight: 700; font-size: clamp(21px, 1.7vw, 26px); letter-spacing: -0.02em; line-height: 1.2; }
+        .collection h2 .count { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--accent); }
+        .collection h3 { margin: 22px 0 6px; font-size: 18px; font-style: italic; font-weight: 400; opacity: 0.75; }
+        .collection ul { margin: 0; padding: 0; list-style: none; }
+        .collection li { border-top: 1px solid color-mix(in srgb, var(--text-main) 16%, transparent); font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.35; }
+        .collection li a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; outline: none; }
+        .collection li a::after { content: '↗'; flex: none; font-family: var(--sans); font-size: 0.8em; color: var(--accent); opacity: 0.85; transition: transform 0.3s ease, opacity 0.3s ease; }
+        .collection li a:hover .t, .collection li a:focus-visible .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .collection li a:hover::after, .collection li a:focus-visible::after { opacity: 1; transform: translate(2px, -2px); }
+        .collection li.group-label { padding: 12px 0 6px; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+        .collection li.nested a { padding-left: 18px; }
+        .status { font-size: 19px; }
+        .status a { text-decoration: underline; }
+
+        @media (max-width: 900px) { .collection-group { columns: 1; } }
+        @media (max-width: 760px) {
+            :root { --wrap: calc(100vw - 40px); }
+            .back-link { top: 22px; left: 20px; }
+            .theme-btn { top: 22px; right: 22px; }
+            .to-top { right: 18px; bottom: 20px; }
+            .aw-head { padding-top: 96px; }
+        }
     </style>
     <script>
-        // Applied before the body exists so the page arrives in the right theme and font, hidden, then fades in
+        // The theme arrives with the visitor from the homepage (?theme=), black by default; the page fades in
         (function () {
-            const applyCormorantEarly = () => document.documentElement.classList.add('font-cormorant');
-            const colours = { 'midnight-blue': '#0d1330', 'dark': '#1a1c23', 'light': '#f4ecd8', 'pure-white': '#ffffff', 'pure-black': '#000000' };
-            const params = new URLSearchParams(location.search);
-            if (params.get('font') === 'cormorant') applyCormorantEarly();
-            const theme = params.get('theme');
-            window.initialTheme = colours[theme] ? theme : 'pure-black';   // black by default
+            const t = new URLSearchParams(location.search).get('theme');
+            window.initialTheme = t === 'pure-white' ? 'pure-white' : 'pure-black';
             document.documentElement.classList.add('page-enter');
-            document.documentElement.style.backgroundColor = colours[window.initialTheme];
+            document.documentElement.style.backgroundColor = window.initialTheme === 'pure-white' ? '#eef4fb' : '#000000';
             setTimeout(() => document.documentElement.classList.remove('page-enter'), 1500);
         })();
     </script>
 </head>
-<body>
+<body class="theme-pure-black">
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
-    <script>
-        if (window.initialTheme !== 'midnight-blue') document.body.classList.add(`theme-${window.initialTheme}`);
-    </script>
     <div id="progress-bar-track" aria-hidden="true"><div id="progress-bar"></div></div>
 
-    <div id="top-right-bar">
-        <div class="theme-toggle-wrap">
-            <button id="theme-toggle-btn" class="theme-btn" style="background-color: #000000;" aria-label="Toggle Theme"></button>
-            <div class="theme-tooltip">click or (t) to toggle themes &middot; (f) to toggle fonts</div>
-        </div>
-    </div>
-    </div>
-
-    <a href="v1/#writings" class="back-link">&larr; Max Ramsahoye</a>
+    <a href="./" class="back-link"><span aria-hidden="true">←</span> Max Ramsahoye</a>
+    <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button>
 
     <main>
-        <h1>All Writings</h1>
-        <p class="page-sub" id="summary">&nbsp;</p>
-        <div class="filters" id="filters" role="group" aria-label="Filter by collection"></div>
-        <div id="collections">
-            <p class="status">Loading&hellip;</p>
-        </div>
+        <header class="aw-head">
+            <div class="wrap">
+                <p class="label">Writings</p>
+                <h1>All Writings</h1>
+                <p class="page-sub" id="summary">&nbsp;</p>
+                <div class="filters" id="filters" role="group" aria-label="Filter by collection"></div>
+            </div>
+        </header>
+        <section class="aw-body">
+            <div class="wrap" id="collections">
+                <p class="status">Loading&hellip;</p>
+            </div>
+        </section>
     </main>
 
-    <a href="#" id="back-to-top" aria-label="Back to top" title="Back to top">&uarr;</a>
+    <button type="button" class="to-top" aria-label="Back to the top (or press Backspace)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Back to top <kbd>Backspace</kbd></span></button>
 
     <script>
-        // --- Theme (carried over from the main page via ?theme=, 't' cycles) ---
-        const themes = ['midnight-blue', 'dark', 'light', 'pure-white', 'pure-black'];
-        const themeSwatchColors = {
-            'midnight-blue': '#0d1330',
-            'dark': '#1a1c23',
-            'light': '#f4ecd8',
-            'pure-white': '#ffffff',
-            'pure-black': '#000000'
-        };
-        let currentThemeIndex = 0;
-
-        function setTheme(themeName) {
-            document.body.classList.remove('theme-dark', 'theme-light', 'theme-pure-white', 'theme-pure-black');
-            if (themeName !== 'midnight-blue') {
-                document.body.classList.add(`theme-${themeName}`);
-            }
-            document.getElementById('theme-toggle-btn').style.backgroundColor = themeSwatchColors[themeName];
-            const fill = (themeName === 'light' || themeName === 'pure-white') ? '%23000000' : '%23ffffff';
+        // --- Themes: black and white, as on the homepage; t or the button switches ---
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        let theme = window.initialTheme || 'pure-black';
+        function setTheme(name) {
+            theme = name;
+            document.body.classList.remove('theme-pure-black', 'theme-pure-white');
+            document.body.classList.add('theme-' + name);
+            themeBtn.style.backgroundColor = name === 'pure-white' ? '#ffffff' : '#000000';
+            const fill = name === 'pure-white' ? '%23000000' : '%23ffffff';
             document.getElementById('favicon').href = `data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 fill=%22${fill}%22>M</text></svg>`;
-            currentThemeIndex = themes.indexOf(themeName);
         }
+        setTheme(theme);
+        const flipTheme = () => setTheme(theme === 'pure-black' ? 'pure-white' : 'pure-black');
+        themeBtn.addEventListener('click', flipTheme);
 
-        setTheme(window.initialTheme || 'pure-black');
-
-        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-            setTheme(themes[(currentThemeIndex + 1) % themes.length]);
-        });
-
-        // --- Scroll progress bar & back-to-top button ---
-        const progressBar = document.getElementById('progress-bar');
-        const backToTopBtn = document.getElementById('back-to-top');
+        // --- Scroll progress and the way back up ---
+        const progressBar = document.getElementById('progress-bar'), toTop = document.querySelector('.to-top');
         function updateProgress() {
-            const scrollTop = document.documentElement.scrollTop;
-            const scrollable = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            progressBar.style.height = (scrollable > 0 ? (scrollTop / scrollable) * 100 : 0) + '%';
-            backToTopBtn.classList.toggle('visible', scrollTop > 200);
+            const top = document.documentElement.scrollTop, room = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.height = (room > 0 ? top / room * 100 : 0) + '%';
+            toTop.classList.toggle('visible', top > 300);
         }
-        backToTopBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        // Backspace shows the arrow's hover state briefly, as if it had been hovered and clicked
-        let backToTopFlashTimer;
-        function flashBackToTop() {
-            backToTopBtn.classList.add('key-pressed');
-            clearTimeout(backToTopFlashTimer);
-            backToTopFlashTimer = setTimeout(() => backToTopBtn.classList.remove('key-pressed'), 600);
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Backspace') {
-                e.preventDefault();
-                flashBackToTop();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        });
+        const goTop = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        toTop.addEventListener('click', goTop);
         window.addEventListener('scroll', updateProgress, { passive: true });
         window.addEventListener('resize', updateProgress);
-
         document.addEventListener('keydown', (e) => {
-            if (e.key.toLowerCase() === 't') {
-                setTheme(themes[(currentThemeIndex + 1) % themes.length]);
-            }
+            if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
+            if (e.key === 't' || e.key === 'T') flipTheme();
+            if (e.key === 'Backspace') { e.preventDefault(); toTop.classList.add('key-pressed'); setTimeout(() => toTop.classList.remove('key-pressed'), 500); goTop(); }
         });
 
-        // --- Keep the last two words of titles and paragraphs together ---
-        // Swaps the final space for a non-breaking one, so a single word is never left alone on the last line
-        // (works in every browser; text-wrap: pretty in the CSS refines the rest of the wrap where supported)
-        function bindLastWords(root) {
-            root.querySelectorAll('h1, h2, h3, p, .collection li a').forEach(el => {
-                const nodes = [];
-                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                let n; while ((n = walker.nextNode())) nodes.push(n);
-                // walk back from the end: skip trailing spaces and the last word, then replace the space before it
-                // only when the last two words are short enough to always fit on one line, even on a phone
-                const lastTwo = el.textContent.trim().split(/\s+/).slice(-2).join(' ');
-                if (lastTwo.length > 22) return;
-                let seenWord = false;
-                for (let i = nodes.length - 1; i >= 0; i--) {
-                    const t = nodes[i].textContent;
-                    for (let j = t.length - 1; j >= 0; j--) {
-                        if (/\s/.test(t[j])) {
-                            if (!seenWord) continue;
-                            if (t[j] === '\u00a0') return;
-                            nodes[i].textContent = t.slice(0, j) + '\u00a0' + t.slice(j + 1);
-                            return;
-                        }
-                        seenWord = true;
-                    }
-                }
-            });
-        }
-        // --- Font toggle (f): ET Bembo (default) <-> Cormorant Garamond ---
-        // The new faces are loaded before switching so the text never flashes in a fallback font
-        function setFont(cormorant) {
-            document.documentElement.classList.toggle('font-cormorant', cormorant);
-            updateProgress();
-        }
-        document.addEventListener('keydown', (e) => {
-            if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
-            const toCormorant = !document.documentElement.classList.contains('font-cormorant');
-            // Waits at most 800ms for the download, so the switch always happens even if a browser never reports it loaded
-            const fontsLoaded = toCormorant && document.fonts
-                ? Promise.all(['500 1em "Cormorant Garamond"', 'italic 500 1em "Cormorant Garamond"', '700 1em "Cormorant Garamond"'].map(f => document.fonts.load(f))).catch(() => {})
-                : Promise.resolve();
-            Promise.race([fontsLoaded, new Promise(resolve => setTimeout(resolve, 800))]).then(() => setFont(toCormorant));
-        });
-
-
-        // --- Page transitions ---
+        // --- Arrival and leaving: fade in, and fade out before going back to the homepage ---
         let revealed = false;
-        function revealPage() {
-            if (revealed) return;
-            revealed = true;
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                document.documentElement.classList.remove('page-enter');
-                document.documentElement.style.backgroundColor = '';
-            }));
-        }
+        function revealPage() { if (revealed) return; revealed = true; requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.remove('page-enter'); document.documentElement.style.backgroundColor = ''; })); }
         setTimeout(revealPage, 800);
-
-        // Tell the main page to skip its loading screen (and keep this theme and font) when we go back to it,
-        // whether by the back link or the browser's back button
-        window.addEventListener('pagehide', () => {
-            try {
-                sessionStorage.setItem('mr-return-from-all-writings', themes[currentThemeIndex]);
-                sessionStorage.setItem('mr-return-font-from-all-writings', document.documentElement.classList.contains('font-cormorant') ? 'cormorant' : 'bembo');
-            } catch (e) {}
-        });
-
-        // Restored from the back/forward cache after fading out: show the page again
-        window.addEventListener('pageshow', (e) => {
-            if (e.persisted) document.body.classList.remove('page-hidden');
-        });
-
+        window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('page-hidden'); });
         document.querySelector('.back-link').addEventListener('click', (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
@@ -464,13 +255,10 @@
             return groups.filter(g => g.length);
         }
 
-        // --- Collection filter: "All" on by default. Picking a collection while "All" is on shows just that one;
-        // further picks add or remove collections, and deselecting the last one goes back to "All". ---
+        // --- Collection filter: "All" by default; picking collections narrows the list, deselecting the last goes back to "All" ---
         const collectionViews = [];
         let selected = new Set();
-
-        function pluralise(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
-
+        const pluralise = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
         function updateView() {
             const showAll = selected.size === 0;
             let entries = 0, collections = 0;
@@ -481,114 +269,60 @@
                 if (visible) { entries += view.count; collections++; }
             });
             document.getElementById('filter-all').setAttribute('aria-pressed', String(showAll));
-            document.querySelectorAll('.collection-group').forEach(group => {
-                group.hidden = !group.querySelector('.collection:not([hidden])');
-            });
+            document.querySelectorAll('.collection-group').forEach(g => { g.hidden = !g.querySelector('.collection:not([hidden])'); });
             document.getElementById('summary').textContent = `${pluralise(entries, 'writing')} across ${pluralise(collections, 'collection')}.`;
             updateProgress();
         }
-
         function makeFilterButton(name, count) {
             const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'filter-btn';
-            if (count !== undefined) {
-                const n = document.createElement('span');
-                n.className = 'n';
-                n.textContent = count;
-                btn.appendChild(n);
-            }
-            const label = document.createElement('span');
-            label.className = 'label';
-            label.textContent = name;
-            btn.appendChild(label);
+            btn.type = 'button'; btn.className = 'filter-btn';
+            if (count !== undefined) { const n = document.createElement('span'); n.className = 'n'; n.textContent = count; btn.appendChild(n); }
+            const label = document.createElement('span'); label.className = 'label-t'; label.textContent = name; btn.appendChild(label);
             return btn;
         }
-
         function buildFilters() {
             const filters = document.getElementById('filters');
-            const allBtn = makeFilterButton('All');
-            allBtn.id = 'filter-all';
+            const allBtn = makeFilterButton('All'); allBtn.id = 'filter-all';
             allBtn.addEventListener('click', () => { selected.clear(); updateView(); });
             filters.appendChild(allBtn);
-
             collectionViews.forEach((view, i) => {
                 view.button = makeFilterButton(view.name, view.count);
-                view.button.addEventListener('click', () => {
-                    if (selected.has(i)) selected.delete(i);
-                    else selected.add(i);
-                    updateView();
-                });
+                view.button.addEventListener('click', () => { if (selected.has(i)) selected.delete(i); else selected.add(i); updateView(); });
                 const next = collectionViews[i + 1];
                 if (next && next.group !== view.group) {
-                    const tail = document.createElement('span');
-                    tail.className = 'filter-tail';
-                    const divider = document.createElement('span');
-                    divider.className = 'filter-divider';
-                    divider.setAttribute('aria-hidden', 'true');
-                    tail.append(view.button, divider);
-                    filters.appendChild(tail);
-                } else {
-                    filters.appendChild(view.button);
-                }
+                    const tail = document.createElement('span'); tail.className = 'filter-tail';
+                    const divider = document.createElement('span'); divider.className = 'filter-divider'; divider.setAttribute('aria-hidden', 'true');
+                    tail.append(view.button, divider); filters.appendChild(tail);
+                } else filters.appendChild(view.button);
             });
             updateView();
         }
-
-        // Divider line with a sliding dot that speeds up on hover, alternating direction like the main page
-        function makeDivider(flip) {
-            const divider = document.createElement('div');
-            divider.className = 'section-divider' + (flip ? ' section-divider--flip' : '');
-            divider.setAttribute('aria-hidden', 'true');
-            divider.innerHTML = '<div class="section-divider-hitbox"><svg class="section-divider-line" viewBox="0 0 1155 22" preserveAspectRatio="none"><path d="M0,11 L1155,11"></path></svg><div class="geo-node"></div></div>';
-            const hitbox = divider.firstChild;
-            const dot = hitbox.querySelector('.geo-node');
-            hitbox.addEventListener('mouseenter', () => dot.getAnimations().forEach(anim => anim.playbackRate = 2));
-            hitbox.addEventListener('mouseleave', () => dot.getAnimations().forEach(anim => anim.playbackRate = 1));
-            return divider;
-        }
-
         function render(groups) {
             const root = document.getElementById('collections');
             root.innerHTML = '';
-
             groups.forEach((group, groupIndex) => {
                 const groupEl = document.createElement('div');
                 groupEl.className = 'collection-group';
-                groupEl.appendChild(makeDivider(groupIndex % 2 === 1));
-
                 group.forEach(collection => {
                     const count = collection.sections.reduce((n, s) => n + s.items.filter(i => !i.label).length, 0);
-
                     const section = document.createElement('section');
                     section.className = 'collection';
                     const h2 = document.createElement('h2');
-                    const countEl = document.createElement('span');
-                    countEl.className = 'count';
-                    countEl.textContent = count;
-                    h2.append(countEl, document.createTextNode(collection.name));
+                    const countEl = document.createElement('span'); countEl.className = 'count'; countEl.textContent = count;
+                    h2.append(document.createTextNode(collection.name), countEl);
                     section.appendChild(h2);
-
                     collection.sections.forEach(sub => {
-                        if (sub.name) {
-                            const h3 = document.createElement('h3');
-                            h3.textContent = sub.name;
-                            section.appendChild(h3);
-                        }
+                        if (sub.name) { const h3 = document.createElement('h3'); h3.textContent = sub.name; section.appendChild(h3); }
                         const ul = document.createElement('ul');
                         sub.items.forEach(item => {
                             const li = document.createElement('li');
-                            if (item.label) {
-                                li.className = 'group-label';
-                                li.appendChild(item.title);
-                            } else {
+                            if (item.label) { li.className = 'group-label'; li.appendChild(item.title); }
+                            else {
                                 if (item.nested) li.className = 'nested';
                                 const a = document.createElement('a');
-                                a.href = item.href;
-                                a.target = '_blank';
-                                a.rel = 'noopener';
-                                a.appendChild(item.title);
-                                li.appendChild(a);
+                                a.href = item.href; a.target = '_blank'; a.rel = 'noopener';
+                                const t = document.createElement('span'); t.className = 't'; t.appendChild(item.title);
+                                a.appendChild(t); li.appendChild(a);
                             }
                             ul.appendChild(li);
                         });
@@ -599,22 +333,17 @@
                 });
                 root.appendChild(groupEl);
             });
-
             buildFilters();
-            bindLastWords(root);
         }
-
         fetch('v1/index.html')
             .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
             .then(html => {
                 const groups = parseWritings(new DOMParser().parseFromString(html, 'text/html'));
                 if (!groups.length) throw new Error('no collections found');
-                render(groups);
-                revealPage();
+                render(groups); revealPage();
             })
             .catch(() => {
-                document.getElementById('collections').innerHTML =
-                    '<p class="status">The list couldn’t be loaded. <a href="v1/#writings">View the writings on the main page</a>.</p>';
+                document.getElementById('collections').innerHTML = '<p class="status">The list couldn’t be loaded. <a href="v1/#writings">View the writings on v.1</a>.</p>';
                 revealPage();
             });
     </script>
@@ -622,7 +351,7 @@
     <script src="piano.js"></script>
     <script src="sound.js"></script>
     <script>
-        // The custom cursor, as on the homepage: the dot follows at once, the ring trails it and swells over links, buttons and the divider line
+        // The custom cursor: the dot follows at once, the ring trails it and swells over anything clickable
         (function () {
             const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-outline');
             window.addEventListener('mousemove', (e) => {
@@ -630,9 +359,7 @@
                 dot.style.transform = at;
                 ring.animate({ transform: at }, { duration: 500, fill: 'forwards' });
             });
-            document.addEventListener('mouseover', (e) => {
-                document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button, .section-divider-hitbox'));
-            });
+            document.addEventListener('mouseover', (e) => { document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button')); });
             document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
         })();
     </script>
