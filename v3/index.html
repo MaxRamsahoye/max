@@ -229,11 +229,12 @@
         .screen-four { z-index: 2; display: flex; flex-direction: column; }
         @media (min-width: 761px) {   /* screen four side by side: the title across the top, the concepts on the left, the definition on the right */
             body .screen-four .s4 { display: grid; grid-template-columns: calc((100vw - var(--wrap)) / 2 + var(--wrap) * 0.4) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-            body .screen-four .s4-top { background-color: color-mix(in srgb, var(--band-edge) 50%, var(--band-deep)); }   /* between the two bands below it */
+            body .screen-four .s4-top { background-color: var(--band-edge); }
+            body .screen-four .s4-mid { background-color: color-mix(in srgb, var(--band-edge) 50%, var(--band-deep)); transition: background-color 0.4s ease; }   /* the concepts between the top band's shade and the definition's */
             body .screen-four .s4-top { grid-column: 1 / -1; grid-row: 1; }
             body .screen-four .s4-mid { grid-column: 1; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
             body .screen-four .s4-bot { grid-column: 2; grid-row: 2; display: flex; align-items: center; padding: clamp(28px, 4.6vh, 64px) 0; }
-            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: calc((100vw - var(--wrap)) / 2); padding-right: clamp(24px, 2.4vw, 44px); }
+            body .screen-four .s4-mid > .wrap { width: auto; margin: 0; padding-left: clamp(48px, 4.4vw, 72px); padding-right: clamp(24px, 2.4vw, 44px); }
             body .screen-four .s4-bot > .wrap { width: auto; margin: 0; padding-left: clamp(32px, 3.4vw, 64px); padding-right: calc((100vw - var(--wrap)) / 2); }
             body .screen-four .s4-mid .concept-groups { column-gap: clamp(16px, 1.6vw, 30px) !important; }
             body .screen-four .s4-mid .concept-list .ct { hyphens: auto; }
