@@ -343,6 +343,15 @@
         @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
 
         /* The theme button top right */
+        /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
+        body.s1-settled.on-s1 .side-band { opacity: 0; pointer-events: none; }
+        .site-menu.row.collapsing .menu-btn { display: flex; position: absolute; top: 2px; left: 0; animation: chev-in 0.3s ease both; }
+        @keyframes chev-in { from { opacity: 0; } to { opacity: 1; } }
+        .site-menu.collapsing .menu-items li { transform: translateX(var(--slide, 0)); opacity: 0; transition: transform 0.55s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.4s ease 0.15s; }
+        .site-menu.collapsing .menu-items { pointer-events: none; }
+        .menu-btn.chev span:nth-child(1) { transform: translate(0, 3.06px) rotate(-35deg) scaleX(0.6); }
+        .menu-btn.chev span:nth-child(2) { opacity: 0; }
+        .menu-btn.chev span:nth-child(3) { transform: translate(0, -3.06px) rotate(35deg) scaleX(0.6); }
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
         .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
         .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
@@ -776,12 +785,14 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
-        let menuAt = -1;
+        let menuAt = -1, menuSettled = false;
         const syncMenu = () => {
             const at = screenAt();
-            if (menu.classList.contains('row') !== (at === 0)) {   // switching between row and hamburger is instant, so the row never fades out as a dropdown
+            document.body.classList.toggle('on-s1', at === 0);
+            const wantRow = at === 0 && !menuSettled;
+            if (menu.classList.contains('row') !== wantRow) {   // switching between row and hamburger is instant, so the row never fades out as a dropdown
                 menu.classList.add('no-anim');
-                menu.classList.toggle('row', at === 0);
+                menu.classList.toggle('row', wantRow);
                 void menu.offsetWidth;
                 requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
             }
@@ -816,6 +827,30 @@
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
 
+        // Two seconds after the page has settled on screen one, the social bar steps aside and the menu row slides
+        // away to the left into a < , which then turns into the hamburger
+        function settleScreenOne() {
+            if (menuSettled) return;
+            menuSettled = true;
+            document.body.classList.add('s1-settled');
+            const rowShown = menu.classList.contains('row') && getComputedStyle(menuBtn).display === 'none';
+            if (!rowShown || matchMedia('(prefers-reduced-motion: reduce)').matches) { syncMenu(); return; }
+            const items = [...menu.querySelectorAll('.menu-items li')];
+            items.forEach((li, i) => { li.style.setProperty('--slide', -(li.offsetLeft) + 'px'); li.style.transitionDelay = (i * 45) + 'ms'; });
+            menuBtn.classList.add('chev');
+            menu.classList.add('collapsing');
+            setTimeout(() => {
+                menu.classList.add('no-anim');
+                menu.classList.remove('row', 'collapsing');
+                items.forEach(li => { li.style.removeProperty('--slide'); li.style.transitionDelay = ''; });
+                void menu.offsetWidth;
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    menu.classList.remove('no-anim');
+                    setTimeout(() => menuBtn.classList.remove('chev'), 220);   // the < opens out into the three lines
+                }));
+            }, 900);
+        }
+
         // The loading screen leaves once the page has loaded (and the dominoes have fallen), or after 4 seconds at most
         function removeLoader() {
             const loader = document.getElementById('loader');
@@ -823,7 +858,9 @@
             loader.classList.add('gone');
             document.body.classList.add('intro');
             document.body.classList.remove('loading');
-            setTimeout(() => document.body.classList.remove('intro'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700);
+            const introMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
+            setTimeout(() => document.body.classList.remove('intro'), introMs);
+            setTimeout(settleScreenOne, introMs + 2000);
             setTimeout(() => loader.remove(), 800);
         }
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
