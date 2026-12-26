@@ -430,7 +430,7 @@
 
         /* The theme button top right */
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
-        body.on-s1 .side-band, body.on-s2 .side-band { background-color: var(--band); }
+        body.on-s1 .side-band, body.on-s2 .side-band, body.on-s6 .side-band { background-color: var(--band); }
         body.s1-faded.on-s1 .side-band { opacity: 0; pointer-events: none; }   /* on screen one the bar fades two seconds after it appears */   /* black, not the darker grey, on screens one and two */
         @media (min-width: 761px) {   /* on screen one the bar lies along the bottom edge */
             body.on-s1 .side-band { top: 26px; bottom: auto; left: 74px; right: auto; transform: none; flex-direction: row; align-items: center; gap: 22px; height: 36px; padding: 0 10px; border-radius: 6px; background-color: transparent; }
@@ -951,6 +951,7 @@
             document.body.classList.toggle('on-s3', at === 2);
             document.body.classList.toggle('on-s4', at === 3);
             document.body.classList.toggle('on-s5', at === 4);
+            document.body.classList.toggle('on-s6', at === 5);
             document.body.classList.toggle('on-s7', at === 6);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
