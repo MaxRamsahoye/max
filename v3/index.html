@@ -57,6 +57,15 @@
         .down:hover, .down:focus-visible, .down.key-pressed { opacity: 0.6; outline: none; }
         @keyframes arrow-nudge { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(6px); } }
         @media (prefers-reduced-motion: reduce) { .down svg { animation: none; } }
+        /* Bobbing arrows in the bottom right: down on screens two and three, back to the top on screen four */
+        .screen-arrow { position: absolute; z-index: 4; right: 28px; bottom: 22px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.6s ease; }
+        .screen-three .screen-arrow { color: #f3efe6; }
+        .screen-arrow svg { width: 30px; height: 30px; animation: arrow-bob 2s ease-in-out infinite; }
+        .screen-arrow.up svg { animation-name: arrow-bob-up; }
+        .screen-arrow:hover, .screen-arrow:focus-visible, .screen-arrow.key-pressed { opacity: 0.6; outline: none; }
+        @keyframes arrow-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+        @keyframes arrow-bob-up { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(6px); } }
+        @media (prefers-reduced-motion: reduce) { .screen-arrow svg { animation: none; } .screen-arrow.up svg { transform: rotate(180deg); } }
 
         /* Screen two: the Papers site's bands, a pale band and a deeper one under it */
         .screen-two { z-index: 2; display: flex; flex-direction: column; }
@@ -169,7 +178,12 @@
         @keyframes fallLeft { to { transform: rotate(-22.5deg); } }
         @keyframes fallRight { to { transform: rotate(22.5deg); } }
         body.loading { overflow: hidden; }
-        body.loading .site-menu, body.loading .side-band, body.loading .corner, body.loading #progress-bar-track { opacity: 0; }
+        /* Loading runs in three steps: the dominoes fall, the contour landscape fades in, then the page's text and controls */
+        body.loading #topo { opacity: 0 !important; }
+        #topo { transition: opacity 1.4s ease 0.3s; }
+        body.loading .site-menu, body.loading .side-band, body.loading .corner, body.loading #progress-bar-track,
+        body.loading .screen-one > *, body.intro .site-menu, body.intro .side-band, body.intro .corner, body.intro #progress-bar-track, body.intro .screen-one > *, body.loading .screen-arrow, body.intro .screen-arrow { opacity: 0 !important; }
+        .screen-one h1, .screen-one .sub { transition: opacity 0.9s ease; }
         .side-band, .corner { transition: opacity 0.8s ease, background-color 0.4s ease; }
         #progress-bar-track { transition: opacity 0.8s ease, background-color 0.4s ease; }
 
@@ -189,14 +203,14 @@
         .menu-items { list-style: none; margin: 6px 0 0; padding: 10px 0; min-width: 200px; background-color: var(--band-deep); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
         .site-menu.no-anim .menu-items, .site-menu.no-anim .menu-btn span { transition: none !important; }
         .site-menu.open .menu-items { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }
-        .menu-items a { display: flex; gap: 12px; padding: 9px 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-main); opacity: 0.7; transition: opacity 0.25s ease; }
-        .menu-items a b { font-weight: 500; opacity: 0.5; }
+        .menu-items a { display: flex; align-items: baseline; gap: 10px; padding: 9px 18px; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-main); opacity: 0.7; transition: opacity 0.25s ease; }
+        .menu-items a b { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; opacity: 0.5; }
         .menu-items a:hover, .menu-items a:focus-visible, .menu-items a[aria-current="true"] { opacity: 1; outline: none; }
         .menu-items a[aria-current="true"] .mt { border-bottom: 1px solid currentColor; }
         @media (min-width: 761px) {   /* on screen one the items lie open in a row */
             .site-menu.row .menu-btn { display: none; }
             .site-menu.row .menu-items { display: flex; gap: 4px; margin: 0; padding: 0; min-width: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
-            .site-menu.row .menu-items a { padding: 11px 10px; }
+            .site-menu.row .menu-items a { padding: 10px 12px; }
         }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         .corner.top { top: 22px; }
@@ -265,6 +279,7 @@
                     </div>
                 </div>
             </div>
+            <button class="screen-arrow" type="button" data-to="2" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
 
         <section class="screen screen-three" aria-labelledby="mediums-h">
@@ -275,6 +290,7 @@
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d">A platform for my writings at the frontier of civilisation research, AI macrostrategy and metacrisis theory.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s">A central reference for definitions of the metacrisis.</p><p class="q-d">Definitions of the metacrisis from the theorists who have employed the concept – classified into structuralist, culturalist and holistic.</p><span class="q-go">Read the definitions <span aria-hidden="true">↗</span></span></div></a>
             </div>
+            <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)" title="click or (enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -304,6 +320,7 @@
                     </div>
                 </div>
             </div>
+            <button class="screen-arrow up" type="button" data-to="0" aria-label="Back to the top (or press Backspace)" title="click or (backspace) for the top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg></button>
         </section>
     </main>
 
@@ -373,6 +390,18 @@
             toScreen((at + 1) % screens.length);
         });
 
+        // The corner arrows: down a screen on two and three, to the top on four; Backspace also goes to the top
+        document.querySelectorAll('.screen-arrow').forEach(a => a.addEventListener('click', () => toScreen(+a.dataset.to)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Backspace' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+            if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+            e.preventDefault();
+            const up = document.querySelector('.screen-arrow.up');
+            up.classList.add('key-pressed'); setTimeout(() => up.classList.remove('key-pressed'), 500);
+            if (typeof playClickSound === 'function') playClickSound();
+            toScreen(0);
+        });
+
         // Menu: open in a row on screen one, a hamburger elsewhere; it marks the screen in view
         const menu = document.querySelector('.site-menu');
         const menuBtn = menu.querySelector('.menu-btn');
@@ -417,7 +446,9 @@
             const loader = document.getElementById('loader');
             if (!loader || !document.body.classList.contains('loading')) return;
             loader.classList.add('gone');
+            document.body.classList.add('intro');
             document.body.classList.remove('loading');
+            setTimeout(() => document.body.classList.remove('intro'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700);
             setTimeout(() => loader.remove(), 800);
         }
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
