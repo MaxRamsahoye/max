@@ -106,14 +106,17 @@
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
-        body.theme-pure-black { --split-a: #1b2433; } body.theme-pure-white { --split-a: #dce6f2; }
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; }
         .wsplit { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; }
         .wpn { position: relative; display: flex; align-items: center; min-width: 0; overflow: hidden; transition: background-color 0.4s ease; }
-        .wpn-a { background-color: var(--split-a); } .wpn-b { background-color: var(--band); }
+        .wpn-a { background-color: var(--band-deep); }   /* the same shade as screen four's concepts band */ .wpn-b { background-color: var(--band); }
         .wpn-in { width: 100%; max-width: 680px; padding: clamp(96px, 14vh, 150px) clamp(32px, 5vw, 96px) clamp(40px, 7vh, 90px); }
         .wsplit-title { position: absolute; z-index: 3; top: clamp(26px, 4.4vh, 48px); left: max(88px, 5vw); margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(22px, min(2.2vw, 3.6vh), 32px); letter-spacing: -0.025em; }
         .wpn .label { margin-bottom: clamp(8px, 1.4vh, 14px); }
+        .wpn-a .wpn-in { padding-left: clamp(64px, 8.5vw, 160px); }   /* the left half's text sits further in */
+        .wpn-intro { margin: calc(-1 * clamp(4px, 1vh, 12px)) 0 clamp(14px, 2.6vh, 28px); font-size: clamp(18px, min(1.45vw, 2.6vh), 22px); line-height: 1.4; }
+        .wpn-intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .wpn-intro a:hover, .wpn-intro a:focus-visible { color: #ea580c; outline: none; }
         .wpn-h { margin: 0 0 clamp(14px, 2.6vh, 28px); font-family: var(--serif); font-weight: 400; font-size: clamp(36px, min(3.8vw, 6.4vh), 64px); line-height: 1; }
         .er { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); column-gap: 0; row-gap: 4px; padding: clamp(10px, 1.8vh, 18px) 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); outline: none; }
         .er-n { grid-row: span 3; padding-top: 0.55em; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #ea580c; }
@@ -601,6 +604,7 @@
                     <div class="wpn-in">
                         <p class="label">Selected</p>
                         <h3 class="wpn-h">Further Writings</h3>
+                        <p class="wpn-intro">For more of my (unpublished) writings see <a href="all-writings.html">here</a>. Below is a selection of three:</p>
                         <div class="er-list">
                             <a class="er" href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener"><span class="er-n">01</span><span class="er-t">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-k">Fearful Symmetries · Capitalist Problem of Evil</span></a>
                             <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener"><span class="er-n">02</span><span class="er-t">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy <span class="er-ar" aria-hidden="true">↗</span></span><span class="er-k">Fearful Symmetries · Critical Alien Phenomenology</span></a>
