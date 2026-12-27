@@ -369,17 +369,19 @@
         .about-row .pos-venn { flex: none; width: clamp(220px, min(24vw, 34vh), 380px); }
         .pos-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr); column-gap: clamp(32px, 4.4vw, 80px); margin-top: clamp(32px, 5.4vh, 80px); align-items: start; }
         .pos-grid .label span { color: #ea580c; }
-        .pos-lead { margin: 0 0 clamp(14px, 2.2vh, 24px); font-size: clamp(19px, min(1.5vw, 2.6vh), 24px); font-style: italic; }
-        .pos-grid .label { font-size: clamp(13px, min(1vw, 1.7vh), 15px); margin-bottom: clamp(6px, 1vh, 10px); }
+        .pos-grid .pos-lead { margin: 0 0 clamp(14px, 2.4vh, 28px); font-size: clamp(19px, min(1.5vw, 2.6vh), 24px); font-style: italic; }
+        .pos-grid .label { font-size: clamp(13px, min(1vw, 1.7vh), 15px); margin-bottom: clamp(0px, 0.4vh, 4px); }
         .pos-grid .pos-f { margin: 0; font-family: var(--sans); font-size: clamp(14px, min(0.95vw, 1.7vh), 16px); line-height: 1.75; }
         .pos2 .pos-lead { white-space: nowrap; }
         .pos-grid .pos-f li + li { margin-top: clamp(4px, 0.9vh, 10px); }
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
         /* Positioning: a definition panel for each sphere on the left; the title, sentence, diagram and the two lists on the right */
-        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(56px, 6vw, 130px); align-items: center; }   /* the two sides as one block, centred on the screen */
+        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; --gap: clamp(56px, 6vw, 130px); column-gap: var(--gap); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
-        .pos2-l { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); }
+        .pos2-l { position: relative; display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); align-self: stretch; justify-content: center; }
+        .pos2-l::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule down the middle */
+        .pos2-l .pos-def + .pos-def { padding-top: clamp(28px, 5vh, 64px); border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* and between the two panels */
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
         .pos2-r > .pos-venn, .pos2-r > .pos2-lists { width: var(--dw); }   /* the diagram and its lists share one width, under the sentence */
         .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(44px, min(5vw, 8vh), 92px); } .pos2-head .band-h { margin-left: 0; max-width: none; text-wrap: balance; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
@@ -388,7 +390,7 @@
         .pos2-lists .pos-d + .pos-d { text-align: right; }   /* each list under its own ring */
         .pos2 .pos-def { max-width: 40em; }
         .pos2 .pd-k span { color: var(--text-main); }
-        @media (max-width: 900px) { .pos2 { --dw: 100%; --rw: 100%; width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr); row-gap: 40px; } .pos2-l { order: 1; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
+        @media (max-width: 900px) { .pos2 { --dw: 100%; --rw: 100%; width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr); row-gap: 40px; } .pos2-l { order: 1; } .pos2-l::before { display: none; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
         @media (max-width: 760px) { .pos2 .pos-venn { display: none; } .pos2-lists { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .pos2-lists .pos-d + .pos-d { text-align: left; } }
         /* screen two: a single ring with its orbiting dot to the right of the opening sentence */
         .about-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 96px); }
