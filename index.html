@@ -163,7 +163,7 @@
         .duo-a { --q: #dd6a1f; } .duo-b { --q: #9b1028; } .quads .duo-a, .quads .duo-b { color: #111111; }
         /* Major Research Projects: the Papers and the blog, as two halves */
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .mrp:has(.q2:hover) { grid-template-columns: 1.1fr 0.9fr; } .mrp:has(.q1:hover) { grid-template-columns: 0.9fr 1.1fr; } }
-        .duo.mrp .q1 { color: #f3efe6; } .mrp .q-d br { display: none; } .q-title#companions-h { color: #f3efe6; }
+        .duo.mrp .q1 { color: #f3efe6; } .mrp .q-d br { display: none; } .duo.mrp .quad .q-t { white-space: nowrap; font-size: min(clamp(40px, 4.4vw, 76px), calc(0.094 * (min(820px, 45vw) - 2 * clamp(28px, 4.5vw, 72px)))); } .q-title#companions-h { color: #f3efe6; }
         .duo .q-in { max-width: 820px; }
         .duo .q-t { font-size: clamp(40px, 4.4vw, 76px); }
         .duo .q-s { font-size: clamp(21px, 1.85vw, 28px); }
@@ -211,6 +211,7 @@
         .pfp .pfp-a { --q: #0a2d1b; } .pfp .pfp-b { --q: #a50e2d; } .screen-pfp .q-title-wip { color: #f3efe6; }
         /* The Civilisational Papers and Global Maxima: in the style of More; Global Maxima's bands in its orange */
         .screen-cpl .er-d, .screen-gm .er-d { grid-column: 2; }
+        .screen-writings.screen-cpl { border-top: 0; }
         .screen-gm { color: #fbf6ec; } .screen-gm .wpn-a { background-color: #c2410c; } .screen-gm .wpn-b { background-color: #9a3412; }
         .screen-gm .er-n, .screen-gm .wpn-all span { color: #fed7aa; } .screen-gm .screen-arrow { color: #fbf6ec; }
         body.band-rail .screen-gm::before { background-color: #7c2d12; }
