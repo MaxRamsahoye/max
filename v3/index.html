@@ -190,10 +190,23 @@
         .cax .cax-a { --q: #dc143c; } .cax .cax-b { --q: #7df59a; } .duo.cax .quad { color: #03130a; } .screen-cax .q-title-wip { color: #03130a; } body .screen-cax .screen-arrow { color: #03130a; }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .cdx:has(.cdx-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .cdx:has(.cdx-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .cdx .cdx-a { --q: #af5e41; } .cdx .cdx-b { --q: #15803d; } .cdx .cdx-c { --q: #e8b10e; } .duo.trio.cdx .cdx-c { color: #1a1400; } body .screen-cdx .screen-arrow { color: #1a1400; } .screen-cdx .q-title-wip { color: #f3efe6; }
-        /* Paradigm-Formation & Problem-Framing above Next-Generation Metacrisis Research: four quadrants, each row with its own title */
+        /* Paradigm-Formation & Problem-Framing and Next-Generation Metacrisis Theory: four strips, each pair with its own title */
         .pfn .pfp-a { --q: #0a2d1b; } .pfn .pfp-b { --q: #a50e2d; } .pfn .ngm-na { --q: #1d1135; } .pfn .ngm-nb { --q: #b3261e; }
         .screen-pfn .q-title { color: #f3efe6; } .q-title-sub { left: clamp(28px, 4.5vw, 72px); }
-        @media (min-aspect-ratio: 1001/1000) { .pfn .quad { padding-top: calc(clamp(26px, 4.4vh, 48px) + clamp(22px, min(2.3vw, 3.6vh), 34px)); } .pfn .q-t { white-space: nowrap; font-size: min(clamp(30px, 3.3vw, 52px), 5.9cqi); } }   /* each row's title clear of its panels' text */
+        /* as four vertical strips: the first title over the first two, the second over the last two */
+        @media (min-aspect-ratio: 1001/1000) { .duo.pfn { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
+            .duo.pfn:has(.pfp-a:hover) { grid-template-columns: 1.15fr 0.95fr 0.95fr 0.95fr; } .duo.pfn:has(.pfp-b:hover) { grid-template-columns: 0.95fr 1.15fr 0.95fr 0.95fr; }
+            .duo.pfn:has(.ngm-na:hover) { grid-template-columns: 0.95fr 0.95fr 1.15fr 0.95fr; } .duo.pfn:has(.ngm-nb:hover) { grid-template-columns: 0.95fr 0.95fr 0.95fr 1.15fr; }
+        }
+        .duo.pfn .quad { color: #f3efe6; }
+        @media (min-aspect-ratio: 1001/1000) { .duo.pfn .q-in { padding: 0 clamp(20px, 2.4vw, 44px); } .screen-pfn .q-title { left: clamp(20px, 2.4vw, 44px); } }
+        .duo.pfn .q-t { font-size: clamp(24px, min(2.2vw, 4.4vh), 40px); line-height: 1.06; }
+        .duo.pfn .q-s { white-space: normal; font-size: clamp(16px, 1.3vw, 21px); }
+        .duo.pfn .q-d { font-size: clamp(15px, 1.08vw, 18px); }
+        @media (min-aspect-ratio: 1001/1000) { .duo.pfn .ngm-na { overflow: visible; z-index: 3; } .q-title-sub { white-space: nowrap; } }   /* the second title runs on over the fourth strip */
+        .duo.pfn .q-go { font-size: clamp(10.5px, 0.88vw, 12.5px); letter-spacing: 0.08em; }
+        @media (min-aspect-ratio: 1001/1000) { .pfn .quad { padding-top: calc(clamp(26px, 4.4vh, 48px) + clamp(22px, min(2.3vw, 3.6vh), 34px)); } }   /* the titles clear of the strips' text */
         @media (max-aspect-ratio: 1/1) { body .pfn .ngm-na { padding-top: calc(clamp(26px, 4.4vh, 48px) + 64px); } .q-title-sub { left: 64px; } }
         /* the earlier two-panel Paradigm-Formation & Problem-Framing screen (styles no longer used by a screen) */
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .pfp:has(.pfp-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .pfp:has(.pfp-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
@@ -853,9 +866,9 @@
             <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
-        <section class="screen screen-three screen-pfn" aria-labelledby="pfp-h">
+        <section class="screen screen-duo screen-pfn" aria-labelledby="pfp-h">
             <h2 class="q-title" id="pfp-h">Paradigm-Formation &amp; Problem-Framing</h2>
-            <div class="quads pfn">
+            <div class="duo pfn">
             <a class="quad pfp-a" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Civilisation Research Paradigm</h2><p class="q-s">From Mechanics to Design to Transition</p><p class="q-d">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</p><span class="q-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad pfp-b" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Metacrisis</h2><p class="q-s">as Problem Complex, Generative Dynamics and Attractor States</p><p class="q-d">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</p><span class="q-go">themetacrisis.global <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad ngm-na" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><h2 class="q-title q-title-sub" id="ngm-h">Next-Generation Metacrisis Theory</h2><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Complex Emergence Model</h2><p class="q-s">Decomposing the Generative Dynamics of Existential Risk</p><p class="q-d">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</p><span class="q-go">complexemergence.systems <span aria-hidden="true">↗</span></span></div></a>
