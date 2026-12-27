@@ -9,7 +9,7 @@
         // GitHub Pages serves this page for any address it has no file for. The homepage's screen addresses
         // (/about, /research-projects, …) are sent on to the homepage's #about-style address, which opens on that screen.
         (function () {
-            var slugs = ['about', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
+            var slugs = ['about', 'positioning', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
             var m = location.pathname.match(new RegExp('^(.*/)(' + slugs.join('|') + ')/?$'));
             if (m) location.replace(m[1] + '#' + m[2]);
         })();

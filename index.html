@@ -86,6 +86,38 @@
 
         /* Screen two: the Papers site's bands, a pale band and a deeper one under it */
         .screen-two { z-index: 2; display: flex; flex-direction: column; }
+
+        /* Positioning: the text on the left, two orbiting rings on the right making a Venn diagram of the two spheres */
+        .screen-pos { z-index: 2; display: flex; flex-direction: column; }
+        .band-pos { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(56px, 8vh, 120px) 0; }
+        .pos { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; column-gap: clamp(40px, 5vw, 96px); }
+        .pos-h { margin: 0 0 clamp(20px, 3.4vh, 40px); font-family: var(--sans); font-size: clamp(40px, min(4.6vw, 7vh), 84px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
+        .pos-d { margin: 0; max-width: 34em; font-size: clamp(19px, min(1.6vw, 2.8vh), 26px); line-height: 1.5; text-wrap: pretty; }
+        .pos-d b { font-family: var(--sans); font-weight: 700; letter-spacing: 0.02em; color: #ea580c; }
+        .venn { position: relative; width: 100%; aspect-ratio: 1.62 / 1; font-family: var(--sans); }
+        .vc { position: absolute; top: 0; width: 61.7%; aspect-ratio: 1; }
+        .vc-a { left: 0; } .vc-b { right: 0; }
+        .vc-ring { position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--text-main) 55%, transparent); border-radius: 50%; }
+        .vc-orbit { position: absolute; inset: 0; animation: orbit var(--t, 40s) linear infinite; will-change: transform; }
+        .vc-b .vc-orbit { animation-direction: reverse; --t: 52s; animation-delay: -19s; }   /* the two dots start apart */
+        .vc-dot { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-main); }
+        @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .vc-orbit { animation: none; } }
+        .vc-txt { position: absolute; top: 50%; transform: translateY(-50%); width: 46%; }
+        .vc-a .vc-txt { left: 11%; } .vc-b .vc-txt { right: 11%; text-align: right; }
+        .vc-k { margin: 0 0 clamp(8px, 1.4vh, 14px); font-size: clamp(15px, min(1.35vw, 2.3vh), 22px); font-weight: 700; letter-spacing: -0.01em; }
+        .vc-k span { color: #ea580c; }
+        .vc-k, .vc-l li { white-space: nowrap; }
+        .vc-l { margin: 0; padding: 0; list-style: none; font-family: var(--caps); font-size: clamp(11px, min(0.85vw, 1.5vh), 14px); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.9; }
+        .vc-me { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+        .vc-me i { width: 10px; height: 10px; border-radius: 50%; background-color: #ea580c; }
+        @media (max-width: 900px) {
+            .pos { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+            .venn { margin-bottom: 150px; }   /* phones: the lists sit below their circles */
+            .vc-txt { top: calc(100% + 18px); transform: none; width: 81%; }
+            .vc-a .vc-txt { left: 0; } .vc-b .vc-txt { right: 0; }
+            .vc-l { font-size: 10.5px; letter-spacing: 0.05em; line-height: 1.8; } .vc-k { font-size: 15px; }
+        }
         .band { background-color: var(--band); transition: background-color 0.4s ease; }
         .band-main { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(40px, 6vh, 120px) 0 clamp(36px, 5.2vh, 104px); }
         .band-deep { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; background-color: var(--band-deep); padding: clamp(48px, 8vh, 120px) 0; }
@@ -559,11 +591,12 @@
             <li><a href="menu.html" class="mi-page"><b>00</b><span class="mt">Menu</span></a></li>
             <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
             <li><a href="#about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
-            <li><a href="#research-projects" data-screen="2"><b>03</b><span class="mt">Research Projects</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="3"><b>04</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#companions" data-screen="4"><b>05</b><span class="mt">Companion Projects</span></a></li>
-            <li><a href="#more" data-screen="5"><b>06</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="6"><b>07</b><span class="mt">Contact</span></a></li>
+            <li><a href="#positioning" data-screen="2"><b>03</b><span class="mt">Positioning</span></a></li>
+            <li><a href="#research-projects" data-screen="3"><b>04</b><span class="mt">Research Projects</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="4"><b>05</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#companions" data-screen="5"><b>06</b><span class="mt">Companion Projects</span></a></li>
+            <li><a href="#more" data-screen="6"><b>07</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="7"><b>08</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -591,6 +624,25 @@
             <button class="screen-arrow" type="button" data-to="2" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-pos" aria-labelledby="pos-h">
+            <div class="band band-pos">
+                <div class="wrap pos">
+                    <div class="pos-text">
+                        <h2 class="pos-h reveal" id="pos-h" style="--i: 0">Positioning</h2>
+                        <p class="pos-d reveal" style="--i: 1">I am situated between two subcultures, the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism – and the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory.</p>
+                    </div>
+                    <div class="venn reveal" style="--i: 2" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, and I am in the overlap.">
+                        <div class="vc vc-a"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
+                            <div class="vc-txt"><p class="vc-k"><span>PARA</span>-academic</p><ul class="vc-l"><li>Progress Studies</li><li>AI Alignment</li><li>Rationalism</li><li>Effective Altruism</li></ul></div></div>
+                        <div class="vc vc-b"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
+                            <div class="vc-txt"><p class="vc-k"><span>META</span>-sphere</p><ul class="vc-l"><li>Metacrisis</li><li>Metamodernism</li><li>Metatheory</li></ul></div></div>
+                        <div class="vc-me" aria-hidden="true"><i></i>Max</div>
+                    </div>
+                </div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+
         <section class="screen screen-three" aria-labelledby="mediums-h">
             <h2 class="q-title" id="mediums-h">Major Research Projects</h2>
             <div class="quads">
@@ -599,7 +651,7 @@
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s q-one-line-s" style="--ks: 4.69">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d q-two" style="--k: 3.73"><span>A platform for my writings at the frontier of civilisation research,</span> <br><span>AI macrostrategy and metacrisis theory.</span></p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s q-one-line-s" style="--ks: 5.29">A central reference for definitions of the metacrisis.</p><p class="q-d q-two" style="--k: 3.62"><span>Definitions of the metacrisis from the theorists who have employed</span> <br><span>the concept – classified into structuralist, culturalist and holistic.</span></p><span class="q-go">themetacrisis.defined <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -667,7 +719,7 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo" aria-labelledby="companions-h">
@@ -676,7 +728,7 @@
             <a class="quad duo-a" href="https://cybersynergetic.com" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Literature Map</p><h2 class="q-t">Cybersynergetic</h2><p class="q-s" style="--k: 3.65">A literature map of the civilisational superintelligence alignment problem.</p><p class="q-d">A central archive of the discourse on AI alignment extended to states, corporations and civilisation as a whole.</p><span class="q-go">cybersynergetic.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad duo-b" href="https://maxramsahoye1.wixstudio.com/molochian" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Timeline</p><h2 class="q-t">Molochian</h2><p class="q-s" style="--k: 6.2">The (in)human history of a memetic entity.</p><p class="q-d">A timeline of Moloch – the personification of the multipolar trap, by which competition sacrifices every value that does not contribute to winning.</p><span class="q-go">maxramsahoye1.wixstudio.com/molochian <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
@@ -704,7 +756,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -964,7 +1016,7 @@
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
@@ -998,11 +1050,12 @@
                 void menu.offsetWidth;
                 requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
             }
-            document.body.classList.toggle('on-s3', at === 2);
-            document.body.classList.toggle('on-s4', at === 3);
-            document.body.classList.toggle('on-s5', at === 4);
-            document.body.classList.toggle('on-s6', at === 5);
-            document.body.classList.toggle('on-s7', at === 6);
+            document.body.classList.toggle('on-pos', at === 2);
+            document.body.classList.toggle('on-s3', at === 3);
+            document.body.classList.toggle('on-s4', at === 4);
+            document.body.classList.toggle('on-s5', at === 5);
+            document.body.classList.toggle('on-s6', at === 6);
+            document.body.classList.toggle('on-s7', at === 7);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
