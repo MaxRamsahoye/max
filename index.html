@@ -365,10 +365,10 @@
         /* Positionings: a menu screen choosing which of the three Positioning screens shows after it */
         .screen.pos-off { display: none !important; }   /* the two positionings not chosen */
         .screen-pmenu { z-index: 2; position: relative; display: flex; flex-direction: column; height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
-        .pmn-head { flex: none; padding: clamp(96px, 14vh, 140px) clamp(56px, 7vw, 120px) clamp(36px, 6vh, 64px) clamp(88px, 9.7vw, 140px); }
+        .pmn-head { flex: 1 0 auto; padding: clamp(96px, 14vh, 140px) clamp(56px, 7vw, 120px) clamp(36px, 6vh, 64px) clamp(88px, 9.7vw, 140px); }
         .pmn-h { margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, min(3.6vw, 6vh), 62px); letter-spacing: -0.035em; line-height: 1; }
         .pmn-d { margin: clamp(14px, 2.4vh, 24px) 0 0; white-space: nowrap; font-size: min(26px, 1.82vw, 3.2vh); line-height: 1.4; }   /* one line */
-        .pmn-list { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
+        .pmn-list { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
         .pmn-list > li { display: flex; min-width: 0; } .pmn-list > li + li { border-left: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
         .pmn-o { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 4.6vh, 48px) clamp(28px, 2.8vw, 48px) clamp(26px, 4.4vh, 44px); border: 0; background-color: var(--band); color: var(--text-main); font: inherit; text-align: left; cursor: pointer; outline: none; transition: background-color 0.4s ease; }
         .pmn-o { --pmn-on: #12161d; } body.theme-pure-white .pmn-o { --pmn-on: #e3ecf7; }   /* the chosen card in the site's grey, whatever the band setting */
