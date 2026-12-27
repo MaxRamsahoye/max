@@ -190,6 +190,7 @@
         /* Works-in-Progress and Civilisational Mechanics, Design & Transition: a band across the top, the three panels below */
         .screen-tb { flex-direction: column; }
         .top-band { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(28px, 3.4vw, 64px); padding: clamp(70px, 10vh, 104px) clamp(48px, 5vw, 72px) clamp(26px, 4vh, 40px) clamp(88px, 9.7vw, 140px); background-color: var(--band); color: var(--text-main); }
+        .top-band { border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule above the band, at the top of the screen, and one between it and the panels */
         .tb-h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, min(3vw, 5.4vh), 52px); line-height: 1; white-space: nowrap; }
         .tb-d { margin: 0; max-width: 40em; font-size: clamp(14.5px, min(1.15vw, 2.1vh), 19px); line-height: 1.4; }
         .top-band .wpn-all { margin-top: 0; white-space: nowrap; }
