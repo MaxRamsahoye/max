@@ -392,7 +392,7 @@
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
         /* Positioning: a definition panel for each sphere on the left; the title, sentence, diagram and the two lists on the right */
-        .pos2 { --dw: min(44vw, 500px, max(340px, (100vh - 610px) * 1.62)); --rw: max(var(--dw), 420px); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 1fr); column-gap: clamp(40px, 4.5vw, 88px); align-items: center; }
+        .pos2 { --dw: min(44vw, 500px, max(340px, (100vh - 610px) * 1.62)); --rw: max(var(--dw), 420px); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(56px, 7vw, 150px); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
         .pos2-l { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); }
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
