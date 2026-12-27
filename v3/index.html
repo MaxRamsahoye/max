@@ -371,7 +371,7 @@
         /* The Civilisational Papers overview: the four domains listed on the left over the contour lines, with their circles below; the chosen one in full on the right */
         .screen-cpo { z-index: 2; position: relative; display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); --cpo-on: #12161d; } body.theme-pure-white .screen-cpo { --cpo-on: #e3ecf7; }
         .cpo-h em { transition: color 1.4s ease 1.1s; } .screen-cpo.seen .cpo-h em { color: #ea580c; }
-        .cpo-l { position: relative; min-height: 0; display: flex; flex-direction: column; padding: clamp(84px, 12vh, 140px) clamp(32px, 3.4vw, 64px) clamp(24px, 4vh, 48px) clamp(88px, 9.7vw, 140px); border-right: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
+        .cpo-l { position: relative; min-height: 0; display: flex; flex-direction: column; background-color: var(--band); transition: background-color 0.4s ease; padding: clamp(84px, 12vh, 140px) clamp(32px, 3.4vw, 64px) clamp(24px, 4vh, 48px) clamp(88px, 9.7vw, 140px); border-right: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
         .cpo-d { margin: clamp(12px, 2vh, 22px) 0 0; font-size: clamp(17px, min(1.5vw, 2.6vh), 24px); line-height: 1.4; max-width: 22em; }
         .cpo-nav { list-style: none; margin: clamp(22px, 4.2vh, 48px) calc(-1 * clamp(32px, 3.4vw, 64px)) 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
         .cpo-nav li { border-bottom: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
