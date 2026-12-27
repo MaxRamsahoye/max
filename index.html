@@ -263,17 +263,18 @@
         body .screen-four .screen-arrow { color: #fbf6ec; }
         body.flat-bands .screen-four .s4-top.s4-top { border-bottom: 0; } body.flat-bands .screen-four .s4-bot.s4-bot { border-left: 0; }   /* the reds give the structure: no dividing lines */
         /* Positioning I and II: no social bar */
-        body.on-pos .side-band { opacity: 0; pointer-events: none; }
+        body.on-pos .side-band, body.on-cpl .side-band { opacity: 0; pointer-events: none; }   /* nor on The Civilisational Papers */
         /* More: its two halves in the site's two greys, whatever the band setting */
         body.theme-pure-black .screen-more .wpn-a { background-color: #12161d; } body.theme-pure-black .screen-more .wpn-b { background-color: #1c222c; }
         body.theme-pure-white .screen-more .wpn-a { background-color: #eef4fb; } body.theme-pure-white .screen-more .wpn-b { background-color: #e3ecf7; }
         body.flat-bands .screen-more .wpn-b { border-left-color: transparent; }
         /* The Civilisational Papers: the twelve covers as a grid, or as spines on a shelf (one opens under the pointer); a toggle swaps the two */
+        .screen-cpl { background-color: var(--band); }   /* a band, not the contour lines */
         .cpl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: clamp(76px, 10vh, 104px) clamp(48px, 5vw, 72px) clamp(56px, 8vh, 84px) clamp(88px, 9.7vw, 140px); gap: clamp(20px, 3.4vh, 34px); }
         .cpl-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(24px, 2.6vw, 40px); }
         .cpl-kick { display: none; margin: 0 0 16px; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #ea580c; }
         .cpl-h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, min(3.6vw, 6vh), 56px); line-height: 1; white-space: nowrap; }
-        .cpl-intro { margin: 0; max-width: 34em; font-size: clamp(15px, min(1.3vw, 2.3vh), 20px); line-height: 1.35; }
+        .cpl-intro { margin: 0; max-width: 40em; font-size: clamp(15px, min(1.3vw, 2.3vh), 20px); line-height: 1.35; }
         .cpl-tools { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
         .cpl-tools .wpn-all { margin-top: 0; white-space: nowrap; }
         .cpl-toggle { display: inline-flex; padding: 3px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; }
@@ -925,7 +926,7 @@
                 <div class="cpl-top">
                     <p class="cpl-kick">Twelve papers</p>
                     <h2 class="cpl-h" id="cpl-h">The Civilisational Papers</h2>
-                    <p class="cpl-intro">Working papers on metatheory, the metacrisis, macrohistory and civilisational mechanics, design and transition.</p>
+                    <p class="cpl-intro">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory and civilisational mechanics &amp; civilisation design and transition.</p>
                     <div class="cpl-tools">
                         <div class="cpl-toggle" role="group" aria-label="View the papers as"><button type="button" data-view="covers" aria-pressed="true">Covers</button><button type="button" data-view="spines" aria-pressed="false">Spines</button></div>
                         <a class="wpn-all" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The library <span aria-hidden="true">→</span></a>
@@ -1439,6 +1440,7 @@
                 requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3);
+            document.body.classList.toggle('on-cpl', at === 6);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 11);
             document.body.classList.toggle('on-s5', at === 5 || (at >= 7 && at <= 10));
