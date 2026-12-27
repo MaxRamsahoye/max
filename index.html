@@ -121,8 +121,11 @@
         .vc-k, .vc-l li { white-space: nowrap; }
         .vc-l { margin: 0; padding: 0; list-style: none; font-family: var(--caps); font-size: clamp(11px, min(0.85vw, 1.5vh), 14px); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.9; }
         .vc-txt { display: none; }   /* the diagram shows only the rings, their dots and the shaded overlap */
-        .vc-lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .vc-lens circle { fill: color-mix(in srgb, #ea580c 28%, transparent); }   /* the overlap in a soft tint of the accent orange */
+        .vc-lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.7s ease; }
+        .venn.lens-on .vc-lens { opacity: 1; }   /* the overlap lights up while the dots pass through it */
+        @media (prefers-reduced-motion: reduce) { .vc-lens { opacity: 1; } }
+        .vc-lens .vl-fill { fill: color-mix(in srgb, #ea580c 28%, transparent); }   /* the overlap in a soft tint of the accent orange */
+        .vc-lens .vl-line { fill: none; stroke: #ea580c; stroke-width: 1.5; vector-effect: non-scaling-stroke; }   /* and its outline in the orange itself */
         .vc-me { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
         .vc-me i { width: 10px; height: 10px; border-radius: 50%; background-color: #ea580c; }
         @media (max-width: 900px) {
@@ -642,14 +645,14 @@
                     <div class="pos-text">
                         <h2 class="pos-h reveal" id="pos-h" style="--i: 1">Positioning</h2>
                         <div class="pos-d reveal" style="--i: 2"><p>I find myself positioned between <em>two subcultures</em> (or rather clusters of subcultures):</p>
-                            <ul class="pos-l"><li>the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism (also existential risk studies);</li><li>the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory (also metarationality, metanarrative, metaphysics).</li></ul></div>
+                            <ul class="pos-l"><li>the <em><b>PARA</b>-academic sphere</em> – Progress (studies), AI alignment, Rationalism, Effective Altruism (also existential risk studies);</li><li>the <em><b>META</b>-sphere</em> – encompassing the metacrisis, metamodernism and metatheory (also metarationality, metanarrative, metaphysics).</li></ul></div>
                     </div>
                     <div class="venn reveal" style="--i: 0" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, with my position in the overlap.">
                         <div class="vc vc-a"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
                             <div class="vc-txt"><p class="vc-k"><span>PARA</span>-academic</p><ul class="vc-l"><li>Progress Studies</li><li>AI Alignment</li><li>Rationalism</li><li>Effective Altruism</li></ul></div></div>
                         <div class="vc vc-b"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
                             <div class="vc-txt"><p class="vc-k"><span>META</span>-sphere</p><ul class="vc-l"><li>Metacrisis</li><li>Metamodernism</li><li>Metatheory</li></ul></div></div>
-                        <svg class="vc-lens" viewBox="0 0 162 100" aria-hidden="true"><defs><clipPath id="vc-clip"><circle cx="112" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" clip-path="url(#vc-clip)"/></svg>
+                        <svg class="vc-lens" viewBox="0 0 162 100" aria-hidden="true"><defs><clipPath id="vc-clip"><circle cx="112" cy="50" r="50"/></clipPath><clipPath id="vc-clip-a"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle class="vl-fill" cx="50" cy="50" r="50" clip-path="url(#vc-clip)"/><circle class="vl-line" cx="50" cy="50" r="50" clip-path="url(#vc-clip)"/><circle class="vl-line" cx="112" cy="50" r="50" clip-path="url(#vc-clip-a)"/></svg>
                     </div>
                 </div>
             </div>
@@ -1200,6 +1203,8 @@
                 const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
                 speed += (want - speed) * (1 - Math.exp(-dt * 4));
                 if (seen && !still.matches) angle = (angle + dt * speed * 360 / PERIOD) % 360;
+                const t = (angle - 90) * Math.PI / 180, x = 50 + 50 * Math.sin(t), y = 50 - 50 * Math.cos(t);   // the left dot, in the diagram's 162 × 100 frame
+                venn.classList.toggle('lens-on', (x - 112) ** 2 + (y - 50) ** 2 < 2500);   // inside the other ring: in the overlap
                 oa.style.transform = 'rotate(' + (angle - 90) + 'deg)'; ob.style.transform = 'rotate(' + (90 - angle) + 'deg)';   // from the outer left and outer right, mirrored
                 requestAnimationFrame(step);
             };
