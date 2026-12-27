@@ -190,7 +190,12 @@
         .cax .cax-a { --q: #dc143c; } .cax .cax-b { --q: #7df59a; } .duo.cax .quad { color: #03130a; } .screen-cax .q-title-wip { color: #03130a; } body .screen-cax .screen-arrow { color: #03130a; }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .cdx:has(.cdx-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .cdx:has(.cdx-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .cdx .cdx-a { --q: #af5e41; } .cdx .cdx-b { --q: #15803d; } .screen-cdx .q-title-wip { color: #f3efe6; }
-        /* Paradigm-Formation & Problem-Framing: two panels, in their covers' colours */
+        /* Paradigm-Formation & Problem-Framing above Next-Generation Metacrisis Research: four quadrants, each row with its own title */
+        .pfn .pfp-a { --q: #0a2d1b; } .pfn .pfp-b { --q: #a50e2d; } .pfn .ngm-na { --q: #1d1135; } .pfn .ngm-nb { --q: #b3261e; }
+        .screen-pfn .q-title { color: #f3efe6; } .q-title-sub { left: clamp(28px, 4.5vw, 72px); }
+        @media (min-aspect-ratio: 1001/1000) { .pfn .quad { padding-top: calc(clamp(26px, 4.4vh, 48px) + clamp(22px, min(2.3vw, 3.6vh), 34px)); } .pfn .q-t { white-space: nowrap; font-size: min(clamp(30px, 3.3vw, 52px), 5.9cqi); } }   /* each row's title clear of its panels' text */
+        @media (max-aspect-ratio: 1/1) { body .pfn .ngm-na { padding-top: calc(clamp(26px, 4.4vh, 48px) + 64px); } .q-title-sub { left: 64px; } }
+        /* the earlier two-panel Paradigm-Formation & Problem-Framing screen (styles no longer used by a screen) */
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .pfp:has(.pfp-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .pfp:has(.pfp-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .pfp .pfp-a { --q: #0a2d1b; } .pfp .pfp-b { --q: #a50e2d; } .screen-pfp .q-title-wip { color: #f3efe6; }
         /* The Civilisational Papers and Global Maxima: in the style of More; Global Maxima's bands in its orange */
@@ -716,13 +721,12 @@
             <li><a href="#civilisational-papers" data-screen="6"><b>07</b><span class="mt">The Civilisational Papers</span></a></li>
             <li><a href="#wips" data-screen="7"><b>08</b><span class="mt">Works-in-Progress</span></a></li>
             <li><a href="#paradigm-formation" data-screen="8"><b>09</b><span class="mt">Paradigm-Formation &amp; Problem-Framing</span></a></li>
-            <li><a href="#metacrisis-research" data-screen="9"><b>10</b><span class="mt">Next-Generation Metacrisis Research</span></a></li>
-            <li><a href="#critical-accelerationism" data-screen="10"><b>11</b><span class="mt">Critical Accelerationism</span></a></li>
-            <li><a href="#civilisation-design" data-screen="11"><b>12</b><span class="mt">Civilisation Design</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="12"><b>13</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#global-maxima" data-screen="13"><b>14</b><span class="mt">Global Maxima</span></a></li>
-            <li><a href="#more" data-screen="14"><b>15</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="15"><b>16</b><span class="mt">Contact</span></a></li>
+            <li><a href="#critical-accelerationism" data-screen="9"><b>10</b><span class="mt">Critical Accelerationism</span></a></li>
+            <li><a href="#civilisation-design" data-screen="10"><b>11</b><span class="mt">Civilisation Design</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="11"><b>12</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#global-maxima" data-screen="12"><b>13</b><span class="mt">Global Maxima</span></a></li>
+            <li><a href="#more" data-screen="13"><b>14</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="14"><b>15</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -849,21 +853,15 @@
             <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
-        <section class="screen screen-duo screen-pfp" aria-labelledby="pfp-h">
-            <h2 class="q-title q-title-wip" id="pfp-h">Paradigm-Formation &amp; Problem-Framing</h2>
-            <div class="duo ngm pfp">
+        <section class="screen screen-three screen-pfn" aria-labelledby="pfp-h">
+            <h2 class="q-title" id="pfp-h">Paradigm-Formation &amp; Problem-Framing</h2>
+            <div class="quads pfn">
             <a class="quad pfp-a" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Civilisation Research Paradigm</h2><p class="q-s">From Mechanics to Design to Transition</p><p class="q-d">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</p><span class="q-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad pfp-b" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Metacrisis</h2><p class="q-s">as Problem Complex, Generative Dynamics and Attractor States</p><p class="q-d">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</p><span class="q-go">themetacrisis.global <span aria-hidden="true">↗</span></span></div></a>
-            </div>
-            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
-        </section>
-        <section class="screen screen-duo screen-ngm" aria-labelledby="ngm-h">
-            <h2 class="q-title q-title-wip" id="ngm-h">Next-Generation Metacrisis Research</h2>
-            <div class="duo ngm">
-            <a class="quad ngm-na" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Complex Emergence Model</h2><p class="q-s">Decomposing the Generative Dynamics of Existential Risk</p><p class="q-d">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</p><span class="q-go">complexemergence.systems <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad ngm-na" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><h2 class="q-title q-title-sub" id="ngm-h">Next-Generation Metacrisis Research</h2><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Complex Emergence Model</h2><p class="q-s">Decomposing the Generative Dynamics of Existential Risk</p><p class="q-d">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</p><span class="q-go">complexemergence.systems <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad ngm-nb" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Global Maxima</p><h2 class="q-t">Still <em>In Search of the Third Attractor?</em></h2><p class="q-s">Human Capability Control &amp; Value Alignment</p><p class="q-d">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="10" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo screen-cax" aria-labelledby="cax-h">
@@ -872,7 +870,7 @@
             <a class="quad cax-a" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Capitalist Self-Destruction Hypothesis</h2><p class="q-s">Existential AI Risk as Generated by Capitalist World-System Dynamics</p><p class="q-d">A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.</p><span class="q-go">world.systems <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad cax-b" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Capital-AI</h2><p class="q-s">Capitalism as an Unaligned Artificial Superintelligence</p><p class="q-d">A critical cybernetic theory-fiction of techno-capital acceleration.</p><span class="q-go">capital.ai <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="11" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="10" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo screen-cdx" aria-labelledby="cdx-h">
@@ -881,7 +879,7 @@
             <a class="quad cdx-a" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Mechanics of Meta-Utopia?</h2><p class="q-s">Civilisation Design for Desirable Multi-Cultural Equilibria</p><p class="q-d">Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.</p><span class="q-go">mechanicsofmetautopia.ai <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad cdx-b" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</h2><p class="q-s">From Fresco’s City-Systems to Hall’s Civium</p><p class="q-d">A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.</p><span class="q-go">infrastructuralgaianism.design <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="12" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="11" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -949,7 +947,7 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="13" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="12" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-writings screen-gm" aria-label="Global Maxima">
@@ -978,7 +976,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="14" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="13" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
             <div class="wsplit">
@@ -1005,7 +1003,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="15" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="14" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1198,16 +1196,16 @@
 
         // Screen three's and the companions' titles fade three seconds after the screen arrives, and comes back while the pointer is in the top of the screen
         document.querySelectorAll('.screen-three, .screen-duo').forEach(function (s3) {
-            const title = s3.querySelector('.q-title');
+            const titles = [...s3.querySelectorAll('.q-title')], title = titles[0];
             let inView = false, fadeT = null;
-            const fadeSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => { fadeT = null; title.classList.add('faded'); }, ms); };
-            const show = () => { clearTimeout(fadeT); fadeT = null; title.classList.remove('faded'); };
+            const fadeSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => { fadeT = null; titles.forEach(t => t.classList.add('faded')); }, ms); };
+            const show = () => { clearTimeout(fadeT); fadeT = null; titles.forEach(t => t.classList.remove('faded')); };
             new IntersectionObserver(([en]) => {
                 const was = inView; inView = en.intersectionRatio > 0.6;
                 if (inView && !was) { show(); fadeSoon(3000); }
                 if (!inView && was) show();
             }, { threshold: [0, 0.6, 1] }).observe(s3);
-            const near = (e) => e.clientY - s3.getBoundingClientRect().top < Math.max(120, title.offsetTop + title.offsetHeight + 60);   // the strip where the band was
+            const near = (e) => e.clientY - s3.getBoundingClientRect().top < Math.max(120, title.offsetTop + title.offsetHeight + 60) || titles.slice(1).some(t => { const r = t.getBoundingClientRect(); return e.clientY > r.top - 60 && e.clientY < r.bottom + 60; });   // the strip where the band was
             let armed = false;   // only after the first fade does the pointer bring it back
             title.addEventListener('transitionend', () => { if (title.classList.contains('faded')) armed = true; });
             s3.addEventListener('pointermove', (e) => {
@@ -1265,12 +1263,12 @@
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'civilisational-papers', 'wips', 'paradigm-formation', 'metacrisis-research', 'critical-accelerationism', 'civilisation-design', 'conceptual-engineering', 'global-maxima', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'civilisational-papers', 'wips', 'paradigm-formation', 'critical-accelerationism', 'civilisation-design', 'conceptual-engineering', 'global-maxima', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
             const wanted = (fromPath && fromPath[1]) || new URLSearchParams(location.search).get('s') || location.hash.slice(1);
-            const i = SLUGS.indexOf(wanted);
+            const i = SLUGS.indexOf(({ 'metacrisis-research': 'paradigm-formation' })[wanted] || wanted);   // the old Next-Generation Metacrisis Research address opens the merged screen
             return i > 0 ? i : 0;
         })();
         let urlReady = false, urlAt = -1;
@@ -1301,10 +1299,10 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3);
             document.body.classList.toggle('on-s3', at === 4);
-            document.body.classList.toggle('on-s4', at === 12);
-            document.body.classList.toggle('on-s5', at === 5 || (at >= 7 && at <= 11));
-            document.body.classList.toggle('on-s6', at === 14);
-            document.body.classList.toggle('on-s7', at === 15);
+            document.body.classList.toggle('on-s4', at === 11);
+            document.body.classList.toggle('on-s5', at === 5 || (at >= 7 && at <= 10));
+            document.body.classList.toggle('on-s6', at === 13);
+            document.body.classList.toggle('on-s7', at === 14);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
@@ -1373,7 +1371,7 @@
         const quads = document.querySelector('.quads');
         new IntersectionObserver(([entry]) => {
             const inView = entry.intersectionRatio > 0.5;
-            document.body.classList.toggle('ui-light', inView || [...document.querySelectorAll('.duo')].some(d => { const r = d.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; }));   // a coloured panel screen in view keeps it on
+            document.body.classList.toggle('ui-light', inView || [...document.querySelectorAll('.duo, .pfn')].some(d => { const r = d.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; }));   // a coloured panel screen in view keeps it on
             if (inView && !quads.classList.contains('left-open')) quads.classList.add('left-open', 'hold');   // the left column opens as screen three arrives
             if (!inView) quads.classList.remove('left-open', 'hold');
         }, { threshold: [0, 0.5, 1] }).observe(quads);
@@ -1385,7 +1383,7 @@
             const q = quads.getBoundingClientRect();
             if (any) document.body.classList.add('ui-light'); else if (q.bottom < 0 || q.top > innerHeight) document.body.classList.remove('ui-light');
         }, { threshold: [0, 0.5, 1] });
-        document.querySelectorAll('.duo').forEach(d => lightIO.observe(d));
+        document.querySelectorAll('.duo, .pfn').forEach(d => lightIO.observe(d));
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
 
