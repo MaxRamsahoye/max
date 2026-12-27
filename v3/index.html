@@ -354,10 +354,10 @@
         .pmn-d { margin: clamp(14px, 2.4vh, 24px) 0 0; white-space: nowrap; font-size: min(26px, 1.82vw, 3.2vh); line-height: 1.4; }   /* one line */
         .pmn-list { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
         .pmn-list > li { display: flex; min-width: 0; } .pmn-list > li + li { border-left: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
-        .pmn-o { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 4.6vh, 48px) clamp(28px, 2.8vw, 48px) clamp(26px, 4.4vh, 44px); border: 0; background: none; color: var(--text-main); font: inherit; text-align: left; cursor: pointer; outline: none; transition: background-color 0.4s ease; }
+        .pmn-o { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 4.6vh, 48px) clamp(28px, 2.8vw, 48px) clamp(26px, 4.4vh, 44px); border: 0; background-color: var(--band); color: var(--text-main); font: inherit; text-align: left; cursor: pointer; outline: none; transition: background-color 0.4s ease; }
         .pmn-o { --pmn-on: #12161d; } body.theme-pure-white .pmn-o { --pmn-on: #e3ecf7; }   /* the chosen card in the site's grey, whatever the band setting */
         .pmn-o.is-on { background-color: var(--pmn-on); }
-        .pmn-o:hover:not(.is-on), .pmn-o:focus-visible:not(.is-on) { background-color: color-mix(in srgb, var(--pmn-on) 55%, transparent); }
+        .pmn-o:hover:not(.is-on), .pmn-o:focus-visible:not(.is-on) { background-color: color-mix(in srgb, var(--pmn-on) 55%, var(--band)); }
         .pmc-fig { display: block; align-self: center; width: min(100%, clamp(150px, 15vw, 230px)); height: auto; margin: 0 0 clamp(18px, 3.4vh, 34px); overflow: visible; }
         .pmc-c { fill: none; stroke: var(--text-main); stroke-opacity: 0.55; stroke-width: 1; vector-effect: non-scaling-stroke; }
         .pmc-core { fill: #ea580c; fill-opacity: 0.5; } .pmc-dot { fill: var(--text-main); }
