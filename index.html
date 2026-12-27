@@ -91,11 +91,11 @@
         .screen-pos { z-index: 2; display: flex; flex-direction: column; }
         .band-pos { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(28px, 4.4vh, 64px) 0; }
         .pos { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4.6vh, 56px); text-align: center; }   /* the diagram above, the title and text below */
-        .pos { --pw: min(100%, 860px, (100vh - 340px) * 1.62); }
+        .pos { --pw: min(100%, 720px, (100vh - 380px) * 1.62); }
         .pos .venn { order: -1; width: var(--pw); text-align: left; }   /* as large as the screen allows above the text */
         .pos-text { display: flex; flex-direction: column; align-items: flex-start; width: var(--pw); text-align: left; }   /* the text left-aligned, as wide as the diagram above it */
         .pos-fn li { justify-content: center; }
-        .pos-h { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: var(--sans); font-size: clamp(36px, min(4vw, 5.6vh), 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
+        .pos-h { margin: 0 0 clamp(12px, 2vh, 24px); font-family: var(--sans); font-size: clamp(28px, min(3vw, 4.4vh), 52px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .pos-d { margin: 0; max-width: 44em; font-size: clamp(18px, min(1.45vw, 2.5vh), 24px); line-height: 1.5; text-wrap: pretty; }
         .pos-d b { font-weight: 400; color: #ea580c; }
         .pos-d p { margin: 0; }
