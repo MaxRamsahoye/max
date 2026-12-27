@@ -234,6 +234,28 @@
         body.band-rail .screen-gm::before { background-color: #7c2d12; }
         .screen-gm .wpn-h { font-size: clamp(32px, min(3.2vw, 6vh), 56px); }
         @media (min-aspect-ratio: 1001/1000) and (max-height: 820px) { .screen-cpl .er-d { display: none; } }   /* short screens: the twelve titles alone */
+        /* Global Maxima: a masthead column (title, collections, links) beside a two-column stream of the latest posts */
+        .gmd { flex: 1 1 auto; display: grid; grid-template-columns: minmax(340px, min(32vw, 620px)) minmax(0, 1fr); }
+        .gmd-l { display: flex; flex-direction: column; background-color: #7c2d12; padding: clamp(84px, 13vh, 140px) clamp(32px, 3.6vw, 56px) clamp(40px, 7vh, 80px) clamp(88px, 9.7vw, 140px); }
+        .gmd-k { margin: 0 0 clamp(10px, 1.8vh, 18px); font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #fed7aa; }
+        .gmd-h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(54px, min(6.2vw, 10vh), 132px); line-height: 0.9; }
+        .gmd-intro { margin: clamp(16px, 3vh, 28px) 0 0; font-size: clamp(17px, min(1.45vw, 2.5vh), 27px); line-height: 1.4; }
+        .gmd-cols { margin-top: auto; padding-top: clamp(20px, 4vh, 40px); display: flex; flex-direction: column; }
+        .gmd-cols a { padding: clamp(5px, 0.9vh, 8px) 0; border-top: 1px solid rgba(251, 246, 236, 0.2); font-family: var(--serif); font-size: clamp(16px, min(1.35vw, 2.4vh), 26px); line-height: 1.2; }
+        .gmd-cols a span { color: #fed7aa; display: inline-block; transition: transform 0.3s ease; }
+        .gmd-cols a:hover span, .gmd-cols a:focus-visible span { transform: translateX(4px); }
+        .gmd-cols a:hover, .gmd-cols a:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .gmd-more { display: flex; gap: 28px; margin-top: clamp(14px, 2.6vh, 26px); } .gmd-more .wpn-all { margin-top: 0; white-space: nowrap; }
+        .gmd-r { display: flex; flex-direction: column; justify-content: center; background-color: #c2410c; padding: clamp(84px, 12vh, 120px) clamp(48px, 7vw, 120px) clamp(40px, 7vh, 80px) clamp(40px, 5.5vw, 80px); }
+        .gmd-rin { columns: 2; column-gap: clamp(36px, 4.4vw, 96px); }
+        .gmd-p { display: flex; flex-direction: column; break-inside: avoid; padding: 0 0 clamp(14px, 2.6vh, 26px); margin-bottom: clamp(12px, 2.4vh, 22px); border-bottom: 1px solid rgba(251, 246, 236, 0.2); outline: none; }
+        .gmd-p .gmd-k { margin-bottom: 6px; }
+        .gmd-t { font-family: var(--serif); font-size: clamp(18px, min(1.7vw, 2.9vh), 34px); line-height: 1.15; }
+        .gmd-s { margin-top: 6px; font-size: clamp(14px, min(1.1vw, 1.9vh), 21px); line-height: 1.4; opacity: 0.85; }
+        .gmd-p:hover .gmd-t, .gmd-p:focus-visible .gmd-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+        @media (max-height: 760px) and (min-aspect-ratio: 1001/1000) { .gmd-s { display: none; } }
+        @media (max-aspect-ratio: 1/1) { .gmd { grid-template-columns: minmax(0, 1fr); } .gmd-l { padding: 96px 20px 40px 64px; } .gmd-cols { margin-top: 32px; } .gmd-r { padding: 40px 20px 56px 64px; } .gmd-rin { columns: 1; } }
+        body.band-rail .screen-gm .gmd-l { padding-left: max(32px, calc(clamp(88px, 9.7vw, 140px) - var(--rail))); }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between Conceptual Engineering and More */
@@ -1006,31 +1028,37 @@
             </div>
             <button class="screen-arrow" type="button" data-to="13" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
-        <section class="screen screen-writings screen-gm" aria-label="Global Maxima">
-            <div class="wsplit">
-                <div class="wpn wpn-a">
-                    <div class="wpn-in">
-                        <h3 class="wpn-h">Global Maxima</h3>
-                        <p class="wpn-intro">My para-academic blog on civilisation, AI and the metacrisis. The latest posts:</p>
-                        <div class="er-list">
-                            <a class="er" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="er-d">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
-                            <a class="er" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="er-d">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
-                            <a class="er" href="https://globalmaximum.substack.com/p/complex-emergence-model-part-two" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Complex Emergence Model (Part II): Interaction Dynamics &amp; Causal Primacy</span><span class="er-d">Extended metatheoretical commentary and systems philosophy of science</span></a>
-                        </div>
+        <section class="screen screen-writings screen-gm" aria-labelledby="gm-h">
+            <div class="gmd">
+                <div class="gmd-l">
+                    <p class="gmd-k">Substack</p>
+                    <h3 class="gmd-h" id="gm-h">Global<br>Maxima</h3>
+                    <p class="gmd-intro">My para-academic blog on civilisation, AI and the metacrisis.</p>
+                    <nav class="gmd-cols" aria-label="Collections">
+                        <p class="gmd-k">Collections</p>
+                        <a href="https://globalmaximum.substack.com/s/civilisation-alignment" target="_blank" rel="noopener">Civilisation Alignment <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/metacrisis-theory" target="_blank" rel="noopener">Metacrisis Theory <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/emergence-model" target="_blank" rel="noopener">Emergence Model <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/civilisation-design" target="_blank" rel="noopener">Civilisation Design <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/macrostrategy" target="_blank" rel="noopener">Macrostrategy <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/fearful-symmetries" target="_blank" rel="noopener">Fearful Symmetries <span aria-hidden="true">→</span></a>
+                        <a href="https://globalmaximum.substack.com/s/post-capitalism" target="_blank" rel="noopener">Post-Capitalism <span aria-hidden="true">→</span></a>
+                    </nav>
+                    <div class="gmd-more">
                         <a class="wpn-all" href="https://globalmaximum.substack.com/archive" target="_blank" rel="noopener">All posts <span aria-hidden="true">→</span></a>
+                        <a class="wpn-all" href="https://globalmaximum.substack.com/subscribe" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
-                <div class="wpn wpn-b">
-                    <div class="wpn-in">
-                        <h3 class="wpn-h">Conceptual Deconfusion</h3>
-                        <p class="wpn-intro">Posts deconfusing and decomposing the core concepts of the discourse:</p>
-                        <div class="er-list">
-                            <a class="er" href="https://globalmaximum.substack.com/p/the-wisdom-gaps-moral-structural" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Wisdom Gaps: Moral, Structural, Epistemic</span><span class="er-d">Conceptual Deconfusion &amp; Differentiation</span></a>
-                            <a class="er" href="https://globalmaximum.substack.com/p/the-sensemaking-crises-darwinian" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Sensemaking Crises: Darwinian, Cartesian, Nietzschean</span><span class="er-d">Conceptual Deconfusion &amp; Decomposition</span></a>
-                            <a class="er" href="https://globalmaximum.substack.com/p/the-multi-polar-trap-trap" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The ‘Multi-Polar Trap’ Trap</span><span class="er-d">Deconfusing and decomposing the game-theoretic model of x-risk</span></a>
-                        </div>
-                    </div>
-                </div>
+                <div class="gmd-r"><div class="gmd-rin">
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-k">17 Nov</span><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="gmd-k">9 Nov</span><span class="gmd-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="gmd-s">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/complex-emergence-model-part-two" target="_blank" rel="noopener"><span class="gmd-k">5 Nov</span><span class="gmd-t">The Complex Emergence Model (Part II): Interaction Dynamics &amp; Causal Primacy</span><span class="gmd-s">Extended metatheoretical commentary and systems philosophy of science</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-wisdom-gaps-moral-structural" target="_blank" rel="noopener"><span class="gmd-k">3 Nov</span><span class="gmd-t">The Wisdom Gaps: Moral, Structural, Epistemic</span><span class="gmd-s">Conceptual Deconfusion &amp; Differentiation</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-sensemaking-crises-darwinian" target="_blank" rel="noopener"><span class="gmd-k">1 Nov</span><span class="gmd-t">The Sensemaking Crises: Darwinian, Cartesian, Nietzschean</span><span class="gmd-s">Conceptual Deconfusion &amp; Decomposition</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/universal-dynamics-emergentism-and" target="_blank" rel="noopener"><span class="gmd-k">1 Nov</span><span class="gmd-t">Universal Dynamics: Emergentism &amp; Cyberneticism</span><span class="gmd-s">Across systems, scales and substrates</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-k">31 Oct</span><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-ship-of-theseus-of-the-state" target="_blank" rel="noopener"><span class="gmd-k">30 Oct</span><span class="gmd-t">The Ship of Theseus of the State</span><span class="gmd-s">A Philosophical Metaphor for the AI Transition</span></a>
+                </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="14" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
