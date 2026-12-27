@@ -98,6 +98,10 @@
         .pos-h { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: var(--sans); font-size: clamp(36px, min(4vw, 5.6vh), 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .pos-d { margin: 0; max-width: 44em; font-size: clamp(18px, min(1.45vw, 2.5vh), 24px); line-height: 1.5; text-wrap: pretty; }
         .pos-d b { font-weight: 400; color: #ea580c; }
+        .pos-d p { margin: 0; }
+        .pos-l { margin: clamp(8px, 1.4vh, 14px) 0 0; padding: 0; list-style: none; }
+        .pos-l li { position: relative; padding-left: 1.5em; } .pos-l li + li { margin-top: clamp(4px, 0.8vh, 8px); }
+        .pos-l li::before { content: '—'; position: absolute; left: 0; }   /* em dash bullets */
         .fn { font-family: var(--caps); font-size: 0.55em; font-weight: 500; line-height: 0; margin-left: 1px; color: #ea580c; }
         .pos-fn { margin: clamp(22px, 3.6vh, 40px) 0 0; padding: clamp(14px, 2.2vh, 22px) 0 0; max-width: 34em; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); list-style: none; counter-reset: fn; font-size: clamp(15px, min(1.15vw, 2vh), 18px); line-height: 1.5; }
         .pos-fn li { counter-increment: fn; display: flex; gap: 8px; }
@@ -118,7 +122,7 @@
         .vc-l { margin: 0; padding: 0; list-style: none; font-family: var(--caps); font-size: clamp(11px, min(0.85vw, 1.5vh), 14px); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.9; }
         .vc-txt { display: none; }   /* the diagram shows only the rings, their dots and the shaded overlap */
         .vc-lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .vc-lens circle { fill: color-mix(in srgb, var(--text-main) 14%, transparent); transition: fill 0.4s ease; }
+        .vc-lens circle { fill: color-mix(in srgb, #ea580c 28%, transparent); }   /* the overlap in a soft tint of the accent orange */
         .vc-me { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
         .vc-me i { width: 10px; height: 10px; border-radius: 50%; background-color: #ea580c; }
         @media (max-width: 900px) {
@@ -637,7 +641,8 @@
                 <div class="wrap pos">
                     <div class="pos-text">
                         <h2 class="pos-h reveal" id="pos-h" style="--i: 1">Positioning</h2>
-                        <p class="pos-d reveal" style="--i: 2">I find myself positioned between two subcultures (or rather clusters of subcultures): the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism (also existential risk studies) – and the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory (also metarationality, metanarrative, metaphysics).</p>
+                        <div class="pos-d reveal" style="--i: 2"><p>I find myself positioned between <em>two subcultures</em> (or rather clusters of subcultures):</p>
+                            <ul class="pos-l"><li>the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism (also existential risk studies);</li><li>the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory (also metarationality, metanarrative, metaphysics).</li></ul></div>
                     </div>
                     <div class="venn reveal" style="--i: 0" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, with my position in the overlap.">
                         <div class="vc vc-a"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
