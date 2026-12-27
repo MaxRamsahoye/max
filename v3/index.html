@@ -254,7 +254,7 @@
         body.flat-bands .screen-more .wpn-b { border-left-color: transparent; }
         /* The Civilisational Papers: the twelve covers as a grid, or as spines on a shelf (one opens under the pointer); a toggle swaps the two */
         .screen-cpl { background-color: var(--band); }   /* a band, not the contour lines */
-        .cpl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: clamp(76px, 10vh, 104px) clamp(48px, 5vw, 72px) clamp(56px, 8vh, 84px) clamp(88px, 9.7vw, 140px); gap: clamp(20px, 3.4vh, 34px); }
+        .cpl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: clamp(100px, 15vh, 150px) clamp(48px, 5vw, 72px) clamp(56px, 8vh, 84px) clamp(88px, 9.7vw, 140px); gap: clamp(20px, 3.4vh, 34px); }
         .cpl-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(24px, 2.6vw, 40px); }
         .cpl-kick { display: none; margin: 0 0 16px; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #ea580c; }
         .cpl-h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, min(3.6vw, 6vh), 56px); line-height: 1; white-space: nowrap; }
@@ -262,6 +262,8 @@
         .cpl-tools { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
         .cpl-tools .wpn-all { margin-top: 0; white-space: nowrap; }
         .screen-cpl { position: relative; }
+        body .screen-cpl .screen-arrow { right: auto; left: 24px; }   /* bottom left, under the view toggle */
+        body .screen-cpl .screen-arrow .note { right: auto; left: calc(100% + 12px); }
         .cpl-toggle { position: absolute; z-index: 6; left: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; width: 36px; padding: 3px; border: 1px solid color-mix(in srgb, var(--text-main) 30%, transparent); border-radius: 999px; }   /* where the social bar sits on other screens, the same in both views */
         .cpl-toggle button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-main); cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease; }
         .cpl-toggle svg { width: 13px; height: 13px; fill: currentColor; }
@@ -299,7 +301,7 @@
         .cpl-go { margin-top: auto; align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         @media (min-width: 1280px) and (min-aspect-ratio: 1001/1000) {   /* wide screens: the shelf beside a title column */
             .view-spines .cpl { grid-template-rows: none; grid-template-columns: clamp(260px, 21vw, 400px) minmax(0, 1fr); padding-top: 0; padding-bottom: 0; padding-right: 0; gap: 0; }
-            .view-spines .cpl-top { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(96px, 13vh, 130px) clamp(28px, 2.6vw, 40px) clamp(56px, 8vh, 84px) 0; }
+            .view-spines .cpl-top { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(120px, 18vh, 180px) clamp(28px, 2.6vw, 40px) clamp(56px, 8vh, 84px) 0; }
             .view-spines .cpl-kick { display: block; }
             .view-spines .cpl-h { white-space: normal; font-size: clamp(38px, min(3vw, 5.6vh), 54px); line-height: 1; }
             .view-spines .cpl-intro { margin-top: clamp(16px, 2.6vh, 24px); }
@@ -746,6 +748,7 @@
         .site-menu.peek .menu-items li { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
         .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
+        .site-menu { pointer-events: none; } .site-menu > * { pointer-events: auto; }   /* the closed menu's box no longer swallows clicks on what lies under it */
         .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
         .menu-btn span { display: block; height: 1.5px; background-color: currentColor; transition: transform 0.3s ease, opacity 0.3s ease; }
         .site-menu.open .menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -1388,15 +1391,15 @@
         (function () {
             const sec = document.querySelector('.screen-cpl'); if (!sec) return;
             const btns = [...sec.querySelectorAll('.cpl-toggle button')];
-            const cpl = sec.querySelector('.cpl'); let swapT = null;
-            const apply = (v) => { sec.classList.toggle('view-spines', v === 'spines'); sec.classList.toggle('view-covers', v !== 'spines'); btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); };
+            const cpl = sec.querySelector('.cpl'); let swapT = null, want = sec.classList.contains('view-spines') ? 'spines' : 'covers';
+            const apply = (v) => { want = v; sec.classList.toggle('view-spines', v === 'spines'); sec.classList.toggle('view-covers', v !== 'spines'); btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); };
             const set = (v) => {
-                if (sec.classList.contains('view-' + v)) return;
+                if (v === want) return; want = v;   // the last click wins, even mid-swap
                 btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
                 try { localStorage.setItem('cpl-view', v); } catch (e) {}
                 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(v); fit(); return; }
                 clearTimeout(swapT); cpl.classList.add('is-swapping');
-                swapT = setTimeout(() => { apply(v); fit(); requestAnimationFrame(() => cpl.classList.remove('is-swapping')); }, 200);
+                swapT = setTimeout(() => { apply(want); fit(); requestAnimationFrame(() => cpl.classList.remove('is-swapping')); }, 200);
             };
             btns.forEach(b => b.addEventListener('click', () => set(b.dataset.view)));
             const sp = [...sec.querySelectorAll('.cpl-sp')];
