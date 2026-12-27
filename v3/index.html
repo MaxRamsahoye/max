@@ -377,7 +377,7 @@
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
         /* Positioning: a definition panel for each sphere on the left; the title, sentence, diagram and the two lists on the right */
-        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(80px, 10vw, 220px); align-items: center; }   /* the two sides as one block, centred on the screen */
+        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(56px, 6vw, 130px); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
         .pos2-l { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); }
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
@@ -678,7 +678,7 @@
                 <div class="wrap">
                     <div class="pos2">
                         <div class="pos2-l"><div class="pos-def reveal" style="--i: 3" aria-live="polite"><p class="pd-k">Definitions · <span>PARA</span></p><h3 class="pd-t"></h3><p class="pd-d"></p><a class="pd-go" href="#" target="_blank" rel="noopener">Read on the map <span aria-hidden="true">↗</span></a></div><div class="pos-def reveal" style="--i: 4" aria-live="polite"><p class="pd-k">Definitions · <span>META</span></p><h3 class="pd-t"></h3><p class="pd-d"></p><a class="pd-go" href="#" target="_blank" rel="noopener">Read on the map <span aria-hidden="true">↗</span></a></div></div>
-                        <div class="pos2-r"><div class="pos2-head"><p class="band-name reveal" style="--i: 0">Positioning</p><h2 class="band-h reveal" id="pos-h" style="--i: 1">My research is positioned between <em>two subcultures</em> (or rather clusters of subcultures)</h2></div>
+                        <div class="pos2-r"><div class="pos2-head"><p class="band-name reveal" style="--i: 0">Positioning</p><h2 class="band-h reveal" id="pos-h" style="--i: 1">My research is positioned between <em>two subcultures</em><br>(or rather clusters of subcultures)</h2></div>
                         <div class="venn pos-venn reveal" style="--i: 2" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, with my position in the overlap.">
                         <div class="vc vc-a"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
                             <div class="vc-txt"><p class="vc-k"><span>PARA</span>-academic</p><ul class="vc-l"><li>Progress Studies</li><li>AI Alignment</li><li>Rationalism</li><li>Effective Altruism</li></ul></div></div>
