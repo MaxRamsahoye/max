@@ -377,13 +377,13 @@
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
         /* Positioning: a definition panel for each sphere on the left; the title, sentence, diagram and the two lists on the right */
-        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), 420px); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(80px, 10vw, 220px); align-items: center; }   /* the two sides as one block, centred on the screen */
+        .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; column-gap: clamp(80px, 10vw, 220px); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
         .pos2-l { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); }
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
         .pos2-r > .pos-venn, .pos2-r > .pos2-lists { width: var(--dw); }   /* the diagram and its lists share one width, under the sentence */
-        .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(44px, min(5vw, 8vh), 92px); } .pos2-head .band-h { margin-left: 0; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
-        .pos2 .pos-venn { margin: clamp(22px, 3.6vh, 44px) 0 clamp(16px, 2.6vh, 28px); }
+        .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(44px, min(5vw, 8vh), 92px); } .pos2-head .band-h { margin-left: 0; max-width: none; text-wrap: balance; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
+        .pos2 .pos-venn { margin: clamp(34px, 5.6vh, 72px) 0 clamp(28px, 4.4vh, 56px); }
         .pos2-lists { margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; } @media (min-width: 1200px) { .pos2-lists .label { white-space: nowrap; } }
         .pos2-lists .pos-d + .pos-d { text-align: right; }   /* each list under its own ring */
         .pos2 .pos-def { max-width: 40em; }
