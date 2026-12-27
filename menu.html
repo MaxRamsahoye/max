@@ -56,6 +56,14 @@
         .pm a:hover b, .pm a:focus-visible b { color: var(--accent); }
         .pm a:hover .t, .pm a:focus-visible .t { transform: translateX(6px); }
         .pm a:hover .ar, .pm a:focus-visible .ar { opacity: 1; transform: translateX(4px); }
+        /* wide screens: the entries in two columns, read down the first then the second, all on one screen */
+        @media (min-width: 900px) {
+            .wrap { width: min(1500px, 100vw - 180px); }
+            .pm { columns: 2; column-gap: clamp(40px, 5vw, 96px); }
+            .pm li { break-inside: avoid; }
+            .pm li:nth-child(10) { break-before: column; }   /* 01 to 09 on the left, the rest on the right */
+            .pm .t { font-size: clamp(22px, min(2.3vw, 4.4vh), 40px); }
+        }
         .pm .sep { height: 1px; margin: clamp(10px, 1.8vh, 20px) 0; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* the homepage's screens above, the separate page below */
         @media (max-width: 760px) {
             .wrap { width: calc(100vw - 40px); }
