@@ -266,7 +266,7 @@
         @media (max-height: 760px) and (min-aspect-ratio: 1001/1000) { .gmd-s { display: none; } }
         @media (max-aspect-ratio: 1/1) { .gmd { grid-template-columns: minmax(0, 1fr); } .gmd-l { padding: 96px 20px 40px 64px; } .gmd-cols { margin-top: 32px; } .gmd-r { padding: 40px 20px 56px 64px; } .gmd-rin { columns: 1; } }
         body.band-rail .screen-gm .gmd-l { padding-left: max(32px, calc(clamp(88px, 9.7vw, 140px) - var(--rail))); }
-        /* Conceptual Engineering in red, as Global Maxima is in orange: light text, pale accents, whatever the theme or band setting */
+        /* Critical Conceptual Engineering in red, as Global Maxima is in orange: light text, pale accents, whatever the theme or band setting */
         body .screen-four { --band-edge: #7f1d1d; --band-deep: #b91c1c; --text-main: #fbf6ec; --band-rule: rgba(251, 246, 236, 0.22); color: #fbf6ec; }
         body .screen-four .cd-kicker, body .screen-four .concept-list .ar { color: #fecaca; } body .screen-four .concept-list li.is-active a .ct.ct { color: #fecaca; }
         body .screen-four .concept-list li::before { background-color: #fecaca; }
@@ -596,7 +596,7 @@
         .wrap { width: var(--wrap); margin: 0 auto; }
         .band-name { margin: 0 0 clamp(24px, 3.8vh, 48px); font-family: var(--sans); font-size: clamp(52px, min(6.4vw, 9vh), 112px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
         .band-h { margin: 0; max-width: 1000px; font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; font-size: clamp(24px, min(2.9vw, 4.2vh), 40px); line-height: 1.12; text-wrap: balance; }
-        #concepts-h { font-family: var(--serif); font-weight: 400; letter-spacing: 0; font-size: clamp(30px, min(3vw, 5.4vh), 52px); line-height: 1.05; }   /* Conceptual Engineering's title in the serif of the papers' titles */
+        #concepts-h { font-family: var(--serif); font-weight: 400; letter-spacing: 0; font-size: clamp(30px, min(3vw, 5.4vh), 52px); line-height: 1.05; }   /* Critical Conceptual Engineering's title in the serif of the papers' titles */
         /* Screen two: the four fields answer the pointer (the others fade back, the title's underline draws in) */
         .fields article > * { transition: opacity 0.35s ease, transform 0.35s ease, color 0.35s ease; }
         .fields .field-t { display: inline; background-image: linear-gradient(#ea580c, #ea580c); background-repeat: no-repeat; background-position: 100% 100%; background-size: 0% 2px; padding-bottom: 3px; transition: background-size 0.45s ease; }   /* leaves towards the right */
@@ -998,7 +998,7 @@
             <li><a href="#positionings" data-screen="2"><b>03</b><span class="mt">Research Positioning</span></a></li>
             <li><a href="#research-projects" data-screen="4"><b>04</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#civilisational-papers" data-screen="6"><b>05</b><span class="mt">The Civilisational Papers</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="13"><b>06</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#critical-conceptual-engineering" data-screen="13"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
             <li><a href="#global-maxima" data-screen="14"><b>07</b><span class="mt">Global Maxima</span></a></li>
             <li><a href="#more" data-screen="15"><b>08</b><span class="mt">More</span></a></li>
             <li><a href="#contact" data-screen="16"><b>09</b><span class="mt">Contact</span></a></li>
@@ -1661,16 +1661,16 @@
             place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
         }); })();
 
-        // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
+        // Each screen has its own address: #about, #research-projects, #critical-conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'conceptual-engineering', 'global-maxima', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         let startPos = 'positioning';
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'));
             const wanted = (fromPath && fromPath[1]) || new URLSearchParams(location.search).get('s') || location.hash.slice(1);
-            const w = ({ 'metacrisis-research': 'metacrisis-theory', 'landscape': 'integral', 'influences': 'integral' })[wanted] || wanted;
+            const w = ({ 'conceptual-engineering': 'critical-conceptual-engineering', 'metacrisis-research': 'metacrisis-theory', 'landscape': 'integral', 'influences': 'integral' })[wanted] || wanted;
             if (w === 'positioning' || w === 'lineage' || w === 'integral') { startPos = w; return 3; }   // a Positioning address opens that one
             const i = SLUGS.indexOf(w);   // the old Next-Generation Metacrisis Research address opens the merged screen
             return i > 0 ? i : 0;
