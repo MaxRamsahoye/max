@@ -187,6 +187,15 @@
         @media (min-aspect-ratio: 1001/1000) { .duo.cax { grid-template-columns: 1fr 1fr clamp(280px, 24vw, 420px); } }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.cax:has(.cax-a:hover) { grid-template-columns: 1.1fr 0.9fr clamp(280px, 24vw, 420px); } .duo.cax:has(.cax-b:hover) { grid-template-columns: 0.9fr 1.1fr clamp(280px, 24vw, 420px); } }
         .screen-cax .q-title, .screen-trip .q-title { display: none; }
+        /* Works-in-Progress and Civilisational Mechanics, Design & Transition: a band across the top, the three panels below */
+        .screen-tb { flex-direction: column; }
+        .top-band { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(28px, 3.4vw, 64px); padding: clamp(70px, 10vh, 104px) clamp(48px, 5vw, 72px) clamp(26px, 4vh, 40px) clamp(88px, 9.7vw, 140px); background-color: var(--band); color: var(--text-main); }
+        .tb-h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, min(3vw, 5.4vh), 52px); line-height: 1; white-space: nowrap; }
+        .tb-d { margin: 0; max-width: 40em; font-size: clamp(14.5px, min(1.15vw, 2.1vh), 19px); line-height: 1.4; }
+        .top-band .wpn-all { margin-top: 0; white-space: nowrap; }
+        .screen-tb .duo { min-height: 0; }
+        .screen-tb .duo .quad { align-items: center; }
+        @media (max-aspect-ratio: 1/1) { .top-band { display: block; padding: 96px 20px 40px 64px; } .tb-h { white-space: normal; } .tb-d { margin-top: 14px; } .top-band .wpn-all { margin-top: 20px; } }
         /* Next-Generation Metacrisis Theory: its title column on the left */
         .screen-ngt .cax-col { order: -1; }
         @media (min-aspect-ratio: 1001/1000) {
@@ -1050,8 +1059,8 @@
             </div>
             <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
-        <section class="screen screen-duo screen-wip" aria-labelledby="wips-h">
-            <h2 class="q-title q-title-wip" id="wips-h">Works-in-Progress (WIPs)</h2>
+        <section class="screen screen-duo screen-wip screen-tb" aria-labelledby="wips-h">
+            <div class="top-band"><h2 class="tb-h" id="wips-h">Works-in-Progress (WIPs)</h2><p class="tb-d">Three papers still being written: on the end of ‘the end of history’ in the age of AGI, on human agency in major technological transitions, and on the generative conditions of conflict between civilisations.</p><a class="wpn-all" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The library <span aria-hidden="true">→</span></a></div>
             <div class="duo trio">
             <a class="quad trio-wa" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Civilisation Design&nbsp;·&nbsp;WIP</p><h2 class="q-t">History Begins Again!</h2><p class="q-s">The End of ‘the End of History’ in the Age of AGI</p><p class="q-d">Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</p><span class="q-go">historybeginsagain.ai <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad trio-wb" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Macrohistory&nbsp;·&nbsp;WIP</p><h2 class="q-t">A Multi-Agent Model of Major Technological Transitions</h2><p class="q-s">Human Agency &amp; the Historical Process</p><p class="q-d">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</p><span class="q-go">technologicaltransitions.agency <span aria-hidden="true">↗</span></span></div></a>
@@ -1080,8 +1089,8 @@
             <button class="screen-arrow" type="button" data-to="11" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
-        <section class="screen screen-duo screen-cdx" aria-labelledby="cdx-h">
-            <h2 class="q-title q-title-wip" id="cdx-h">Civilisational Mechanics, Design &amp; Transition</h2>
+        <section class="screen screen-duo screen-cdx screen-tb" aria-labelledby="cdx-h">
+            <div class="top-band"><h2 class="tb-h" id="cdx-h">Civilisational Mechanics,<br>Design &amp; Transition</h2><p class="tb-d">Three papers on how a civilisation works and could be redesigned: meta-utopian equilibria between many cultures, a decentralised redesign of society’s technical infrastructure, and an ethics that scales from persons to civilisations.</p><a class="wpn-all" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The library <span aria-hidden="true">→</span></a></div>
             <div class="duo trio cdx">
             <a class="quad trio-wa cdx-a" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Civilisation Design</p><h2 class="q-t">The Mechanics of Meta-Utopia?</h2><p class="q-s">Civilisation Design for Desirable Multi-Cultural Equilibria</p><p class="q-d">Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.</p><span class="q-go">mechanicsofmetautopia.ai <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad trio-wb cdx-b" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Civilisation Design</p><h2 class="q-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</h2><p class="q-s">From Fresco’s City-Systems to Hall’s Civium</p><p class="q-d">A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.</p><span class="q-go">infrastructuralgaianism.design <span aria-hidden="true">↗</span></span></div></a>
@@ -1454,7 +1463,7 @@
 
         // Screen three's and the companions' titles fade three seconds after the screen arrives, and comes back while the pointer is in the top of the screen
         document.querySelectorAll('.screen-three, .screen-duo').forEach(function (s3) {
-            const titles = [...s3.querySelectorAll('.q-title')], title = titles[0];
+            const titles = [...s3.querySelectorAll('.q-title')], title = titles[0]; if (!title) return;   // a screen with a top band has no floating title
             let inView = false, fadeT = null;
             const fadeSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => { fadeT = null; titles.forEach(t => t.classList.add('faded')); }, ms); };
             const show = () => { clearTimeout(fadeT); fadeT = null; titles.forEach(t => t.classList.remove('faded')); };
