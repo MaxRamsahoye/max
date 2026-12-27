@@ -203,6 +203,14 @@
         @media (min-aspect-ratio: 1001/1000) { .duo.cax { grid-template-columns: 1fr 1fr clamp(280px, 24vw, 420px); } }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.cax:has(.cax-a:hover) { grid-template-columns: 1.1fr 0.9fr clamp(280px, 24vw, 420px); } .duo.cax:has(.cax-b:hover) { grid-template-columns: 0.9fr 1.1fr clamp(280px, 24vw, 420px); } }
         .screen-cax .q-title, .screen-trip .q-title { display: none; }
+        /* Next-Generation Metacrisis Theory: its title column on the left */
+        .screen-ngt .cax-col { order: -1; }
+        @media (min-aspect-ratio: 1001/1000) {
+            .duo.duo3.ngt { grid-template-columns: clamp(340px, 29vw, 500px) 1fr 1fr; }
+            .screen-ngt .cax-col { padding-left: clamp(88px, 9.7vw, 140px); padding-right: clamp(28px, 2.6vw, 48px);  }
+            .screen-ngt .cax-h { font-size: min(clamp(38px, min(3vw, 5.6vh), 54px), calc((clamp(340px, 29vw, 500px) - clamp(88px, 9.7vw, 140px) - clamp(28px, 2.6vw, 48px)) / 8)); }
+        }
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.duo3.ngt:has(> .quad:nth-child(1):hover) { grid-template-columns: clamp(340px, 29vw, 500px) 1.1fr 0.9fr; } .duo.duo3.ngt:has(> .quad:nth-child(2):hover) { grid-template-columns: clamp(340px, 29vw, 500px) 0.9fr 1.1fr; } }
         /* Paradigm-Formation and Next-Generation Metacrisis Theory: as Critical Accelerationism, two panels and a title column */
         @media (min-aspect-ratio: 1001/1000) { .duo.duo3 { grid-template-columns: 1fr 1fr clamp(280px, 24vw, 420px); } }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.duo3:has(> .quad:nth-child(1):hover) { grid-template-columns: 1.1fr 0.9fr clamp(280px, 24vw, 420px); } .duo.duo3:has(> .quad:nth-child(2):hover) { grid-template-columns: 0.9fr 1.1fr clamp(280px, 24vw, 420px); } }
