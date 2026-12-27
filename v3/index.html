@@ -278,12 +278,18 @@
         .cpl-k { font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
         /* covers */
         .cpl-covers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(8px, 1vw, 14px); min-height: 0; }
-        .cpl-cv { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: clamp(12px, 1.3vw, 20px) clamp(12px, 1.2vw, 18px); border-radius: 2px; background-color: var(--cv); color: var(--ink); outline: none; transition: transform 0.35s cubic-bezier(.2, .7, .2, 1); }
-        .cpl-cv:hover, .cpl-cv:focus-visible { transform: translateY(-4px); }
-        .cpl-t { margin: clamp(8px, 1.3vh, 12px) 0 clamp(6px, 1vh, 8px); font-family: var(--serif); font-size: clamp(16px, min(1.45vw, 2.5vh), 24px); line-height: 1.1; }
-        .cpl-s { font-style: italic; font-size: clamp(12.5px, min(0.98vw, 1.75vh), 15.5px); line-height: 1.35; opacity: 0.85; }
-        .cpl-w { margin-top: auto; padding-top: 10px; font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
-        @media (max-width: 1200px) and (min-aspect-ratio: 1001/1000) { .cpl-covers { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cpl-s { display: none; } }
+        .cpl-cv { container-type: inline-size; position: relative; display: block; min-height: 0; overflow: hidden; background-color: var(--cv); color: var(--ink); outline: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 10px 30px -12px rgba(255, 255, 255, 0.2); transition: transform 0.35s cubic-bezier(.25, .1, .25, 1), box-shadow 0.35s ease; }   /* as the covers on civilisational.papers */
+        body.theme-pure-black .cpl-cv { background-color: var(--cv-d, var(--cv)); }
+        body.theme-pure-white .cpl-cv { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 30px -12px rgba(0, 0, 0, 0.28); }
+        .cpl-cv:hover, .cpl-cv:focus-visible { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 18px 40px -14px rgba(255, 255, 255, 0.27); }
+        body.theme-pure-white .cpl-cv:hover, body.theme-pure-white .cpl-cv:focus-visible { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 18px 40px -14px rgba(0, 0, 0, 0.35); }
+        .cpl-corner { position: absolute; top: 8cqw; right: 9cqw; font-family: var(--caps); font-size: 3cqw; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        .cpl-head { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 9cqw; text-align: left; }
+        .cpl-t { display: block; font-family: var(--sans); font-weight: 700; font-size: 9.6cqw; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+        .cpl-t em { font-style: italic; }
+        .cpl-s { display: block; margin-top: 4cqw; font-family: var(--serif); font-style: italic; font-size: 5.6cqw; line-height: 1.2; text-wrap: balance; }
+        .cpl-s em { font-style: normal; }
+        @media (min-aspect-ratio: 1001/1000) { .cpl-covers[style] { grid-template-columns: repeat(6, var(--cw)); grid-auto-rows: calc(var(--cw) * 4 / 3); justify-content: center; align-content: center; } }   /* six covers to a row at the library's 3:4, as large as the space allows */
         /* spines */
         .cpl-spines { display: none; min-height: 0; }
         .view-spines .cpl-covers { display: none; } .view-spines .cpl-spines { display: flex; }
@@ -292,25 +298,24 @@
         .cpl-n { position: absolute; top: 22px; left: 0; width: var(--spw); text-align: center; font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.75; transition: opacity 0.3s ease; }
         .cpl-st { position: absolute; bottom: 26px; left: 0; width: var(--spw); writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: var(--serif); font-size: clamp(14px, min(1.2vw, 2.1vh), 18px); line-height: var(--spw); transition: opacity 0.3s ease; }
         .cpl-sp.is-open .cpl-n, .cpl-sp.is-open .cpl-st { opacity: 0; }
-        .cpl-open { position: absolute; inset: 0; width: var(--openw, 360px); display: flex; flex-direction: column; padding: clamp(28px, 5vh, 56px) clamp(22px, 2.4vw, 40px); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+        .cpl-open { position: absolute; inset: 0; width: var(--openw, 360px); display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vh, 56px) clamp(22px, 2.4vw, 40px); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
         .cpl-sp.is-open .cpl-open { opacity: 1; transition-delay: 0.2s; }
         .cpl-ot { margin: clamp(10px, 1.8vh, 16px) 0 clamp(8px, 1.4vh, 12px); font-family: var(--serif); font-size: clamp(24px, min(2.4vw, 4.2vh), 40px); line-height: 1.05; }
         .cpl-os { font-style: italic; font-size: clamp(15px, min(1.3vw, 2.3vh), 20px); line-height: 1.35; }
         .cpl-od { margin-top: clamp(14px, 2.4vh, 22px); font-size: clamp(14px, min(1.12vw, 2vh), 17px); line-height: 1.5; opacity: 0.92; }
         .cpl-ot { max-width: 15em; } .cpl-os, .cpl-od { max-width: 34em; }
-        .cpl-go { margin-top: auto; align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+        .cpl-go { margin-top: clamp(24px, 4.4vh, 44px); align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid currentColor; font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
         @media (min-width: 1280px) and (min-aspect-ratio: 1001/1000) {   /* wide screens: the shelf beside a title column */
             .view-spines .cpl { grid-template-rows: none; grid-template-columns: clamp(260px, 21vw, 400px) minmax(0, 1fr); padding-top: 0; padding-bottom: 0; padding-right: 0; gap: 0; }
             .view-spines .cpl-top { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(120px, 18vh, 180px) clamp(28px, 2.6vw, 40px) clamp(56px, 8vh, 84px) 0; }
-            .view-spines .cpl-kick { display: block; }
-            .view-spines .cpl-h { white-space: normal; font-size: clamp(38px, min(3vw, 5.6vh), 54px); line-height: 1; }
+                        .view-spines .cpl-h { white-space: normal; font-size: clamp(38px, min(3vw, 5.6vh), 54px); line-height: 1; }
             .view-spines .cpl-intro { margin-top: clamp(16px, 2.6vh, 24px); }
             .view-spines .cpl-tools { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 22px; }
         }
         @media (max-aspect-ratio: 1/1) {   /* phones: the covers only, two to a row */
             .screen-cpl { height: auto; } .cpl { padding: 96px 20px 64px 64px; } .cpl-top { display: block; } .cpl-h { white-space: normal; } .cpl-intro { margin-top: 12px; }
             .cpl-toggle { display: none; } .cpl-tools { margin-top: 16px; }
-            .view-spines .cpl-covers, .cpl-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } .view-spines .cpl-spines { display: none; } .cpl-cv { min-height: 190px; }
+            .view-spines .cpl-covers, .cpl-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } .view-spines .cpl-spines { display: none; } .cpl-cv { min-height: 0; aspect-ratio: 3 / 4; }
         }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
@@ -938,7 +943,6 @@
             <div class="cpl-toggle" role="group" aria-label="View the papers as"><button type="button" data-view="covers" aria-pressed="true" aria-label="Covers" title="Covers"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5"/><rect x="9" y="1.5" width="5.5" height="5.5"/><rect x="1.5" y="9" width="5.5" height="5.5"/><rect x="9" y="9" width="5.5" height="5.5"/></svg></button><button type="button" data-view="spines" aria-pressed="false" aria-label="Spines" title="Spines"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="2.4" height="13"/><rect x="5.4" y="1.5" width="2.4" height="13"/><rect x="9.3" y="1.5" width="2.4" height="13"/><rect x="13.2" y="1.5" width="1.6" height="13"/></svg></button></div>
             <div class="cpl">
                 <div class="cpl-top">
-                    <p class="cpl-kick">Twelve papers</p>
                     <h2 class="cpl-h" id="cpl-h">The Civilisational Papers</h2>
                     <p class="cpl-intro">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory and civilisational mechanics &amp; civilisation design and transition.</p>
                     <div class="cpl-tools">
@@ -946,18 +950,18 @@
                     </div>
                 </div>
                 <div class="cpl-covers">
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--i: 0; --cv: #0a2d1b; --ink: #8dd9aa"><span class="cpl-k">Metatheory</span><span class="cpl-t">The Civilisation Research Paradigm</span><span class="cpl-s">From Mechanics to Design to Transition</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener" style="--i: 1; --cv: #e8b10e; --ink: #1a1400"><span class="cpl-k">Metatheory</span><span class="cpl-t">Multi-Scale Ethics</span><span class="cpl-s">The Cultural Evolution of Major Ethical Theories</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener" style="--i: 2; --cv: #1d1135; --ink: #c4b5fd"><span class="cpl-k">Metatheory</span><span class="cpl-t">The Complex Emergence Model</span><span class="cpl-s">Decomposing the Generative Dynamics of Existential Risk</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener" style="--i: 3; --cv: #a50e2d; --ink: #fbf1ea"><span class="cpl-k">Metacrisis</span><span class="cpl-t">The Metacrisis</span><span class="cpl-s">as Problem Complex, Generative Dynamics and Attractor States</span></a>
-                <a class="cpl-cv" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener" style="--i: 4; --cv: #d9352b; --ink: #fff3ea"><span class="cpl-k">Metacrisis</span><span class="cpl-t">Still <em>In Search of the Third Attractor?</em></span><span class="cpl-s">Human Capability Control &amp; Value Alignment</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener" style="--i: 5; --cv: #03130a; --ink: #7df59a"><span class="cpl-k">Metacrisis</span><span class="cpl-t">The Capital-AI</span><span class="cpl-s">Capitalism as an Unaligned Artificial Superintelligence</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener" style="--i: 6; --cv: #000000; --ink: #d9352b"><span class="cpl-k">Macrohistory</span><span class="cpl-t">The Capitalist Self-Destruction Hypothesis</span><span class="cpl-s">Existential AI Risk as Generated by Capitalist World-System Dynamics</span><span class="cpl-w">Work in progress</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener" style="--i: 7; --cv: #0d1330; --ink: #8ab4f8"><span class="cpl-k">Macrohistory</span><span class="cpl-t">A Multi-Agent Model of Major Technological Transitions</span><span class="cpl-s">Human Agency &amp; the Historical Process</span><span class="cpl-w">Work in progress</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener" style="--i: 8; --cv: #1d2a3a; --ink: #f2c14e"><span class="cpl-k">Macrohistory</span><span class="cpl-t">Fundamental Conflict Theory</span><span class="cpl-s">Generative Conditions of Multi-Polar Dynamics</span><span class="cpl-w">Work in progress</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener" style="--i: 9; --cv: #0e5a5a; --ink: #e9f6f1"><span class="cpl-k">Civilisation Design</span><span class="cpl-t">History Begins Again!</span><span class="cpl-s">The End of ‘the End of History’ in the Age of AGI</span><span class="cpl-w">Work in progress</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener" style="--i: 10; --cv: #ee8058; --ink: #000000"><span class="cpl-k">Civilisation Design</span><span class="cpl-t">The Mechanics of Meta-Utopia?</span><span class="cpl-s">Civilisation Design for Desirable Multi-Cultural Equilibria</span></a>
-                <a class="cpl-cv" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener" style="--i: 11; --cv: #15803d; --ink: #ffffff"><span class="cpl-k">Civilisation Design</span><span class="cpl-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</span><span class="cpl-s">From Fresco’s City-Systems to Hall’s Civium</span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--i: 0; --cv: #0a2d1b; --ink: #8dd9aa"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Civilisation Research Paradigm</span><span class="cpl-s">From Mechanics to Design to Transition</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener" style="--i: 1; --cv: #e8b10e; --ink: #1a1400"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">Multi-Scale Ethics</span><span class="cpl-s">The Cultural Evolution of Major Ethical Theories</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener" style="--i: 2; --cv: #1d1135; --ink: #c4b5fd"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Complex Emergence Model</span><span class="cpl-s">Decomposing the Generative Dynamics of Existential Risk</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener" style="--i: 3; --cv: #a50e2d; --ink: #fbf1ea"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Metacrisis</span><span class="cpl-s">as Problem Complex, Generative Dynamics and Attractor States</span></span></a>
+                <a class="cpl-cv" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener" style="--i: 4; --cv: #d9352b; --ink: #fff3ea"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">Still <em>In Search of the Third Attractor?</em></span><span class="cpl-s">Human Capability Control &amp; Value Alignment</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener" style="--i: 5; --cv: #03130a; --ink: #7df59a"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Capital-AI</span><span class="cpl-s">Capitalism as an Unaligned Artificial Superintelligence</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener" style="--i: 6; --cv: #000000; --ink: #d9352b; --cv-d: #262626"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Capitalist Self-Destruction Hypothesis</span><span class="cpl-s">Existential AI Risk as Generated by Capitalist World-System Dynamics</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener" style="--i: 7; --cv: #0d1330; --ink: #8ab4f8"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">A Multi-Agent Model of Major Technological Transitions</span><span class="cpl-s">Human Agency &amp; the Historical Process</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener" style="--i: 8; --cv: #1d2a3a; --ink: #f2c14e"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">Fundamental Conflict Theory</span><span class="cpl-s">Generative Conditions of Multi-Polar Dynamics</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener" style="--i: 9; --cv: #0e5a5a; --ink: #e9f6f1"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">History Begins Again!</span><span class="cpl-s">The End of ‘the End of History’ in the Age of AGI</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener" style="--i: 10; --cv: #ee8058; --ink: #000000"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">The Mechanics of Meta-Utopia?</span><span class="cpl-s">Civilisation Design for Desirable Multi-Cultural Equilibria</span></span></a>
+                <a class="cpl-cv" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener" style="--i: 11; --cv: #15803d; --ink: #ffffff"><span class="cpl-corner">Civilisational</span><span class="cpl-head"><span class="cpl-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</span><span class="cpl-s">From Fresco’s City-Systems to Hall’s Civium</span></span></a>
                 </div>
                 <div class="cpl-spines">
                 <a class="cpl-sp is-open" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--i: 0; --cv: #0a2d1b; --ink: #8dd9aa"><span class="cpl-n">01</span><span class="cpl-st">The Civilisation Research Paradigm</span><span class="cpl-open"><span class="cpl-k">01 · Metatheory</span><span class="cpl-ot">The Civilisation Research Paradigm</span><span class="cpl-os">From Mechanics to Design to Transition</span><span class="cpl-od">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</span><span class="cpl-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></span></a>
@@ -1397,9 +1401,9 @@
                 if (v === want) return; want = v;   // the last click wins, even mid-swap
                 btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
                 try { localStorage.setItem('cpl-view', v); } catch (e) {}
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(v); fit(); return; }
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(v); fit(); fitCovers(); return; }
                 clearTimeout(swapT); cpl.classList.add('is-swapping');
-                swapT = setTimeout(() => { apply(want); fit(); requestAnimationFrame(() => cpl.classList.remove('is-swapping')); }, 200);
+                swapT = setTimeout(() => { apply(want); fit(); fitCovers(); requestAnimationFrame(() => cpl.classList.remove('is-swapping')); }, 200);
             };
             btns.forEach(b => b.addEventListener('click', () => set(b.dataset.view)));
             const sp = [...sec.querySelectorAll('.cpl-sp')];
@@ -1407,8 +1411,17 @@
             sp.forEach(a => { a.addEventListener('mouseenter', () => open(a)); a.addEventListener('focus', () => open(a)); });
             const shelf = sec.querySelector('.cpl-spines');   // the open panel's text is laid out at its final width, so it does not reflow as the spine opens
             const fit = () => { const closed = sp.find(x => !x.classList.contains('is-open')); if (!shelf.clientWidth || !closed) return; sec.style.setProperty('--openw', Math.round(shelf.clientWidth - (sp.length - 1) * closed.getBoundingClientRect().width) + 'px'); };
-            window.addEventListener('resize', fit); requestAnimationFrame(fit);
-            try { const v = localStorage.getItem('cpl-view'); if (v === 'spines' || v === 'covers') { apply(v); requestAnimationFrame(fit); } } catch (e) {}
+            const grid = sec.querySelector('.cpl-covers');
+            const fitCovers = () => {   // the covers keep their 3:4 shape: as wide as six fit across, or as two rows fit down, whichever is smaller
+                grid.style.removeProperty('--cw'); grid.removeAttribute('style');
+                if (matchMedia('(max-aspect-ratio: 1/1)').matches || !grid.clientWidth) return;
+                const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+                const w = Math.floor(Math.min((grid.clientWidth - 5 * gap) / 6, (grid.clientHeight - gap) / 2 * 0.75));
+                grid.style.setProperty('--cw', w + 'px');
+            };
+            const fitAll = () => { fit(); fitCovers(); };
+            window.addEventListener('resize', fitAll); requestAnimationFrame(fitAll); document.fonts && document.fonts.ready.then(fitAll);
+            try { const v = localStorage.getItem('cpl-view'); if (v === 'spines' || v === 'covers') { apply(v); requestAnimationFrame(fitAll); } } catch (e) {}
         })();
 
         // Screen six: centre both halves vertically as one block, their tops kept level
