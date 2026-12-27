@@ -376,13 +376,13 @@
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
         /* mirrored: the diagram on the left with each sphere's list under its own ring; the title and sentence right-aligned on the right, the definition beneath them */
-        .pos2 { --vw: min(46vw, 640px, (100vh - 530px) * 1.62); display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); grid-template-areas: "venn head" "lists def"; column-gap: clamp(40px, 5vw, 96px); row-gap: clamp(24px, 4vh, 56px); align-items: end; }
+        .pos2 { --vw: min(46vw, 640px, (100vh - 530px) * 1.62); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--vw) minmax(0, 1fr); grid-template-areas: "venn head" "lists def"; column-gap: clamp(72px, 8vw, 160px); row-gap: clamp(24px, 4vh, 56px); align-items: end; }
         .pos2-head { grid-area: head; text-align: right; } .pos2-head .band-name { margin-bottom: clamp(14px, 2.4vh, 28px); } .pos2-head .band-h { margin-left: auto; max-width: 17em; }
         .pos2 .pos-venn { grid-area: venn; width: var(--vw); }
         .pos2-lists { grid-area: lists; margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 24px; align-self: start; }
         .pos2-lists .pos-d + .pos-d { text-align: right; }   /* each list under its own ring: PARA from the left ring's outer edge, META to the right ring's */
         .pos2 .pos-def { grid-area: def; align-self: start; order: 0; max-width: 40em; }
-        @media (max-width: 900px) { .pos2 { --vw: 100%; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "venn" "lists" "def"; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
+        @media (max-width: 900px) { .pos2 { --vw: 100%; width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "venn" "lists" "def"; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
         @media (max-width: 760px) { .pos2 .pos-venn { display: none; } .pos2-lists { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .pos2-lists .pos-d + .pos-d { text-align: left; } }
         /* screen two: a single ring with its orbiting dot to the right of the opening sentence */
         .about-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 96px); }
