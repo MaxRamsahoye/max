@@ -376,6 +376,23 @@
         .pos-grid .pos-f li + li { margin-top: clamp(4px, 0.9vh, 10px); }
         .pos-grid .pos-def { grid-area: auto; max-width: none; order: -1; }   /* the definition first, then the two lists */
         .pos-grid .pd-d { font-size: clamp(17px, min(1.35vw, 2.3vh), 21px); }
+        /* Positioning II: the Cybernetic Economics lineage – the title, the tradition and a timeline of its thinkers on the left; the selected thinker on the right */
+        .screen-lin { z-index: 2; display: flex; flex-direction: column; overflow: clip; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }
+        #lin-h em { transition: color 1.4s ease 1.1s; } .in #lin-h em { color: #ea580c; }
+        .lin-d { margin: clamp(18px, 3vh, 34px) 0 0; font-size: clamp(17px, min(1.35vw, 2.4vh), 21px); line-height: 1.5; text-wrap: pretty; }
+        .lin-line { position: relative; margin-top: clamp(40px, 7vh, 88px); }
+        .lin-track { position: absolute; left: 10%; right: 10%; top: 6px; height: 1px; background-color: color-mix(in srgb, var(--text-main) 45%, transparent); }
+        .lin-run { position: absolute; top: -4px; left: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background-color: var(--text-main); animation: lin-run 14s ease-in-out infinite alternate; }   /* a dot travelling the line, as the rings' dots travel theirs */
+        @keyframes lin-run { from { left: 0; } to { left: 100%; } }
+        @media (prefers-reduced-motion: reduce) { .lin-run { animation: none; } }
+        .lin-nodes { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+        .ln { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 0 4px; border: none; background: none; color: var(--text-main); text-align: center; font: inherit; outline: none; }
+        .ln-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--text-main); background-color: var(--bg-color); transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease; }
+        .ln-y { margin-top: 6px; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.12em; color: #ea580c; }
+        .ln-n { font-family: var(--sans); font-size: clamp(14px, min(1.05vw, 1.85vh), 17px); line-height: 1.3; transition: color 0.3s ease; }
+        .ln.on .ln-dot, .ln:focus-visible .ln-dot { background-color: #ea580c; border-color: #ea580c; transform: scale(1.15); }
+        .ln.on .ln-n, .ln:focus-visible .ln-n { color: #ea580c; }
+        @media (max-width: 760px) { .lin-nodes { grid-template-columns: minmax(0, 1fr); row-gap: 18px; } .lin-track { display: none; } .ln { flex-direction: row; justify-content: flex-start; text-align: left; } .ln-y { margin: 0; min-width: 7em; } }
         /* Positioning: a definition panel for each sphere on the left; the title, sentence, diagram and the two lists on the right */
         .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; --gap: clamp(56px, 6vw, 130px); column-gap: var(--gap); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
@@ -645,11 +662,12 @@
             <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
             <li><a href="#about" data-screen="1"><b>02</b><span class="mt">About</span></a></li>
             <li><a href="#positioning" data-screen="2"><b>03</b><span class="mt">Positioning</span></a></li>
-            <li><a href="#research-projects" data-screen="3"><b>04</b><span class="mt">Research Projects</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="4"><b>05</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#companions" data-screen="5"><b>06</b><span class="mt">Companion Projects</span></a></li>
-            <li><a href="#more" data-screen="6"><b>07</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="7"><b>08</b><span class="mt">Contact</span></a></li>
+            <li><a href="#lineage" data-screen="3"><b>04</b><span class="mt">Positioning II</span></a></li>
+            <li><a href="#research-projects" data-screen="4"><b>05</b><span class="mt">Research Projects</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="5"><b>06</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#companions" data-screen="6"><b>07</b><span class="mt">Companion Projects</span></a></li>
+            <li><a href="#more" data-screen="7"><b>08</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="8"><b>09</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -697,6 +715,22 @@
             <button class="screen-arrow" type="button" data-to="3" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-lin" aria-labelledby="lin-h">
+            <div class="band band-main band-lin">
+                <div class="wrap">
+                    <div class="pos2 lin2">
+                        <div class="pos2-l"><div class="pos-def lin-def reveal" style="--i: 3" aria-live="polite"><p class="pd-k">Lineage · <span>Cybernetic Economics</span></p><h3 class="pd-t"></h3><p class="pd-d"></p><a class="pd-go" href="#" target="_blank" rel="noopener">Read on the map <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="pos2-r">
+                            <div class="pos2-head"><p class="band-name reveal" style="--i: 0">Positioning II</p><h2 class="band-h reveal" id="lin-h" style="--i: 1">The <em>Cybernetic Economics</em> Lineage</h2></div>
+                            <p class="lin-d reveal" style="--i: 2"><em>Cybernetic economics</em> is the tradition of organising economies through feedback, information and control rather than through prices and markets alone. It treats the economy as a system to be steered: measuring resources and needs in real time, and adjusting production and distribution as conditions change.</p>
+                            <div class="lin-line reveal" style="--i: 2"><div class="lin-track" aria-hidden="true"><i class="lin-run"></i></div><ol class="lin-nodes"><li><button type="button" class="ln" data-t="Buckminster Fuller" data-href="https://maxramsahoye.github.io/civilisationtheory.map/#buckminster-fuller" data-def="&lt;em&gt;Richard Buckminster Fuller&lt;/em&gt; (1895–1983) was an American architect, inventor and systems theorist, known for the geodesic dome and for a design science aimed at making “the world work for 100% of humanity”. In &lt;em&gt;Operating Manual for Spaceship Earth&lt;/em&gt; (1969) he described the planet as a single system to be managed wisely, and his idea of “ephemeralisation” – doing ever more with ever less – anticipated post-scarcity thought."><i class="ln-dot" aria-hidden="true"></i><span class="ln-y">1969</span><span class="ln-n">Buckminster Fuller</span></button></li><li><button type="button" class="ln" data-t="Stafford Beer" data-href="https://maxramsahoye.github.io/civilisationtheory.map/#stafford-beer" data-def="&lt;em&gt;Stafford Beer&lt;/em&gt; (1926–2002) was a British theorist and consultant who founded management cybernetics. His viable system model, set out in &lt;em&gt;Brain of the Firm&lt;/em&gt; (1972), describes the structure any organisation needs to remain viable in a changing environment. He applied it to a national economy in Chile’s Project Cybersyn (1971–73)."><i class="ln-dot" aria-hidden="true"></i><span class="ln-y">1971</span><span class="ln-n">Stafford Beer</span></button></li><li><button type="button" class="ln" data-t="Jacque Fresco" data-href="https://maxramsahoye.github.io/civilisationtheory.map/#jacque-fresco" data-def="&lt;em&gt;Jacque Fresco&lt;/em&gt; (1916–2017) was an American industrial designer, futurist and social engineer. Over a long career he developed the idea of a resource-based economy – a society that would manage the Earth’s resources directly through science and technology, without money – and designed the cities, machines and dwellings it would use. With Roxanne Meadows he founded The Venus Project."><i class="ln-dot" aria-hidden="true"></i><span class="ln-y">1985</span><span class="ln-n">Jacque Fresco</span></button></li><li><button type="button" class="ln" data-t="Peter Joseph" data-href="https://maxramsahoye.github.io/civilisationtheory.map/#peter-joseph" data-def="&lt;em&gt;Peter Joseph&lt;/em&gt; (born 1979) is an American filmmaker, writer and activist, best known for the &lt;em&gt;Zeitgeist&lt;/em&gt; film series (2007–2011) and as founder of the Zeitgeist Movement in 2008. His work argues that social problems are structural consequences of the market economy, and proposes in its place a natural law resource based economy and the post-monetary model he calls Integral. His books include &lt;em&gt;The New Human Rights Movement&lt;/em&gt; (2017)."><i class="ln-dot" aria-hidden="true"></i><span class="ln-y">2014 · 17 · 25</span><span class="ln-n">Peter Joseph</span></button></li><li><button type="button" class="ln" data-t="Daniel Schmachtenberger" data-href="https://maxramsahoye.github.io/civilisationtheory.map/#daniel-schmachtenberger" data-def="&lt;em&gt;Daniel Schmachtenberger&lt;/em&gt; is an interdisciplinary theorist on civilisational risk and design, known for his analysis of the metacrisis, its underlying generator functions and three attractors. He is the co-founder and director of The Civilization Research Institute and its (former) publication The Consilience Project."><i class="ln-dot" aria-hidden="true"></i><span class="ln-y">2017 · 21</span><span class="ln-n">Daniel Schmachtenberger</span></button></li></ol></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+
         <section class="screen screen-three" aria-labelledby="mediums-h">
             <h2 class="q-title" id="mediums-h">Major Research Projects</h2>
             <div class="quads">
@@ -705,7 +739,7 @@
             <a class="quad q1" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Blog</p><h2 class="q-t">Global Maxima</h2><p class="q-s q-one-line-s" style="--ks: 4.69">Para-academic blog on civilisation, AI and the metacrisis.</p><p class="q-d q-two" style="--k: 3.73"><span>A platform for my writings at the frontier of civilisation research,</span> <br><span>AI macrostrategy and metacrisis theory.</span></p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad q4" href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Companion II</p><h2 class="q-t">The Metacrisis Defined</h2><p class="q-s q-one-line-s" style="--ks: 5.29">A central reference for definitions of the metacrisis.</p><p class="q-d q-two" style="--k: 3.62"><span>Definitions of the metacrisis from the theorists who have employed</span> <br><span>the concept – classified into structuralist, culturalist and holistic.</span></p><span class="q-go">themetacrisis.defined <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="4" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -773,7 +807,7 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="5" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo" aria-labelledby="companions-h">
@@ -782,7 +816,7 @@
             <a class="quad duo-a" href="https://cybersynergetic.com" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Literature Map</p><h2 class="q-t">Cybersynergetic</h2><p class="q-s" style="--k: 3.65">A literature map of the civilisational superintelligence alignment problem.</p><p class="q-d">A central archive of the discourse on AI alignment extended to states, corporations and civilisation as a whole.</p><span class="q-go">cybersynergetic.com <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad duo-b" href="https://maxramsahoye1.wixstudio.com/molochian" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Timeline</p><h2 class="q-t">Molochian</h2><p class="q-s" style="--k: 6.2">The (in)human history of a memetic entity.</p><p class="q-d">A timeline of Moloch – the personification of the multipolar trap, by which competition sacrifices every value that does not contribute to winning.</p><span class="q-go">maxramsahoye1.wixstudio.com/molochian <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
@@ -810,7 +844,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1070,7 +1104,7 @@
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positioning', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'conceptual-engineering', 'companions', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
@@ -1104,12 +1138,12 @@
                 void menu.offsetWidth;
                 requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('no-anim')));
             }
-            document.body.classList.toggle('on-pos', at === 2);
-            document.body.classList.toggle('on-s3', at === 3);
-            document.body.classList.toggle('on-s4', at === 4);
-            document.body.classList.toggle('on-s5', at === 5);
-            document.body.classList.toggle('on-s6', at === 6);
-            document.body.classList.toggle('on-s7', at === 7);
+            document.body.classList.toggle('on-pos', at === 2 || at === 3);
+            document.body.classList.toggle('on-s3', at === 4);
+            document.body.classList.toggle('on-s4', at === 5);
+            document.body.classList.toggle('on-s5', at === 6);
+            document.body.classList.toggle('on-s6', at === 7);
+            document.body.classList.toggle('on-s7', at === 8);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
@@ -1277,6 +1311,29 @@
                 requestAnimationFrame(step);
             };
             requestAnimationFrame(step);
+        })();
+
+        // Positioning II: the lineage plays through its thinkers on its own; pointing at one (or tabbing to it) shows it and holds
+        (function () {
+            const sec = document.querySelector('.screen-lin'); if (!sec) return;
+            const nodes = [...sec.querySelectorAll('.ln')], panel = sec.querySelector('.lin-def');
+            const t = panel.querySelector('.pd-t'), d = panel.querySelector('.pd-d'), go = panel.querySelector('.pd-go');
+            let current = null, manual = false, resume, inView = false;
+            const fill = (a) => { t.textContent = a.dataset.t; d.innerHTML = a.dataset.def; go.href = a.dataset.href; };
+            const show = (a, now) => {
+                if (a === current) return;
+                if (current) current.classList.remove('on');
+                current = a; a.classList.add('on');
+                if (now) { fill(a); return; }
+                panel.classList.add('swap'); setTimeout(() => { fill(a); panel.classList.remove('swap'); }, 250);
+            };
+            const size = () => { const keep = current; let h = 0; panel.style.minHeight = ''; nodes.forEach(a => { fill(a); h = Math.max(h, panel.offsetHeight); }); if (keep) fill(keep); panel.style.minHeight = h + 'px'; };
+            show(nodes[0], true); size(); window.addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
+            const hold = () => { manual = true; clearTimeout(resume); }, handBack = () => { clearTimeout(resume); resume = setTimeout(() => { manual = false; }, 3000); };
+            nodes.forEach(a => { a.addEventListener('pointerenter', () => { hold(); show(a); }); a.addEventListener('focus', () => { hold(); show(a); }); a.addEventListener('click', () => { hold(); show(a); }); });
+            [sec.querySelector('.lin-nodes'), panel].forEach(el => { el.addEventListener('pointerenter', hold); el.addEventListener('pointerleave', handBack); el.addEventListener('focusout', handBack); });
+            new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.5; }, { threshold: [0, 0.5, 1] }).observe(sec);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (inView && !manual) show(nodes[(nodes.indexOf(current) + 1) % nodes.length]); }, 6000);
         })();
 
         // Positioning, like screen four, scales down just enough to stay on one screen where the window is short (phones scroll instead)

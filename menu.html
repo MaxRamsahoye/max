@@ -90,13 +90,14 @@
                     <li><a href="./"><b>01</b><span class="t">Landing</span><span class="ar" aria-hidden="true">→</span></a></li>
                     <li><a href="./#about"><b>02</b><span class="t">About</span><span class="ar" aria-hidden="true">→</span></a></li>
                     <li><a href="./#positioning"><b>03</b><span class="t">Positioning</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#research-projects"><b>04</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#conceptual-engineering"><b>05</b><span class="t">Conceptual Engineering</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#companions"><b>06</b><span class="t">Companion Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#more"><b>07</b><span class="t">More</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#contact"><b>08</b><span class="t">Contact</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#lineage"><b>04</b><span class="t">Positioning II</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#research-projects"><b>05</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#conceptual-engineering"><b>06</b><span class="t">Conceptual Engineering</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#companions"><b>07</b><span class="t">Companion Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#more"><b>08</b><span class="t">More</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#contact"><b>09</b><span class="t">Contact</span><span class="ar" aria-hidden="true">→</span></a></li>
                     <li class="sep" aria-hidden="true"></li>
-                    <li><a href="all-writings.html" data-keep-theme><b>09</b><span class="t">All Writings</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="all-writings.html" data-keep-theme><b>10</b><span class="t">All Writings</span><span class="ar" aria-hidden="true">→</span></a></li>
                 </ol>
             </nav>
         </div>
@@ -121,8 +122,8 @@
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             if (e.key === 't' || e.key === 'T') flipTheme();
             if (e.key === 'Escape') leave('./');
-            const n = parseInt(e.key, 10);   // 1 to 9 go straight to that entry
-            if (n >= 1 && n <= 9) { const a = document.querySelectorAll('.pm a')[n - 1]; if (a) leave(a.href, a); }
+            const n = parseInt(e.key, 10);   // 1 to 9, and 0 for the tenth, go straight to that entry
+            if (e.key === '0' || (n >= 1 && n <= 9)) { const a = document.querySelectorAll('.pm a')[e.key === '0' ? 9 : n - 1]; if (a) leave(a.href, a); }
         });
 
         // Arrival and leaving: fade in, and fade out before going on; All Writings keeps the theme
