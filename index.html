@@ -871,6 +871,7 @@
         .site-menu.peek .menu-items li { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
         /* Menu, top left: the screens in a row on screen one, folded into a hamburger further down (and on phones) */
         .site-menu { position: fixed; z-index: 6; top: 26px; left: 26px; font-family: var(--caps); transition: opacity 0.8s ease; }
+        .site-menu .menu-items { display: none !important; }   /* no dropdown: the hamburger opens the menu page */
         .site-menu { pointer-events: none; } .site-menu > * { pointer-events: auto; }   /* the closed menu's box no longer swallows clicks on what lies under it */
         .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--text-main); }
         .menu-btn span { display: block; height: 1.5px; background-color: currentColor; transition: transform 0.3s ease, opacity 0.3s ease; }
@@ -940,7 +941,7 @@
         </a>
     </div>
     <nav class="site-menu row" aria-label="Screens">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-items" aria-label="Menu" title="Menu (m)"><span></span><span></span><span></span></button>
+        <button class="menu-btn" type="button" aria-controls="menu-items" aria-label="Menu (or press m)" title="Menu (m)"><span></span><span></span><span></span></button>
         <ol class="menu-items" id="menu-items">
             <li><a href="menu.html" class="mi-page"><b>00</b><span class="mt">Menu</span></a></li>
             <li><a href="./" data-screen="0"><b>01</b><span class="mt">Landing</span></a></li>
@@ -1675,7 +1676,8 @@
             setAddress(at);
             menuLinks.forEach(a => a.setAttribute('aria-current', +a.dataset.screen === at && (!a.dataset.pos || a.dataset.pos === posSel) ? 'true' : 'false'));
         };
-        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); if (onScreenOne()) { menu.classList.contains('open') ? closeS1() : openS1(); return; } setMenu(!menu.classList.contains('open')); });
+        const openMenuPage = () => menu.querySelector('a.mi-page').click();   // the hamburger opens the menu page, by way of its fade
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); openMenuPage(); });
         // On screen one, once the row has folded away, the hamburger opens it again: its lines turn into a > and the items slide back out
         const peekable = () => false;   // screen one now opens the same vertical list, without its box
         const onScreenOne = () => menuSettled && screenAt() === 0;
@@ -1712,7 +1714,7 @@
         }
         let s1CloseT;
         // on screen one the menu opens with its lines folded into a v, and closes by way of a ^
-        function openS1() { clearTimeout(s1CloseT); menuBtn.classList.remove('chev-u'); setMenu(true); menuBtn.classList.add('chev-d'); }
+        function openS1() { }   // no dropdown: the hamburger goes to the menu page instead
         function closeS1() { clearTimeout(s1CloseT); if (!menu.classList.contains('open')) return; menuBtn.classList.remove('chev-d'); menuBtn.classList.add('chev-u'); setMenu(false); s1CloseT = setTimeout(() => menuBtn.classList.remove('chev-u'), 380); }
         menuBtn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && onScreenOne()) openS1(); });
         menu.addEventListener('pointerenter', () => { if (menu.classList.contains('open')) clearTimeout(s1CloseT); });
@@ -1729,7 +1731,7 @@
         document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setMenu(false); });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') setMenu(false);
-            if (e.key === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, [contenteditable]')) { if (!menu.classList.contains('row')) setMenu(!menu.classList.contains('open')); }
+            if (e.key === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, [contenteditable]')) openMenuPage();
         });
         window.addEventListener('scroll', syncMenu, { passive: true });
         window.addEventListener('resize', syncMenu);
