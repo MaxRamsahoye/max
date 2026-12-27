@@ -6,7 +6,11 @@
     <title>Max Ramsahoye</title>
     <meta name="description" content="Max Ramsahoye: Civilisation Theory.">
     <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 fill=%22%23ffffff%22>M</text></svg>">
-    <script>document.documentElement.classList.add('anim');</script>
+    <script>
+        document.documentElement.classList.add('anim');
+        // Coming back from the site's own pages (the menu, All Writings): no loading screen, the page simply fades in
+        try { const t = +sessionStorage.getItem('internal-nav'); sessionStorage.removeItem('internal-nav'); if (t && Date.now() - t < 30 * 60 * 1000) document.documentElement.classList.add('from-inside'); } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
@@ -350,8 +354,7 @@
         /* screen two: a single ring with its orbiting dot to the right of the opening sentence */
         .about-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 96px); }
         .solo { position: relative; flex: none; width: clamp(110px, min(11vw, 17vh), 190px); aspect-ratio: 1; margin-right: clamp(0px, 3vw, 60px); }
-        .solo-orbit { position: absolute; inset: 0; animation: orbit 24s linear infinite; will-change: transform; }
-        @media (prefers-reduced-motion: reduce) { .solo-orbit { animation: none; } }
+        .solo-orbit { position: absolute; inset: 0; will-change: transform; }   /* turned by the script, at the Positioning rings' pace */
         @media (max-width: 760px) { .solo { display: none; } }
         .in #about-h em { color: #ea580c; }
         @media (prefers-reduced-motion: reduce) { .fields article > * { transition: none; } }
@@ -474,6 +477,8 @@
         /* Loading screen, as on v.1: four dominoes, the middle two tipping apart */
         #loader { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: center; background-color: var(--bg-color); transition: opacity 0.8s ease, visibility 0.8s ease; }
         #loader.gone { opacity: 0; visibility: hidden; }
+        html.from-inside #loader { display: none; }
+        body { transition: opacity 0.45s ease; } body.page-leaving { opacity: 0; }   /* leaving for the menu or All Writings fades the page out first */
         .domino-wrapper { position: relative; width: 60px; height: 50px; transform: scale(1.5); }
         .domino { position: absolute; bottom: 0; width: 10px; height: 50px; border-radius: 2px; background-color: var(--accent-color); transform-origin: bottom center; }
         .d1 { left: 0; } .d2 { left: 20px; animation: fallLeft 0.5s 0.4s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d3 { left: 30px; animation: fallRight 0.5s 0.6s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d4 { left: 50px; }
@@ -1176,8 +1181,38 @@
             setTimeout(arriveS1, introMs);
             setTimeout(() => loader.remove(), 800);
         }
+        if (document.documentElement.classList.contains('from-inside')) setTimeout(removeLoader, 60);
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
         setTimeout(removeLoader, 4000);
+
+        // The site's own pages open with a fade: this page fades out, and the way back skips the loading screen
+        document.querySelectorAll('a[href$="menu.html"], a[href$="all-writings.html"]').forEach(a => a.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            const href = a.href;
+            try { sessionStorage.setItem('internal-nav', Date.now()); } catch (err) {}
+            document.body.classList.add('page-leaving');
+            setTimeout(() => { location.href = href; }, 450);
+        }));
+        window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('page-leaving'); });
+
+        // Screen two's ring: the Positioning rings' pace (a lap in 24 seconds), two and a half times as fast while pointed at
+        (function () {
+            const solo = document.querySelector('.solo'); if (!solo) return;
+            const orbit = solo.querySelector('.solo-orbit'), still = matchMedia('(prefers-reduced-motion: reduce)');
+            let angle = 0, speed = 1, want = 1, last = 0, seen = false;
+            solo.addEventListener('pointerenter', () => { want = 2.5; });
+            solo.addEventListener('pointerleave', () => { want = 1; });
+            new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(solo);
+            const step = (now) => {
+                const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+                speed += (want - speed) * (1 - Math.exp(-dt * 4));
+                if (seen && !still.matches) angle = (angle + dt * speed * 360 / 24) % 360;
+                orbit.style.transform = 'rotate(' + angle + 'deg)';
+                requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        })();
 
         // Positioning: the two dots start on the rings' outer sides and orbit as mirror images, always in step; pointing at the diagram speeds both up
         (function () {

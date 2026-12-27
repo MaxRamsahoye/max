@@ -266,6 +266,7 @@
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
             const href = e.currentTarget.href;
+            try { sessionStorage.setItem('internal-nav', Date.now()); } catch (err) {}   // the homepage skips its loading screen
             document.body.classList.add('page-hidden');
             setTimeout(() => { location.href = href; }, 450);
         });

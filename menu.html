@@ -131,6 +131,7 @@
         setTimeout(revealPage, 500);
         window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('page-hidden'); });
         function leave(href, a) {
+            try { sessionStorage.setItem('internal-nav', Date.now()); } catch (e) {}   // the homepage skips its loading screen
             if (a && a.hasAttribute('data-keep-theme') && theme === 'pure-white') href = href.split('?')[0] + '?theme=pure-white';
             document.body.classList.add('page-hidden');
             setTimeout(() => { location.href = href; }, 450);
