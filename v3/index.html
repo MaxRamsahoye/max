@@ -190,6 +190,16 @@
         .cax .cax-a { --q: #dc143c; } .cax .cax-b { --q: #7df59a; } .duo.cax .quad { color: #03130a; } .screen-cax .q-title-wip { color: #03130a; } body .screen-cax .screen-arrow { color: #03130a; }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .cdx:has(.cdx-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .cdx:has(.cdx-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .cdx .cdx-a { --q: #af5e41; } .cdx .cdx-b { --q: #15803d; } .screen-cdx .q-title-wip { color: #f3efe6; }
+        /* Paradigm-Formation & Problem-Framing: two panels, in their covers' colours */
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .pfp:has(.pfp-a:hover) { grid-template-columns: 1.1fr 0.9fr; } .pfp:has(.pfp-b:hover) { grid-template-columns: 0.9fr 1.1fr; } }
+        .pfp .pfp-a { --q: #0a2d1b; } .pfp .pfp-b { --q: #a50e2d; } .screen-pfp .q-title-wip { color: #f3efe6; }
+        /* The Civilisational Papers and Global Maxima: in the style of More; Global Maxima's bands in its orange */
+        .screen-cpl .er-d, .screen-gm .er-d { grid-column: 2; }
+        .screen-gm { color: #fbf6ec; } .screen-gm .wpn-a { background-color: #c2410c; } .screen-gm .wpn-b { background-color: #9a3412; }
+        .screen-gm .er-n, .screen-gm .wpn-all span { color: #fed7aa; } .screen-gm .screen-arrow { color: #fbf6ec; }
+        body.band-rail .screen-gm::before { background-color: #7c2d12; }
+        .screen-gm .wpn-h { font-size: clamp(32px, min(3.2vw, 6vh), 56px); }
+        @media (min-aspect-ratio: 1001/1000) and (max-height: 820px) { .screen-cpl .er-d { display: none; } }   /* short screens: the twelve titles alone */
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between Conceptual Engineering and More */
@@ -702,13 +712,16 @@
             <li><a href="#lineage" data-screen="3"><b>04</b><span class="mt">Positioning II</span></a></li>
             <li><a href="#research-projects" data-screen="4"><b>05</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#companions" data-screen="5"><b>06</b><span class="mt">Companion Projects</span></a></li>
-            <li><a href="#wips" data-screen="6"><b>07</b><span class="mt">Works-in-Progress</span></a></li>
-            <li><a href="#metacrisis-research" data-screen="7"><b>08</b><span class="mt">Next-Generation Metacrisis Research</span></a></li>
-            <li><a href="#critical-accelerationism" data-screen="8"><b>09</b><span class="mt">Critical Accelerationism</span></a></li>
-            <li><a href="#civilisation-design" data-screen="9"><b>10</b><span class="mt">Civilisation Design</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="10"><b>11</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#more" data-screen="11"><b>12</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="12"><b>13</b><span class="mt">Contact</span></a></li>
+            <li><a href="#civilisational-papers" data-screen="6"><b>07</b><span class="mt">The Civilisational Papers</span></a></li>
+            <li><a href="#wips" data-screen="7"><b>08</b><span class="mt">Works-in-Progress</span></a></li>
+            <li><a href="#paradigm-formation" data-screen="8"><b>09</b><span class="mt">Paradigm-Formation &amp; Problem-Framing</span></a></li>
+            <li><a href="#metacrisis-research" data-screen="9"><b>10</b><span class="mt">Next-Generation Metacrisis Research</span></a></li>
+            <li><a href="#critical-accelerationism" data-screen="10"><b>11</b><span class="mt">Critical Accelerationism</span></a></li>
+            <li><a href="#civilisation-design" data-screen="11"><b>12</b><span class="mt">Civilisation Design</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="12"><b>13</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#global-maxima" data-screen="13"><b>14</b><span class="mt">Global Maxima</span></a></li>
+            <li><a href="#more" data-screen="14"><b>15</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="15"><b>16</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -791,6 +804,40 @@
             <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-writings screen-cpl" aria-label="The Civilisational Papers">
+            <div class="wsplit">
+                <div class="wpn wpn-a">
+                    <div class="wpn-in">
+                        <h3 class="wpn-h">The Civilisational Papers</h3>
+                        <p class="wpn-intro">Twelve working papers on metatheory, the metacrisis, macrohistory and civilisational mechanics, design and transition:</p>
+                        <div class="er-list">
+                            <a class="er" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Civilisation Research Paradigm</span><span class="er-d">From Mechanics to Design to Transition</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Multi-Scale Ethics</span><span class="er-d">The Cultural Evolution of Major Ethical Theories</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Complex Emergence Model</span><span class="er-d">Decomposing the Generative Dynamics of Existential Risk</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Metacrisis</span><span class="er-d">as Problem Complex, Generative Dynamics and Attractor States</span></a>
+                            <a class="er" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Still <em>In Search of the Third Attractor?</em></span><span class="er-d">Human Capability Control &amp; Value Alignment</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Capital-AI</span><span class="er-d">Capitalism as an Unaligned Artificial Superintelligence</span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="wpn wpn-b">
+                    <div class="wpn-in">
+                        <h3 class="wpn-h wpn-intro-ghost" aria-hidden="true">The Civilisational Papers</h3>
+                        <p class="wpn-intro wpn-intro-ghost" aria-hidden="true">Twelve working papers on metatheory, the metacrisis, macrohistory and civilisational mechanics, design and transition:</p>
+                        <div class="er-list">
+                            <a class="er" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Capitalist Self-Destruction Hypothesis</span><span class="er-d">Existential AI Risk as Generated by Capitalist World-System Dynamics</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">A Multi-Agent Model of Major Technological Transitions</span><span class="er-d">Human Agency &amp; the Historical Process</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Fundamental Conflict Theory</span><span class="er-d">Generative Conditions of Multi-Polar Dynamics</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">History Begins Again!</span><span class="er-d">The End of ‘the End of History’ in the Age of AGI</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Mechanics of Meta-Utopia?</span><span class="er-d">Civilisation Design for Desirable Multi-Cultural Equilibria</span></a>
+                            <a class="er" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</span><span class="er-d">From Fresco’s City-Systems to Hall’s Civium</span></a>
+                        </div>
+                        <a class="wpn-all" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The library <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-duo screen-wip" aria-labelledby="wips-h">
             <h2 class="q-title q-title-wip" id="wips-h">Works-in-Progress (WIPs)</h2>
             <div class="duo trio">
@@ -798,16 +845,24 @@
             <a class="quad trio-wb" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Working Paper · WIP</p><h2 class="q-t">A Multi-Agent Model of Major Technological Transitions</h2><p class="q-s">Human Agency &amp; the Historical Process</p><p class="q-d">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</p><span class="q-go">technologicaltransitions.agency <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad trio-wc" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Working Paper · WIP</p><h2 class="q-t">Fundamental Conflict Theory</h2><p class="q-s">Generative Conditions of Multi-Polar Dynamics</p><p class="q-d">Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds.</p><span class="q-go">fundamentalconflict.theory <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-duo screen-pfp" aria-labelledby="pfp-h">
+            <h2 class="q-title q-title-wip" id="pfp-h">Paradigm-Formation &amp; Problem-Framing</h2>
+            <div class="duo ngm pfp">
+            <a class="quad pfp-a" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Civilisation Research Paradigm</h2><p class="q-s">From Mechanics to Design to Transition</p><p class="q-d">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</p><span class="q-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad pfp-b" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Metacrisis</h2><p class="q-s">as Problem Complex, Generative Dynamics and Attractor States</p><p class="q-d">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</p><span class="q-go">themetacrisis.global <span aria-hidden="true">↗</span></span></div></a>
+            </div>
+            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-duo screen-ngm" aria-labelledby="ngm-h">
             <h2 class="q-title q-title-wip" id="ngm-h">Next-Generation Metacrisis Research</h2>
             <div class="duo ngm">
             <a class="quad ngm-na" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Complex Emergence Model</h2><p class="q-s">Decomposing the Generative Dynamics of Existential Risk</p><p class="q-d">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</p><span class="q-go">complexemergence.systems <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad ngm-nb" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Global Maxima</p><h2 class="q-t">Still <em>In Search of the Third Attractor?</em></h2><p class="q-s">Human Capability Control &amp; Value Alignment</p><p class="q-d">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="10" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo screen-cax" aria-labelledby="cax-h">
@@ -816,7 +871,7 @@
             <a class="quad cax-a" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Capitalist Self-Destruction Hypothesis</h2><p class="q-s">Existential AI Risk as Generated by Capitalist World-System Dynamics</p><p class="q-d">A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.</p><span class="q-go">world.systems <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad cax-b" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="dark" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Capital-AI</h2><p class="q-s">Capitalism as an Unaligned Artificial Superintelligence</p><p class="q-d">A critical cybernetic theory-fiction of techno-capital acceleration.</p><span class="q-go">capital.ai <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="11" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-duo screen-cdx" aria-labelledby="cdx-h">
@@ -825,7 +880,7 @@
             <a class="quad cdx-a" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Mechanics of Meta-Utopia?</h2><p class="q-s">Civilisation Design for Desirable Multi-Cultural Equilibria</p><p class="q-d">Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.</p><span class="q-go">mechanicsofmetautopia.ai <span aria-hidden="true">↗</span></span></div></a>
             <a class="quad cdx-b" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</h2><p class="q-s">From Fresco’s City-Systems to Hall’s Civium</p><p class="q-d">A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.</p><span class="q-go">infrastructuralgaianism.design <span aria-hidden="true">↗</span></span></div></a>
             </div>
-            <button class="screen-arrow" type="button" data-to="10" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="12" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-four" aria-labelledby="concepts-h">
@@ -893,9 +948,37 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="11" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="13" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-writings screen-gm" aria-label="Global Maxima">
+            <div class="wsplit">
+                <div class="wpn wpn-a">
+                    <div class="wpn-in">
+                        <h3 class="wpn-h">Global Maxima</h3>
+                        <p class="wpn-intro">My para-academic blog on civilisation, AI and the metacrisis. The latest posts:</p>
+                        <div class="er-list">
+                            <a class="er" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="er-d">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                            <a class="er" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="er-d">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
+                            <a class="er" href="https://globalmaximum.substack.com/p/complex-emergence-model-part-two" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Complex Emergence Model (Part II): Interaction Dynamics &amp; Causal Primacy</span><span class="er-d">Extended metatheoretical commentary and systems philosophy of science</span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="wpn wpn-b">
+                    <div class="wpn-in">
+                        <h3 class="wpn-h">Conceptual Deconfusion</h3>
+                        <p class="wpn-intro">Posts deconfusing and decomposing the core concepts of the discourse:</p>
+                        <div class="er-list">
+                            <a class="er" href="https://globalmaximum.substack.com/p/the-wisdom-gaps-moral-structural" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Wisdom Gaps: Moral, Structural, Epistemic</span><span class="er-d">Conceptual Deconfusion &amp; Differentiation</span></a>
+                            <a class="er" href="https://globalmaximum.substack.com/p/the-sensemaking-crises-darwinian" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Sensemaking Crises: Darwinian, Cartesian, Nietzschean</span><span class="er-d">Conceptual Deconfusion &amp; Decomposition</span></a>
+                            <a class="er" href="https://globalmaximum.substack.com/p/the-multi-polar-trap-trap" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The ‘Multi-Polar Trap’ Trap</span><span class="er-d">Deconfusing and decomposing the game-theoretic model of x-risk</span></a>
+                        </div>
+                        <a class="wpn-all" href="https://globalmaximum.substack.com/archive" target="_blank" rel="noopener">All posts <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="14" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
             <div class="wsplit">
                 <div class="wpn wpn-a">
@@ -921,7 +1004,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="12" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="15" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1167,7 +1250,7 @@
 
         // Screen six: centre both halves vertically as one block, their tops kept level
         (function () {
-            const sw = document.querySelector('.screen-writings'), ins = [...sw.querySelectorAll('.wpn-in')];
+            document.querySelectorAll('.screen-writings').forEach(function (sw) { const ins = [...sw.querySelectorAll('.wpn-in')];
             const place = () => {
                 ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = ''; });
                 if (matchMedia('(max-aspect-ratio: 1/1)').matches) return;
@@ -1176,12 +1259,12 @@
                 ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = pad; });
             };
             place(); window.addEventListener('resize', place); document.fonts && document.fonts.ready.then(place); window.addEventListener('load', place);
-        })();
+        }); })();
 
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'wips', 'metacrisis-research', 'critical-accelerationism', 'civilisation-design', 'conceptual-engineering', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'civilisational-papers', 'wips', 'paradigm-formation', 'metacrisis-research', 'critical-accelerationism', 'civilisation-design', 'conceptual-engineering', 'global-maxima', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
@@ -1217,10 +1300,10 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3);
             document.body.classList.toggle('on-s3', at === 4);
-            document.body.classList.toggle('on-s4', at === 10);
-            document.body.classList.toggle('on-s5', at >= 5 && at <= 9);
-            document.body.classList.toggle('on-s6', at === 11);
-            document.body.classList.toggle('on-s7', at === 12);
+            document.body.classList.toggle('on-s4', at === 12);
+            document.body.classList.toggle('on-s5', at === 5 || (at >= 7 && at <= 11));
+            document.body.classList.toggle('on-s6', at === 14);
+            document.body.classList.toggle('on-s7', at === 15);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
