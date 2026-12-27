@@ -271,10 +271,11 @@
         body .screen-four .cd-kicker, body .screen-four .concept-list .ar { color: #fecaca; } body .screen-four .concept-list li.is-active a .ct.ct { color: #fecaca; }
         body .screen-four .concept-list li::before { background-color: #fecaca; }
         body .screen-four .screen-arrow { color: #fbf6ec; }
-        body .screen-four .s4-top.s4-top { background-color: #000; }   /* Critical Conceptual Engineering: the top band in black */
+        body .screen-four .s4-top.s4-top { background-color: #000; }
+        body .screen-four { border-top: 1px solid color-mix(in srgb, #fbf6ec 20%, transparent); }   /* a rule above the black top band, between it and the screen before */   /* Critical Conceptual Engineering: the top band in black */
         body.flat-bands .screen-four .s4-top.s4-top { border-bottom: 0; } body.flat-bands .screen-four .s4-bot.s4-bot { border-left: 0; }   /* the reds give the structure: no dividing lines */
         /* Positioning I and II: no social bar */
-        body.on-pos .side-band, body.on-cpl .side-band { opacity: 0; pointer-events: none; }
+        body.on-pos .side-band, body.on-cpl .side-band, body.on-gm .side-band { opacity: 0; pointer-events: none; }   /* no social bar on these screens, Global Maxima included */
         body.on-cpl .corner.top.right { opacity: 0; pointer-events: none; }   /* nor the theme button, in either view */   /* nor on The Civilisational Papers */
         /* More: its two halves in the site's two greys, whatever the band setting */
         body.theme-pure-black .screen-more .wpn-a { background-color: #12161d; } body.theme-pure-black .screen-more .wpn-b { background-color: #1c222c; }
@@ -963,6 +964,7 @@
         .corner.left { left: 24px; }
         .corner.right { right: 36px; }
         /* The icon bar as a short vertical band on the left edge, in the bands' colour */
+        @media (max-width: 760px) { body .side-band { display: none !important; } }   /* phones: no social bar on any screen */
         .side-band { position: fixed; z-index: 5; left: 26px; width: 36px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; background-color: transparent; border-radius: 0 6px 6px 0; transition: background-color 0.4s ease; }
         .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; transition: opacity 0.3s ease, color 0.4s ease; }
         .social-icon-link:hover, .social-icon-link:focus-visible { opacity: 1; color: var(--accent-color); outline: none; }
@@ -1771,6 +1773,7 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 6);
             document.body.classList.toggle('on-cpl', at === 7);
+            document.body.classList.toggle('on-gm', at === 14);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 13);
             document.body.classList.toggle('on-s5', at === 5 || (at >= 8 && at <= 12));
