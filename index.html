@@ -422,7 +422,7 @@
         .pos2-l .pos-def + .pos-def::before { content: ''; position: absolute; top: 0; left: calc(var(--gap) / -2); right: -100vw; height: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* and between the two panels, from the middle rule to the screen's edge */
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
         .pos2-r > .pos-venn, .pos2-r > .pos2-lists { width: var(--dw); }   /* the diagram and its lists share one width, under the sentence */
-        .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(44px, min(5vw, 8vh), 92px); } .pos2-head .band-h { margin-left: 0; max-width: none; text-wrap: balance; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
+        .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(36px, min(3.8vw, 6vh), 68px); } .pos2-head .band-h { margin-left: 0; max-width: none; text-wrap: balance; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
         .pos2 .pos-venn { margin: clamp(34px, 5.6vh, 72px) 0 clamp(28px, 4.4vh, 56px); }
         .pos2-lists { margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; } @media (min-width: 1200px) { .pos2-lists .label { white-space: nowrap; } }
         .pos2-lists .pos-d + .pos-d { text-align: right; }   /* each list under its own ring */
