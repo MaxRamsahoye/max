@@ -1803,7 +1803,7 @@
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
             const href = a.href;
-            try { sessionStorage.setItem('internal-nav', Date.now()); } catch (err) {}
+            try { sessionStorage.setItem('internal-nav', Date.now()); if (/menu\.html/.test(href)) sessionStorage.setItem('menu-from', location.hash.slice(1) || 'landing'); } catch (err) {}   // the menu page marks the screen left
             document.body.classList.add('page-leaving');
             setTimeout(() => { location.href = href; }, 450);
         }));

@@ -64,6 +64,8 @@
             .pm li:nth-child(11) { break-before: column; }   /* 01 to 10 on the left, the rest on the right */
             .pm .t { font-size: clamp(22px, min(2.3vw, 4.4vh), 40px); }
         }
+        .pm a.is-from b, .pm a.is-from .t { color: var(--accent); }   /* the screen you came from */
+        .pm a.is-from .ar { opacity: 1; transform: translateX(4px); }
         .pm .sep { height: 1px; margin: clamp(10px, 1.8vh, 20px) 0; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* the homepage's screens above, the separate page below */
         @media (max-width: 760px) {
             .wrap { width: calc(100vw - 40px); }
@@ -148,6 +150,11 @@
         function revealPage() { if (revealed) return; revealed = true; requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.remove('page-enter'); document.documentElement.style.backgroundColor = ''; })); }
         setTimeout(revealPage, 500);
         window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('page-hidden'); });
+        // mark the screen the visitor came from
+        try {
+            const from = sessionStorage.getItem('menu-from');
+            if (from) document.querySelectorAll('.pm a').forEach(a => { const h = a.getAttribute('href'); if (h === (from === 'landing' ? './' : './#' + from)) { a.classList.add('is-from'); a.setAttribute('aria-current', 'page'); } });
+        } catch (e) {}
         function leave(href, a) {
             try { sessionStorage.setItem('internal-nav', Date.now()); } catch (e) {}   // the homepage skips its loading screen
             if (a && a.hasAttribute('data-keep-theme') && theme === 'pure-white') href = href.split('?')[0] + '?theme=pure-white';
