@@ -56,13 +56,10 @@
         .pm a:hover b, .pm a:focus-visible b { color: var(--accent); }
         .pm a:hover .t, .pm a:focus-visible .t { transform: translateX(6px); }
         .pm a:hover .ar, .pm a:focus-visible .ar { opacity: 1; transform: translateX(4px); }
-        /* wide screens: the entries in two columns, read down the first then the second, all on one screen */
+        /* wide screens: the sections all on one screen */
         @media (min-width: 900px) {
             .wrap { width: min(1500px, 100vw - 180px); }
-            .pm { columns: 2; column-gap: clamp(40px, 5vw, 96px); }
-            .pm li { break-inside: avoid; }
-            .pm li:nth-child(11) { break-before: column; }   /* 01 to 10 on the left, the rest on the right */
-            .pm .t { font-size: clamp(22px, min(2.3vw, 4.4vh), 40px); }
+            .pm .t { font-size: clamp(24px, min(3vw, 4.6vh), 50px); }   /* the sections, in one column */
         }
         .pm a.is-from b, .pm a.is-from .t { color: var(--accent); }   /* the screen you came from */
         .pm a.is-from .ar { opacity: 1; transform: translateX(4px); }
@@ -99,24 +96,15 @@
                 <ol class="pm">
                     <li><a href="./"><b>01</b><span class="t">Landing</span><span class="ar" aria-hidden="true">→</span></a></li>
                     <li><a href="./#about"><b>02</b><span class="t">About</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#positionings"><b>03</b><span class="t">Positionings</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#positioning"><b>04</b><span class="t">Positioning I</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#lineage"><b>05</b><span class="t">Positioning II</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#integral"><b>06</b><span class="t">Positioning III</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#research-projects"><b>07</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#companions"><b>08</b><span class="t">Companion Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#civilisational-papers"><b>09</b><span class="t">The Civilisational Papers</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#wips"><b>10</b><span class="t">Works-in-Progress</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#paradigm-formation"><b>11</b><span class="t">Paradigm-Formation &amp; Problem-Framing</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#metacrisis-theory"><b>12</b><span class="t">Next-Generation Metacrisis Theory</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#civilisation-design"><b>13</b><span class="t">Civilisational Mechanics, Design &amp; Transition</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#critical-accelerationism"><b>14</b><span class="t">Critical Accelerationism</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#conceptual-engineering"><b>15</b><span class="t">Conceptual Engineering</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#global-maxima"><b>16</b><span class="t">Global Maxima</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#more"><b>17</b><span class="t">More</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#contact"><b>18</b><span class="t">Contact</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#positionings"><b>03</b><span class="t">Research Positioning</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#research-projects"><b>04</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#civilisational-papers"><b>05</b><span class="t">The Civilisational Papers</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#conceptual-engineering"><b>06</b><span class="t">Conceptual Engineering</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#global-maxima"><b>07</b><span class="t">Global Maxima</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#more"><b>08</b><span class="t">More</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./#contact"><b>09</b><span class="t">Contact</span><span class="ar" aria-hidden="true">→</span></a></li>
                     <li class="sep" aria-hidden="true"></li>
-                    <li><a href="all-writings.html" data-keep-theme><b>19</b><span class="t">All Writings</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="all-writings.html" data-keep-theme><b>10</b><span class="t">All Writings</span><span class="ar" aria-hidden="true">→</span></a></li>
                 </ol>
             </nav>
         </div>
