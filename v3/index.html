@@ -1169,8 +1169,8 @@
             const [oa, ob] = venn.querySelectorAll('.vc-orbit');
             const still = matchMedia('(prefers-reduced-motion: reduce)');
             let angle = 0, speed = 1, want = 1, last = 0, seen = false;
-            const PERIOD = 16;   // seconds a lap at rest; hovering runs about four times as fast
-            venn.addEventListener('pointerenter', () => { want = 4; });
+            const PERIOD = 24;   // seconds a lap at rest; hovering runs two and a half times as fast
+            venn.addEventListener('pointerenter', () => { want = 2.5; });
             venn.addEventListener('pointerleave', () => { want = 1; });
             new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(venn);
             const step = (now) => {
