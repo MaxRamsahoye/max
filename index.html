@@ -172,6 +172,21 @@
             body .duo .q-t { font-size: min(clamp(40px, 4.4vw, 76px), 9.6vw); }
         }
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
+        /* Works-in-Progress: three panels in the style of the Companions, light text on darker colours */
+        .duo.trio { grid-template-columns: 1fr 1fr 1fr; }
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
+            .trio:has(.trio-wa:hover) { grid-template-columns: 1.1fr 0.95fr 0.95fr; }
+            .trio:has(.trio-wb:hover) { grid-template-columns: 0.95fr 1.1fr 0.95fr; }
+            .trio:has(.trio-wc:hover) { grid-template-columns: 0.95fr 0.95fr 1.1fr; }
+        }
+        .trio .trio-wa { --q: #0f4c4a; } .trio .trio-wb { --q: #2a2f6b; } .trio .trio-wc { --q: #3a3f47; }
+        .duo.trio .quad { color: #f3efe6; }
+        .screen-wip .q-title-wip { color: #f3efe6; }
+        .duo.trio .q-in { max-width: 620px; }
+        .duo.trio .q-t { font-size: clamp(30px, min(2.9vw, 5vh), 52px); line-height: 1.05; }
+        .duo.trio .q-s { white-space: normal; font-size: clamp(18px, 1.45vw, 23px); }
+        .duo.trio .q-d { font-size: clamp(16px, 1.2vw, 19.5px); }
+        @media (max-aspect-ratio: 1/1) { .duo.trio { grid-template-columns: minmax(0, 1fr); } }
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between Conceptual Engineering and More */
@@ -684,9 +699,10 @@
             <li><a href="#lineage" data-screen="3"><b>04</b><span class="mt">Positioning II</span></a></li>
             <li><a href="#research-projects" data-screen="4"><b>05</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#companions" data-screen="5"><b>06</b><span class="mt">Companion Projects</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="6"><b>07</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#more" data-screen="7"><b>08</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="8"><b>09</b><span class="mt">Contact</span></a></li>
+            <li><a href="#wips" data-screen="6"><b>07</b><span class="mt">Works-in-Progress</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="7"><b>08</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#more" data-screen="8"><b>09</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="9"><b>10</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -770,6 +786,16 @@
             <button class="screen-arrow" type="button" data-to="6" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-duo screen-wip" aria-labelledby="wips-h">
+            <h2 class="q-title q-title-wip" id="wips-h">Works-in-Progress (WIPs)</h2>
+            <div class="duo trio">
+            <a class="quad trio-wa" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Working Paper · WIP</p><h2 class="q-t">History Begins Again!</h2><p class="q-s">The End of ‘the End of History’ in the Age of AGI</p><p class="q-d">Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</p><span class="q-go">historybeginsagain.ai <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad trio-wb" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Working Paper · WIP</p><h2 class="q-t">Multi-agent Models</h2><p class="q-s">Human Agency &amp; the Historical Process</p><p class="q-d">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</p><span class="q-go">technologicaltransitions.agency <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad trio-wc" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Working Paper · WIP</p><h2 class="q-t">Fundamental Conflict Theory</h2><p class="q-s">Generative Conditions of Multi-Polar Dynamics</p><p class="q-d">Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds.</p><span class="q-go">fundamentalconflict.theory <span aria-hidden="true">↗</span></span></div></a>
+            </div>
+            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+
         <section class="screen screen-four" aria-labelledby="concepts-h">
             <div class="band band-deep s4">
                 <div class="s4-top"><div class="wrap">
@@ -835,7 +861,7 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
@@ -863,7 +889,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1123,7 +1149,7 @@
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'conceptual-engineering', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'wips', 'conceptual-engineering', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
@@ -1159,10 +1185,10 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3);
             document.body.classList.toggle('on-s3', at === 4);
-            document.body.classList.toggle('on-s4', at === 6);
-            document.body.classList.toggle('on-s5', at === 5);
-            document.body.classList.toggle('on-s6', at === 7);
-            document.body.classList.toggle('on-s7', at === 8);
+            document.body.classList.toggle('on-s4', at === 7);
+            document.body.classList.toggle('on-s5', at === 5 || at === 6);
+            document.body.classList.toggle('on-s6', at === 8);
+            document.body.classList.toggle('on-s7', at === 9);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
@@ -1231,12 +1257,19 @@
         const quads = document.querySelector('.quads');
         new IntersectionObserver(([entry]) => {
             const inView = entry.intersectionRatio > 0.5;
-            document.body.classList.toggle('ui-light', inView);
+            document.body.classList.toggle('ui-light', inView || [...document.querySelectorAll('.duo')].some(d => { const r = d.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; }));   // a coloured panel screen in view keeps it on
             if (inView && !quads.classList.contains('left-open')) quads.classList.add('left-open', 'hold');   // the left column opens as screen three arrives
             if (!inView) quads.classList.remove('left-open', 'hold');
         }, { threshold: [0, 0.5, 1] }).observe(quads);
-        const duo = document.querySelector('.duo');
-        new IntersectionObserver(([entry]) => { if (entry.intersectionRatio > 0.5) document.body.classList.add('ui-light'); else if (!quads.getBoundingClientRect || quads.getBoundingClientRect().bottom < 0 || quads.getBoundingClientRect().top > innerHeight) document.body.classList.remove('ui-light'); }, { threshold: [0, 0.5, 1] }).observe(duo);
+        // the coloured panel screens (Companions, Works-in-Progress) turn the corner controls light while one fills most of the screen
+        const lightSeen = new Map();
+        const lightIO = new IntersectionObserver((entries) => {
+            entries.forEach(en => lightSeen.set(en.target, en.intersectionRatio > 0.5));
+            const any = [...lightSeen.values()].some(Boolean);
+            const q = quads.getBoundingClientRect();
+            if (any) document.body.classList.add('ui-light'); else if (q.bottom < 0 || q.top > innerHeight) document.body.classList.remove('ui-light');
+        }, { threshold: [0, 0.5, 1] });
+        document.querySelectorAll('.duo').forEach(d => lightIO.observe(d));
         // until the pointer moves on screen three, wherever it rests, the left column stays the open one
         quads.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) quads.classList.remove('hold'); });
 
