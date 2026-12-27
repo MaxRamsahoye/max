@@ -587,7 +587,9 @@
         .lin2 .int-venn { order: 2; }
         @media (min-width: 901px) {   /* the title and description on the left; the diagram above the definition on the right */
             .screen-int .pos2.lin2, .screen-infl .pos2.lin2, .screen-land .pos2.lin2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head venn" "head panel"; column-gap: clamp(48px, 6vw, 120px); row-gap: clamp(18px, 3.2vh, 40px); align-items: center; }
-            .screen-int .pos2-r, .screen-infl .pos2-r, .screen-land .pos2-r { grid-area: head; } .screen-int .int-venn { grid-area: venn; justify-self: start; align-self: end; translate: -9.6% 0; }   /* the circles' left edge level with the definition's text */ .screen-int .pos2-l, .screen-infl .pos2-l, .screen-land .pos2-l { grid-area: panel; align-self: start; }
+            .screen-int .pos2-r, .screen-infl .pos2-r, .screen-land .pos2-r { grid-area: head; }
+            .screen-int .pos2-r { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+            .screen-int .pos2-r::before { content: ''; position: absolute; top: -200vh; bottom: -200vh; right: calc(-0.5 * clamp(48px, 6vw, 120px)); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between the two sides, top to bottom of the screen */ .screen-int .int-venn { grid-area: venn; justify-self: start; align-self: end; translate: -9.6% 0; }   /* the circles' left edge level with the definition's text */ .screen-int .pos2-l, .screen-infl .pos2-l, .screen-land .pos2-l { grid-area: panel; align-self: start; }
             .screen-land .land-map { grid-area: venn; justify-self: start; align-self: end; translate: -3% 0; }
             .screen-infl .inf-venn { grid-area: venn; justify-self: start; align-self: end; translate: -6.7% 0; }
         }
