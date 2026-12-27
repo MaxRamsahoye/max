@@ -405,7 +405,7 @@
         .cpo-core { fill: #ea580c; fill-opacity: 0.55; pointer-events: none; }
         .cpo-dot { fill: var(--text-main); pointer-events: none; }
         .cpo-rn { fill: var(--text-main); font-family: var(--caps); font-size: 11px; letter-spacing: 0.12em; text-anchor: middle; pointer-events: none; }
-        .cpo-r { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: clamp(84px, 13vh, 160px) clamp(56px, 7vw, 120px) clamp(40px, 7vh, 80px) clamp(40px, 5vw, 88px); background-color: var(--cpo-on); transition: background-color 0.4s ease; } .cpo-r::-webkit-scrollbar { display: none; }
+        .cpo-r { position: relative; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto; scrollbar-width: none; padding: clamp(84px, 13vh, 160px) clamp(56px, 7vw, 120px) clamp(40px, 7vh, 80px) clamp(40px, 5vw, 88px); background-color: var(--cpo-on); transition: background-color 0.4s ease; } .cpo-r::-webkit-scrollbar { display: none; }
         .cpo-pane[hidden] { display: none; } .cpo-pane { animation: cpo-in 0.45s ease; } @keyframes cpo-in { from { opacity: 0; transform: translateY(6px); } }
         .cpo-k { margin: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
         .cpo-t { margin: clamp(10px, 1.8vh, 16px) 0 0; font-family: var(--sans); font-weight: 700; font-size: clamp(28px, min(3vw, 5vh), 50px); letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
@@ -666,7 +666,8 @@
             .screen-int .pos2.lin2, .screen-infl .pos2.lin2, .screen-land .pos2.lin2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head venn" "head panel"; column-gap: clamp(48px, 6vw, 120px); row-gap: clamp(18px, 3.2vh, 40px); align-items: center; }
             .screen-int .pos2-r, .screen-infl .pos2-r, .screen-land .pos2-r { grid-area: head; }
             .screen-int .pos2-r { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-            .screen-int .pos2-r::before { content: ''; position: absolute; top: -200vh; bottom: -200vh; right: calc(-0.5 * clamp(48px, 6vw, 120px)); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between the two sides, top to bottom of the screen */ .screen-int .int-venn { grid-area: venn; justify-self: start; align-self: end; translate: -9.6% 0; }   /* the circles' left edge level with the definition's text */ .screen-int .pos2-l, .screen-infl .pos2-l, .screen-land .pos2-l { grid-area: panel; align-self: start; }
+            .screen-int .pos2-r::before { content: ''; position: absolute; top: -200vh; bottom: -200vh; right: calc(-0.5 * clamp(48px, 6vw, 120px)); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between the two sides, top to bottom of the screen */ .screen-int .int-venn { grid-area: venn; justify-self: center; align-self: end; translate: var(--ivx, 0px) 0; }   /* the circles and the definition centred on the right */ .screen-int .pos2-l, .screen-infl .pos2-l, .screen-land .pos2-l { grid-area: panel; align-self: start; }
+            .screen-int .pos2.lin2 .pos2-l { justify-self: center; width: min(100%, 34em); translate: var(--ivx, 0px) 0; }
             .screen-land .land-map { grid-area: venn; justify-self: start; align-self: end; translate: -3% 0; }
             .screen-infl .inf-venn { grid-area: venn; justify-self: start; align-self: end; translate: -6.7% 0; }
         }
@@ -1705,6 +1706,19 @@
             window.dispatchEvent(new Event('resize'));   // the chosen screen measures and fits itself afresh
         }
         document.querySelectorAll('.pmn-o').forEach(b => b.addEventListener('click', () => { showPos(b.dataset.pos); b.blur(); requestAnimationFrame(() => toScreen(3)); }));   // let go of focus, so Enter then moves on
+        // Integral Civilisation: its right side's content centred between the dividing rule and the screen's edge
+        (function () {
+            const sec = document.querySelector('.screen-int'), grid = sec && sec.querySelector('.pos2');
+            if (!grid) return;
+            const fit = () => {
+                if (innerWidth < 901 || sec.classList.contains('pos-off')) { sec.style.removeProperty('--ivx'); return; }
+                const gap = parseFloat(getComputedStyle(grid).columnGap) || 0, now = parseFloat(sec.style.getPropertyValue('--ivx')) || 0;
+                const rule = sec.querySelector('.pos2-r').getBoundingClientRect().right + gap / 2, p = sec.querySelector('.pos2-l').getBoundingClientRect();
+                const want = (rule + document.documentElement.clientWidth) / 2 - ((p.left + p.right) / 2 - now);
+                sec.style.setProperty('--ivx', Math.max(0, want).toFixed(1) + 'px');
+            };
+            addEventListener('resize', () => requestAnimationFrame(fit)); new ResizeObserver(() => fit()).observe(grid); new IntersectionObserver(([en]) => { if (en.isIntersecting) { fit(); setTimeout(fit, 400); } }).observe(sec); document.fonts && document.fonts.ready.then(fit); fit();
+        })();
         document.querySelectorAll('.pos-tab').forEach(b => b.addEventListener('click', () => { const y = scrollY; showPos(b.dataset.pos); window.scrollTo(0, y); setAddress(3); b.blur(); }));   // the tabs swap the positioning in place
         new IntersectionObserver(([en]) => { if (en.isIntersecting) en.target.classList.add('seen'); }, { threshold: 0.4 }).observe(document.querySelector('.screen-pmenu'));
         new IntersectionObserver(([en]) => { if (en.isIntersecting) en.target.classList.add('seen'); }, { threshold: 0.4 }).observe(document.querySelector('.screen-cpo'));
