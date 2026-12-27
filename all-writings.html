@@ -159,6 +159,15 @@
             body.view-collections .tab-btn { padding-top: clamp(3px, 0.6vh, 7px); padding-bottom: clamp(3px, 0.6vh, 7px); font-size: clamp(13.5px, min(1.05vw, 1.9vh), 15.5px); }
             body.view-collections .tabs-break { margin: clamp(4px, 0.9vh, 12px) 0; }
             body.view-collections #progress-bar-track, body.view-collections .to-top { display: none; }
+            /* the band edge to edge: the collections and the chosen one either side of a full-height rule, their rules running to the screen edges and meeting it */
+            body.view-collections { --sx: calc((100vw - var(--wrap)) / 2); --px: clamp(40px, 5vw, 88px); --rl: color-mix(in srgb, var(--text-main) 20%, transparent); }
+            body.view-collections .aw-body { padding: 0; }
+            body.view-collections .aw-tabs.wrap { width: 100%; margin: 0; column-gap: 0; grid-template-columns: calc(var(--sx) + 360px + var(--px)) minmax(0, 1fr); }
+            body.view-collections .tabs-nav { padding: clamp(44px, 7vh, 84px) var(--px) clamp(28px, 4vh, 48px) var(--sx); border-right: 1px solid var(--rl); }
+            body.view-collections .tabs-break { flex: none; margin-left: calc(-1 * var(--sx)); margin-right: calc(-1 * var(--px)); background-color: var(--rl); }
+            body.view-collections .tab-panel { padding: clamp(44px, 7vh, 84px) var(--sx) clamp(28px, 4vh, 48px) var(--px); }
+            body.view-collections .tab-panel li { margin: 0 calc(-1 * var(--sx)) 0 calc(-1 * var(--px)); padding: 0 var(--sx) 0 var(--px); border-top-color: var(--rl); }
+            body.view-collections .tab-panel li:last-child { border-bottom: 1px solid var(--rl); }
         }
         @media (max-width: 900px) {
             .collection-group { columns: 1; }
