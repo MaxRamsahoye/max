@@ -171,6 +171,17 @@
         .duo.trio .q-s { white-space: normal; font-size: clamp(18px, 1.45vw, 23px); }
         .duo.trio .q-d { font-size: clamp(16px, 1.2vw, 19.5px); }
         @media (max-aspect-ratio: 1/1) { .duo.trio { grid-template-columns: minmax(0, 1fr); } }
+        /* Next-Generation Metacrisis Research: two panels in the style of the Companions, light text on deep colours */
+        @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
+            .ngm:has(.ngm-na:hover) { grid-template-columns: 1.1fr 0.9fr; }
+            .ngm:has(.ngm-nb:hover) { grid-template-columns: 0.9fr 1.1fr; }
+        }
+        .ngm .ngm-na { --q: #1d2a3a; } .ngm .ngm-nb { --q: #4a2340; }
+        .duo.ngm .quad { color: #f3efe6; }
+        .screen-ngm .q-title-wip { color: #f3efe6; }
+        .duo.ngm .q-t { font-size: clamp(34px, min(3.4vw, 6vh), 62px); line-height: 1.05; }
+        .duo.ngm .q-s { white-space: normal; }
+        @media (max-aspect-ratio: 1/1) { body .duo.ngm .quad:first-child { padding-top: calc(clamp(26px, 4.4vh, 48px) + 110px); } }   /* phones: clear the two-line title */
         /* Writings & projects: All Writings on the left, the projects from v.1 on the right, over the contour landscape */
         /* More: two halves side by side (as on Companions), each a numbered, editorial list with the titles set large */
         .screen-writings { z-index: 2; display: flex; height: 100vh; height: 100svh; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between Conceptual Engineering and More */
@@ -684,9 +695,10 @@
             <li><a href="#research-projects" data-screen="4"><b>05</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#companions" data-screen="5"><b>06</b><span class="mt">Companion Projects</span></a></li>
             <li><a href="#wips" data-screen="6"><b>07</b><span class="mt">Works-in-Progress</span></a></li>
-            <li><a href="#conceptual-engineering" data-screen="7"><b>08</b><span class="mt">Conceptual Engineering</span></a></li>
-            <li><a href="#more" data-screen="8"><b>09</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="9"><b>10</b><span class="mt">Contact</span></a></li>
+            <li><a href="#metacrisis-research" data-screen="7"><b>08</b><span class="mt">Next-Generation Metacrisis Research</span></a></li>
+            <li><a href="#conceptual-engineering" data-screen="8"><b>09</b><span class="mt">Conceptual Engineering</span></a></li>
+            <li><a href="#more" data-screen="9"><b>10</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="10"><b>11</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -780,6 +792,15 @@
             <button class="screen-arrow" type="button" data-to="7" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-duo screen-ngm" aria-labelledby="ngm-h">
+            <h2 class="q-title q-title-wip" id="ngm-h">Next-Generation Metacrisis Research</h2>
+            <div class="duo ngm">
+            <a class="quad ngm-na" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">The Civilisational Papers</p><h2 class="q-t">The Complex Emergence Model</h2><p class="q-s">Decomposing the Generative Dynamics of Existential Risk</p><p class="q-d">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</p><span class="q-go">complexemergence.systems <span aria-hidden="true">↗</span></span></div></a>
+            <a class="quad ngm-nb" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener"><div class="q-topo" aria-hidden="true"><canvas data-topo-mirror="light" data-topo-fade></canvas></div><div class="q-in"><p class="q-n">Global Maxima</p><h2 class="q-t">Still In Search of the Third Attractor?</h2><p class="q-s">Human Capability Control &amp; Value Alignment</p><p class="q-d">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</p><span class="q-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></div></a>
+            </div>
+            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+
         <section class="screen screen-four" aria-labelledby="concepts-h">
             <div class="band band-deep s4">
                 <div class="s4-top"><div class="wrap">
@@ -845,7 +866,7 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="8" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-writings" aria-label="Further Writings and Reading Lists">
@@ -873,7 +894,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="9" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="10" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1133,7 +1154,7 @@
         // Each screen has its own address: #about, #research-projects, #conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'wips', 'conceptual-engineering', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positioning', 'lineage', 'research-projects', 'companions', 'wips', 'metacrisis-research', 'conceptual-engineering', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).join('|') + ')/?$'));
@@ -1169,10 +1190,10 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3);
             document.body.classList.toggle('on-s3', at === 4);
-            document.body.classList.toggle('on-s4', at === 7);
-            document.body.classList.toggle('on-s5', at === 5 || at === 6);
-            document.body.classList.toggle('on-s6', at === 8);
-            document.body.classList.toggle('on-s7', at === 9);
+            document.body.classList.toggle('on-s4', at === 8);
+            document.body.classList.toggle('on-s5', at === 5 || at === 6 || at === 7);
+            document.body.classList.toggle('on-s6', at === 9);
+            document.body.classList.toggle('on-s7', at === 10);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach((a, i) => a.setAttribute('aria-current', i === at ? 'true' : 'false'));
