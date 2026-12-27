@@ -396,8 +396,10 @@
         .pos2 { --dw: min(40vw, 460px, max(320px, (100vh - 640px) * 1.62)); --rw: max(var(--dw), min(40vw, 600px)); --pm: clamp(72px, 6vw, 120px); width: calc(100vw - 2 * var(--pm)); margin-left: calc((var(--wrap) - 100vw) / 2 + var(--pm)); display: grid; grid-template-columns: var(--rw) minmax(0, 40em); justify-content: center; --gap: clamp(56px, 6vw, 130px); column-gap: var(--gap); align-items: center; }   /* the two sides as one block, centred on the screen */
         .pos2-l { order: 2; }   /* the title, diagram and lists on the left; the definitions on the right */
         .pos2-l { position: relative; display: flex; flex-direction: column; gap: clamp(28px, 5vh, 64px); align-self: stretch; justify-content: center; }
-        .pos2-l::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule down the middle */
-        .pos2-l .pos-def + .pos-def { padding-top: clamp(28px, 5vh, 64px); border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* and between the two panels */
+        .screen-pos { overflow: clip; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule between screen two and this one */
+        .pos2-l::before { content: ''; position: absolute; top: -200vh; bottom: -200vh; left: calc(var(--gap) / -2); width: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* a rule down the middle, top to bottom of the screen */
+        .pos2-l .pos-def + .pos-def { position: relative; padding-top: clamp(28px, 5vh, 64px); }
+        .pos2-l .pos-def + .pos-def::before { content: ''; position: absolute; top: 0; left: calc(var(--gap) / -2); right: -100vw; height: 1px; background-color: color-mix(in srgb, var(--text-main) 20%, transparent); }   /* and between the two panels, from the middle rule to the screen's edge */
         .pos2-r { display: flex; flex-direction: column; align-items: flex-start; } .pos2-r > * { width: 100%; }
         .pos2-r > .pos-venn, .pos2-r > .pos2-lists { width: var(--dw); }   /* the diagram and its lists share one width, under the sentence */
         .pos2-head { text-align: left; } .pos2-head .band-name { margin-bottom: clamp(12px, 2vh, 24px); font-size: clamp(44px, min(5vw, 8vh), 92px); } .pos2-head .band-h { margin-left: 0; max-width: none; text-wrap: balance; font-size: clamp(22px, min(2.2vw, 3.6vh), 34px); }
@@ -406,7 +408,7 @@
         .pos2-lists .pos-d + .pos-d { text-align: right; }   /* each list under its own ring */
         .pos2 .pos-def { max-width: 40em; }
         .pos2 .pd-k span { color: var(--text-main); }
-        @media (max-width: 900px) { .pos2 { --dw: 100%; --rw: 100%; width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr); row-gap: 40px; } .pos2-l { order: 1; } .pos2-l::before { display: none; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
+        @media (max-width: 900px) { .pos2 { --dw: 100%; --rw: 100%; width: auto; margin-left: 0; grid-template-columns: minmax(0, 1fr); row-gap: 40px; } .pos2-l { order: 1; } .pos2-l::before { display: none; } .pos2-l .pos-def + .pos-def::before { left: 0; right: 0; } .pos2-head { text-align: left; } .pos2-head .band-h { margin-left: 0; } }
         @media (max-width: 760px) { .pos2 .pos-venn { display: none; } .pos2-lists { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .pos2-lists .pos-d + .pos-d { text-align: left; } }
         /* screen two: a single ring with its orbiting dot to the right of the opening sentence */
         .about-row { display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 96px); }
