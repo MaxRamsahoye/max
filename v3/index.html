@@ -73,24 +73,26 @@
 
         /* Positioning: the text on the left, two orbiting rings on the right making a Venn diagram of the two spheres */
         .screen-pos { z-index: 2; display: flex; flex-direction: column; }
-        .band-pos { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(56px, 8vh, 120px) 0; }
-        .pos { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; column-gap: clamp(40px, 5vw, 96px); }
-        .pos-h { margin: 0 0 clamp(20px, 3.4vh, 40px); font-family: var(--sans); font-size: clamp(40px, min(4.6vw, 7vh), 84px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
-        .pos-d { margin: 0; max-width: 34em; font-size: clamp(19px, min(1.6vw, 2.8vh), 26px); line-height: 1.5; text-wrap: pretty; }
-        .pos-d b { font-family: var(--sans); font-weight: 700; letter-spacing: 0.02em; color: #ea580c; }
+        .band-pos { flex: 1 0 auto; display: flex; align-items: center; padding: clamp(28px, 4.4vh, 64px) 0; }
+        .pos { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4.6vh, 56px); text-align: center; }   /* the diagram above, the title and text below */
+        .pos .venn { order: -1; width: min(100%, 1040px, (100vh - 350px) * 1.62); text-align: left; }   /* as large as the screen allows above the text */
+        .pos-text { display: flex; flex-direction: column; align-items: center; }
+        .pos-fn li { justify-content: center; }
+        .pos-h { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: var(--sans); font-size: clamp(36px, min(4vw, 5.6vh), 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; }
+        .pos-d { margin: 0; max-width: 44em; font-size: clamp(18px, min(1.45vw, 2.5vh), 24px); line-height: 1.5; text-wrap: pretty; }
+        .pos-d b { font-weight: 400; color: #ea580c; }
         .fn { font-family: var(--caps); font-size: 0.55em; font-weight: 500; line-height: 0; margin-left: 1px; color: #ea580c; }
         .pos-fn { margin: clamp(22px, 3.6vh, 40px) 0 0; padding: clamp(14px, 2.2vh, 22px) 0 0; max-width: 34em; border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent); list-style: none; counter-reset: fn; font-size: clamp(15px, min(1.15vw, 2vh), 18px); line-height: 1.5; }
-        .pos-fn li { counter-increment: fn; display: flex; gap: 10px; } .pos-fn li + li { margin-top: 4px; }
+        .pos-fn li { counter-increment: fn; display: flex; gap: 8px; }
+        .pos .pos-fn { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; max-width: none; margin-top: clamp(14px, 2.4vh, 28px); padding-top: clamp(10px, 1.6vh, 16px); }   /* the two notes side by side */
         .pos-fn li::before { content: counter(fn); flex: none; width: 1.1em; padding-top: 0.25em; font-family: var(--caps); font-size: 0.72em; font-weight: 500; color: #ea580c; }
         .venn { position: relative; width: 100%; aspect-ratio: 1.62 / 1; font-family: var(--sans); }
         .vc { position: absolute; top: 0; width: 61.7%; aspect-ratio: 1; }
         .vc-a { left: 0; } .vc-b { right: 0; }
         .vc-ring { position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--text-main) 55%, transparent); border-radius: 50%; }
-        .vc-orbit { position: absolute; inset: 0; animation: orbit var(--t, 40s) linear infinite; will-change: transform; }
-        .vc-b .vc-orbit { animation-direction: reverse; --t: 52s; animation-delay: -19s; }   /* the two dots start apart */
-        .vc-dot { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-main); }
+        .vc-orbit { position: absolute; inset: 0; will-change: transform; }   /* turned by the script: the two dots mirror each other, and speed up together on hover */
+                .vc-dot { position: absolute; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-main); }
         @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) { .vc-orbit { animation: none; } }
         .vc-txt { position: absolute; top: 50%; transform: translateY(-50%); width: 46%; }
         .vc-a .vc-txt { left: 11%; } .vc-b .vc-txt { right: 11%; text-align: right; }
         .vc-k { margin: 0 0 clamp(8px, 1.4vh, 14px); font-size: clamp(15px, min(1.35vw, 2.3vh), 22px); font-weight: 700; letter-spacing: -0.01em; }
@@ -100,7 +102,6 @@
         .vc-me { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
         .vc-me i { width: 10px; height: 10px; border-radius: 50%; background-color: #ea580c; }
         @media (max-width: 900px) {
-            .pos { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
             .venn { margin-bottom: 150px; }   /* phones: the lists sit below their circles */
             .vc-txt { top: calc(100% + 18px); transform: none; width: 81%; }
             .vc-a .vc-txt { left: 0; } .vc-b .vc-txt { right: 0; }
@@ -616,11 +617,11 @@
             <div class="band band-pos">
                 <div class="wrap pos">
                     <div class="pos-text">
-                        <h2 class="pos-h reveal" id="pos-h" style="--i: 0">Positioning</h2>
-                        <p class="pos-d reveal" style="--i: 1">I am situated between two subcultures, the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism<sup class="fn">1</sup> – and the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory.<sup class="fn">2</sup></p>
-                        <ol class="pos-fn reveal" style="--i: 2"><li>Also existential risk studies.</li><li>Also metarationality, metanarrative and metaphysics.</li></ol>
+                        <h2 class="pos-h reveal" id="pos-h" style="--i: 1">Positioning</h2>
+                        <p class="pos-d reveal" style="--i: 2">I am situated between two subcultures, the <b>PARA</b>-academic sphere – Progress (studies), AI alignment, Rationalism, Effective Altruism<sup class="fn">1</sup> – and the <b>META</b>-sphere – encompassing the metacrisis, metamodernism and metatheory.<sup class="fn">2</sup></p>
+                        <ol class="pos-fn reveal" style="--i: 3"><li>Also existential risk studies.</li><li>Also metarationality, metanarrative and metaphysics.</li></ol>
                     </div>
-                    <div class="venn reveal" style="--i: 3" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, and I am in the overlap.">
+                    <div class="venn reveal" style="--i: 0" role="img" aria-label="A Venn diagram: the para-academic sphere and the meta-sphere overlap, and I am in the overlap.">
                         <div class="vc vc-a"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
                             <div class="vc-txt"><p class="vc-k"><span>PARA</span>-academic</p><ul class="vc-l"><li>Progress Studies</li><li>AI Alignment</li><li>Rationalism</li><li>Effective Altruism</li></ul></div></div>
                         <div class="vc vc-b"><div class="vc-ring"></div><div class="vc-orbit"><i class="vc-dot"></i></div>
@@ -1161,6 +1162,26 @@
         }
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
         setTimeout(removeLoader, 4000);
+
+        // Positioning: the two dots start on the rings' outer sides and orbit as mirror images, always in step; pointing at the diagram speeds both up
+        (function () {
+            const venn = document.querySelector('.venn'); if (!venn) return;
+            const [oa, ob] = venn.querySelectorAll('.vc-orbit');
+            const still = matchMedia('(prefers-reduced-motion: reduce)');
+            let angle = 0, speed = 1, want = 1, last = 0, seen = false;
+            const PERIOD = 16;   // seconds a lap at rest; hovering runs about four times as fast
+            venn.addEventListener('pointerenter', () => { want = 4; });
+            venn.addEventListener('pointerleave', () => { want = 1; });
+            new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(venn);
+            const step = (now) => {
+                const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+                speed += (want - speed) * (1 - Math.exp(-dt * 4));
+                if (seen && !still.matches) angle = (angle + dt * speed * 360 / PERIOD) % 360;
+                oa.style.transform = 'rotate(' + (angle - 90) + 'deg)'; ob.style.transform = 'rotate(' + (90 - angle) + 'deg)';   // from the outer left and outer right, mirrored
+                requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        })();
 
         // Each band's text comes in when the band is on screen
         const bandSeen = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); bandSeen.unobserve(en.target); } }), { threshold: 0.25 });
