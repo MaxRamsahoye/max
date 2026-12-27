@@ -24,6 +24,7 @@
     <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 fill=%22%23ffffff%22>M</text></svg>">
     <script>
         document.documentElement.classList.add('anim');
+        window.crossFade = 'onpagereveal' in window;   // the browser cross-fades between the site's pages itself
         // Coming back from the site's own pages (the menu, All Writings): no loading screen, the page simply fades in
         try { const t = +sessionStorage.getItem('internal-nav'); sessionStorage.removeItem('internal-nav'); if (t && Date.now() - t < 30 * 60 * 1000) document.documentElement.classList.add('from-inside'); } catch (e) {}
     </script>
@@ -858,7 +859,11 @@
         #loader { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: center; background-color: var(--bg-color); transition: opacity 0.8s ease, visibility 0.8s ease; }
         #loader.gone { opacity: 0; visibility: hidden; }
         html.from-inside #loader { display: none; }
-        body { transition: opacity 0.45s ease; } body.page-leaving { opacity: 0; }   /* leaving for the menu or All Writings fades the page out first */
+        html.from-inside .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }   /* coming back, the screen in view is simply there */
+        /* Between the site's own pages the browser cross-fades, where it can (elsewhere each page fades out and the next fades in) */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: ease; }
+        body { transition: opacity 0.3s ease; } body.page-leaving { opacity: 0; }   /* leaving for the menu or All Writings fades the page out first */
         .domino-wrapper { position: relative; width: 60px; height: 50px; transform: scale(1.5); }
         .domino { position: absolute; bottom: 0; width: 10px; height: 50px; border-radius: 2px; background-color: var(--accent-color); transform-origin: bottom center; }
         .d1 { left: 0; } .d2 { left: 20px; animation: fallLeft 0.5s 0.4s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d3 { left: 30px; animation: fallRight 0.5s 0.6s forwards cubic-bezier(0.4, 0, 0.2, 1); } .d4 { left: 50px; }
@@ -1857,14 +1862,16 @@
             if (!loader || !document.body.classList.contains('loading')) return;
             openStartScreen();
             loader.classList.add('gone');
-            document.body.classList.add('intro');
+            const quiet = document.documentElement.classList.contains('from-inside');   // back from the menu or All Writings: no intro
+            if (!quiet) document.body.classList.add('intro');
             document.body.classList.remove('loading');
-            const introMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
+            if (quiet) setTimeout(() => document.documentElement.classList.remove('from-inside'), 1200);
+            const introMs = quiet || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
             setTimeout(() => document.body.classList.remove('intro'), introMs);
             setTimeout(arriveS1, introMs);
             setTimeout(() => loader.remove(), 800);
         }
-        if (document.documentElement.classList.contains('from-inside')) setTimeout(removeLoader, 60);
+        if (document.documentElement.classList.contains('from-inside')) removeLoader();
         window.addEventListener('load', () => setTimeout(removeLoader, 1400));
         setTimeout(removeLoader, 4000);
 
@@ -1874,8 +1881,9 @@
             e.preventDefault();
             const href = a.href;
             try { sessionStorage.setItem('internal-nav', Date.now()); if (/menu\.html/.test(href)) sessionStorage.setItem('menu-from', SLUGS[sectionOf(screenAt())] || 'landing'); } catch (err) {}   // the menu page marks the screen left
+            if (window.crossFade) { location.href = href; return; }
             document.body.classList.add('page-leaving');
-            setTimeout(() => { location.href = href; }, 450);
+            setTimeout(() => { location.href = href; }, 300);
         }));
         window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('page-leaving'); });
 
