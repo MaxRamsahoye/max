@@ -649,6 +649,13 @@
             body .screen-four .s4 .s4-top.s4-top { background-color: var(--band-deep); }
             body .screen-four .s4 .s4-bot.s4-bot { background-color: var(--band-edge); }
         }
+        /* Critical Conceptual Engineering in Fearful Symmetries' scheme: black (white on the white theme), crimson accents and hairlines */
+        body .screen-four { --band-edge: #000000; --band-deep: #000000; --cce-k: #dc143c; --band-rule: rgba(220, 20, 60, 0.7); }
+        body.theme-pure-white .screen-four { --band-edge: #ffffff; --band-deep: #ffffff; --text-main: #111111; color: #111111; border-top-color: rgba(0, 0, 0, 0.12); }
+        body.theme-pure-white .screen-four .screen-arrow { color: #111111; }
+        body .screen-four .cd-kicker, body .screen-four .concept-list .ar, body .screen-four .concept-list li.is-active a .ct.ct, body .screen-four .concept-list li.is-active a .ct { color: var(--cce-k); } body .screen-four .concept-list li::before { background-color: var(--cce-k); }
+        body .screen-four .s4 .s4-top.s4-top.s4-top { border-bottom: 1px solid rgba(220, 20, 60, 0.7); }
+        @media (min-width: 761px) { body .screen-four .s4 .s4-bot.s4-bot.s4-bot { border-left: 1px solid rgba(220, 20, 60, 0.7); } }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
         .screen-four .close { max-width: 940px; font-size: clamp(21px, 1.85vw, 27px); }
