@@ -333,6 +333,7 @@
         .gmd-p:hover .gmd-t, .gmd-p:focus-visible .gmd-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         @media (max-height: 760px) and (min-aspect-ratio: 1001/1000) { .gmd-s { display: none; } }
         @media (max-aspect-ratio: 1/1) { .gmd { grid-template-columns: minmax(0, 1fr); } .gmd-l { padding: 96px 20px 40px 64px; } .gmd-cols { margin-top: 32px; } .gmd-r { padding: 40px 20px 56px 64px; } .gmd-rin { columns: 1; } }
+        @media (min-aspect-ratio: 1001/1000) { .screen-gm .gmd-l { justify-content: center; padding-top: clamp(40px, 7vh, 80px); } }   /* Global Maxima: the left panel's content centred vertically */
         body.band-rail .screen-gm .gmd-l { padding-left: max(32px, calc(clamp(88px, 9.7vw, 140px) - var(--rail))); }
         /* Critical Conceptual Engineering in red, as Global Maxima is in orange: light text, pale accents, whatever the theme or band setting */
         body .screen-four { --band-edge: #7f1d1d; --band-deep: #b91c1c; --text-main: #fbf6ec; --band-rule: rgba(251, 246, 236, 0.22); color: #fbf6ec; }
@@ -362,7 +363,7 @@
         }
         @media (min-aspect-ratio: 1001/1000) {
             .gpair.gp3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .gp3 .gp.gp { justify-content: center; } .gp3 .gp-in .gmd-h.gmd-h { min-height: calc(var(--gp-lines, 2) * 1.08em); display: flex; align-items: flex-end; }   /* the three titles level: top-aligned panels, title boxes of one height (JS sets --gp-lines to the tallest) */
+            .gp3 .gp.gp { justify-content: center; } .gp3 .gp-in .gmd-h.gmd-h { min-height: calc(var(--gp-lines, 2) * 1.08em); display: flex; align-items: flex-start; }   /* the three titles level: top-aligned panels, title boxes of one height (JS sets --gp-lines to the tallest) */
             .gp3 .gp { padding-left: clamp(26px, 2.8vw, 60px); padding-right: clamp(26px, 2.8vw, 60px); } .gp3 .gp-ea { padding-left: clamp(76px, 6.2vw, 120px); }
             .gp3 .gp-in .gmd-h.gmd-h { white-space: normal; font-size: clamp(28px, min(2.4vw, 4.3vh), 54px); line-height: 1.08; }   /* the titles wrap, all three at one size */
             .gp3 .gp-in .gp-epi { font-size: clamp(13px, min(1.05vw, 2vh), 20px); }
