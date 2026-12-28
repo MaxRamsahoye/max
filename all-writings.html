@@ -64,6 +64,7 @@
 
         /* Corners: back to the homepage (top left), the theme (top right), back to the top (bottom right) */
         .back-link { position: absolute; z-index: 60; top: 30px; left: 30px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--caps); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.3s ease; }
+        .nav-ar { display: inline-block; width: 1.6em; height: 1.6em; margin: -0.3em -0.25em; vertical-align: middle; overflow: visible; }   /* navigation arrows drawn like the down arrows, pointing the way they go */
         .back-link span { color: var(--accent); transition: transform 0.3s ease; }
         .back-link:hover span, .back-link:focus-visible span { transform: translateX(-4px); }
         .back-link:hover, .back-link:focus-visible { outline: none; }
@@ -208,7 +209,7 @@
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
     <div id="progress-bar-track" aria-hidden="true"><div id="progress-bar"></div></div>
 
-    <a href="./" class="back-link"><span aria-hidden="true">←</span> Max Ramsahoye</a>
+    <a href="./" class="back-link"><span aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="9.078,14 18.922,20.328 15.969,14 18.922,7.672"/></svg></span> Max Ramsahoye</a>
     <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button>
 
     <main>

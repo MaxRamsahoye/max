@@ -38,6 +38,7 @@
         @media (max-width: 900px) { #topo { opacity: .18; } }
 
         .back-link { position: fixed; z-index: 60; top: 30px; left: 30px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--caps); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+        .nav-ar { display: inline-block; width: 1.6em; height: 1.6em; margin: -0.3em -0.25em; vertical-align: middle; overflow: visible; }   /* navigation arrows drawn like the down arrows, pointing the way they go */
         .back-link span { color: var(--accent); transition: transform 0.3s ease; }
         .back-link:hover span, .back-link:focus-visible span { transform: translateX(-4px); }
         .back-link:hover, .back-link:focus-visible { outline: none; }
@@ -90,7 +91,7 @@
     <div class="cursor-outline"></div>
     <div id="topo" aria-hidden="true"><canvas></canvas></div>
 
-    <a href="./" class="back-link"><span aria-hidden="true">←</span> Max Ramsahoye</a>
+    <a href="./" class="back-link"><span aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="9.078,14 18.922,20.328 15.969,14 18.922,7.672"/></svg></span> Max Ramsahoye</a>
     <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd></span></button>
 
     <main>
@@ -98,17 +99,17 @@
             <p class="label">Menu</p>
             <nav aria-label="Site">
                 <ol class="pm">
-                    <li><a href="./"><b>01</b><span class="t">Landing</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#about"><b>02</b><span class="t">About</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#positionings"><b>03</b><span class="t">Research Positioning</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#research-projects"><b>04</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#civilisational-papers"><b>05</b><span class="t">The Civilisational Papers</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#critical-conceptual-engineering"><b>06</b><span class="t">Critical Conceptual Engineering</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#global-maxima"><b>07</b><span class="t">Global Maxima</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#more"><b>08</b><span class="t">More</span><span class="ar" aria-hidden="true">→</span></a></li>
-                    <li><a href="./#contact"><b>09</b><span class="t">Contact</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="./"><b>01</b><span class="t">Landing</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#about"><b>02</b><span class="t">About</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#positionings"><b>03</b><span class="t">Research Positioning</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#research-projects"><b>04</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#civilisational-papers"><b>05</b><span class="t">The Civilisational Papers</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#critical-conceptual-engineering"><b>06</b><span class="t">Critical Conceptual Engineering</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#global-maxima"><b>07</b><span class="t">Global Maxima</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#more"><b>08</b><span class="t">More</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#contact"><b>09</b><span class="t">Contact</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li class="sep" aria-hidden="true"></li>
-                    <li><a href="all-writings.html" data-keep-theme><b>10</b><span class="t">All Writings</span><span class="ar" aria-hidden="true">→</span></a></li>
+                    <li><a href="all-writings.html" data-keep-theme><b>10</b><span class="t">All Writings</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                 </ol>
             </nav>
         </div>
