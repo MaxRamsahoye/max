@@ -361,8 +361,6 @@
         body.theme-pure-white .screen-more .wpn-a { background-color: #eef4fb; } body.theme-pure-white .screen-more .wpn-b { background-color: #e3ecf7; }
         body.flat-bands .screen-more .wpn-b { border-left-color: transparent; }
         .screen-more .wpn { align-items: center; } .screen-more .wpn .wpn-in { padding-top: clamp(56px, 8vh, 96px); padding-bottom: clamp(40px, 6vh, 80px); }   /* Selected Materials beside Reading Lists, both centred in their halves */
-        @media (min-aspect-ratio: 1001/1000) { .screen-more .wsplit { grid-template-columns: 2fr 1fr; } .screen-more .wpn .wpn-in { max-width: none; } .screen-more .wpn.wpn-a .wpn-in { padding-left: max(88px, 5vw); } .screen-more .wpn-a .wpn-in > * { max-width: 1120px; } .screen-more .wpn.wpn-b .wpn-in { padding-left: clamp(40px, 4vw, 72px); padding-right: clamp(40px, 4vw, 72px); } .screen-more .wpn-b .er-t { font-size: clamp(18px, min(1.45vw, 2.5vh), 23px); } .screen-more .wpn-b .er-d { font-size: clamp(13.5px, min(0.95vw, 1.65vh), 15.5px); } }   /* the space shared by content: two thirds to the eleven readings, one third to the four lists */
-        @media (min-aspect-ratio: 1001/1000) and (max-width: 1180px) { .screen-more .wsplit { grid-template-columns: 3fr 2fr; } }   /* narrow windows: the lists keep enough width */
         .er-sel .er { padding: clamp(5px, 0.85vh, 10px) 0; row-gap: 1px; } .er-sel .er-t { font-size: clamp(16px, min(1.35vw, 2.2vh), 22px); } .er-sel .er-d { font-size: clamp(13px, min(0.95vw, 1.6vh), 15.5px); opacity: 0.8; }   /* eight readings: a tighter list */
         .er-g { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 0 0 clamp(6px, 1vh, 10px); font-family: var(--caps); font-size: clamp(10.5px, 0.78vw, 12.5px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; } .er-sel .er + .er-g { margin-top: clamp(14px, 2.6vh, 30px); }   /* Selected Materials in groups */
         .gm-more, .cce-more { display: none; }   /* the counters alone: the (+ more on …) notes hidden */
@@ -370,6 +368,22 @@
         .screen-more .wpn-a .wpn-in { container-type: inline-size; } body .screen-more .wpn-a .wpn-intro { white-space: nowrap; font-size: min(clamp(18px, min(1.45vw, 2.6vh), 22px), 2.88cqi); } .wpn-n { opacity: 0.7; }   /* the left intro on one line */
         @media (max-aspect-ratio: 1/1) { body .screen-more .wpn-a .wpn-intro { white-space: normal; font-size: 18px; } }   /* phones: the intro wraps */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 800px) { .screen-more .wpn .wpn-in { padding-top: 22px; padding-bottom: 18px; } .screen-more .wpn-h { font-size: clamp(30px, 5.4vh, 44px); margin-bottom: 10px; } .screen-more .wpn-intro { margin-bottom: 10px; font-size: clamp(15px, 2.4vh, 18px); } .er-sel .er { padding: 4px 0 4px 2.6em; row-gap: 0; } .er-sel .er-n { top: 4px; } .er-sel .er-t { font-size: clamp(15px, 2.35vh, 18px); } .er-sel .er-d { font-size: 12.5px; } .er-g { padding-bottom: 4px; } .er-sel .er + .er-g { margin-top: 10px; } .screen-more .wpn-b .er { padding: 7px 0; } .screen-more .wpn-b .er-t { font-size: clamp(17px, 2.9vh, 21px); } .screen-more .wpn-b .er-d { font-size: 13.5px; } }   /* short windows: both lists still fit */
+        @media (min-aspect-ratio: 1001/1000) {   /* Selected Materials above Reading Lists: two bands across the screen */
+            .screen-more .wsplit { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+            .screen-more .wpn { align-items: center; justify-content: flex-start; } body.flat-bands .screen-more .wpn-b { border-left: 0; border-top: 1px solid var(--band-rule); }
+            .screen-more .wpn .wpn-in, .screen-more .wpn.wpn-a .wpn-in { max-width: none; min-height: 0; padding: 0 max(88px, 6vw); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+            .screen-more .wpn.wpn-a .wpn-in { padding-top: clamp(64px, 9vh, 96px); padding-bottom: clamp(20px, 3vh, 36px); }
+            .screen-more .wpn.wpn-b .wpn-in { padding-top: clamp(20px, 3vh, 36px); padding-bottom: clamp(36px, 6vh, 72px); }
+            .screen-more .wpn-in > .er-list { grid-column: 1 / -1; } .screen-more .wpn-a .wpn-in > * { max-width: none; }
+            .screen-more .wpn-h { font-size: clamp(30px, min(2.8vw, 4.6vh), 48px); margin-bottom: 8px; }
+            body .screen-more .wpn .wpn-intro { font-size: clamp(15px, min(1.1vw, 2vh), 18px); white-space: normal; margin-bottom: clamp(10px, 2vh, 22px); }
+            .er-sel { columns: 4; column-gap: clamp(28px, 3vw, 56px); } .er-sel .er-g:not(:first-child) { break-before: column; margin-top: 0; } .er-sel .er { break-inside: avoid; }   /* the four groups side by side */
+            .er-sel .er-t { font-size: clamp(15px, min(1.15vw, 2.1vh), 19px); } .er-sel .er-d { white-space: normal; }
+            .screen-more .wpn-b .er-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 48px); }   /* the four lists in a row */ .screen-more .wpn-b .er { align-content: start; }
+            .screen-more .wpn-b .er { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); } .screen-more .wpn-b .er-t { font-size: clamp(16px, min(1.25vw, 2.3vh), 21px); } .screen-more .wpn-b .er-d { font-size: clamp(13px, min(0.9vw, 1.6vh), 15px); }
+        }
+        @media (min-aspect-ratio: 1001/1000) and (max-height: 680px), (min-aspect-ratio: 1001/1000) and (max-width: 1100px) { .screen-more .wpn-b .er-d { display: none; } }   /* small windows: the lists by title alone */
+        @media (min-aspect-ratio: 1001/1000) and (max-width: 1100px) { .screen-more .wpn .wpn-in, .screen-more .wpn.wpn-a .wpn-in { padding-left: 72px; padding-right: 40px; } .er-sel { column-gap: 22px; } .er-sel .er-t { font-size: 14.5px; } .er-sel .er-d { font-size: 12px; } .er-sel .er { padding-left: 2.2em; } .er-g { font-size: 10px; letter-spacing: 0.1em; } }   /* narrow windows: four columns still fit */
         .gp-in .gp-epi { font-size: min(clamp(16px, min(1.3vw, 2.3vh), 24px), 3.8cqi); }   /* the quote never runs past two lines */
         /* Critical EA, Critical Systems Existential Risk Studies and Disputes of Progress: three panels side by side on wide screens, the middle in a red between the other two */
         .gp-ser { --gp: #990812; --gk: #fbcfca; }
@@ -1576,8 +1590,10 @@
                             <a class="er" href="https://www.allandafoe.com/technologicaldeterminism" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">On Technological Determinism: A Typology, Scope Conditions, and a Mechanism</span><span class="er-d">Allan Dafoe (2015)</span></a>
                             <a class="er" href="https://nickbostrom.com/papers/vulnerable.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Vulnerable World Hypothesis</span><span class="er-d">Nick Bostrom (2019)</span></a>
                             <a class="er" href="https://dl.acm.org/doi/10.1145/3461702.3462581" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Feeding the Beast: Superintelligence, Corporate Capitalism &amp; The End of Humanity</span><span class="er-d">Dominic Legget (2021)</span></a>
+                            <p class="er-g"><span>Civilisational Analysis</span><span class="er-gn">03</span></p>
                             <a class="er" href="https://civilizationemerging.com/new-economics-series-3/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">When the System Is the Source of the Problems: Case Studies</span><span class="er-d">Daniel Schmachtenberger (2017)</span></a>
                             <a class="er" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Development in Progress</span><span class="er-d">The Consilience Project (2024)</span></a>
+                            <a class="er" href="https://www.civilizationresearchinstitute.org/research/reality-check/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Reality Check</span><span class="er-d">Civilization Research Institute (2025)</span></a>
                             <p class="er-g"><span>Post-Scarcity, Competition &amp; Conflict</span><span class="er-gn">03</span></p>
                             <a class="er" href="https://jacobin.com/2011/12/four-futures" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Four Futures</span><span class="er-d">Peter Frase (2011)</span></a>
                             <a class="er" href="http://www.econ.yale.edu/smith/econ116a/keynes1.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Economic Possibilities for Our Grandchildren</span><span class="er-d">John Maynard Keynes (1930)</span></a>
@@ -1918,7 +1934,7 @@
             document.querySelectorAll('.screen-writings').forEach(function (sw) { const ins = [...sw.querySelectorAll('.wpn-in')];
             const place = () => {
                 ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = ''; });
-                if (matchMedia('(max-aspect-ratio: 1/1)').matches) return;
+                if (matchMedia('(max-aspect-ratio: 1/1)').matches || sw.classList.contains('screen-more')) return;   /* the Reading Lists screen sets its own bands */
                 const h = Math.max(...ins.map(el => { const k = el.children; return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top; }));
                 const pad = Math.max(40, Math.round((sw.clientHeight - h) / 2)) + 'px';
                 ins.forEach(el => { el.style.paddingTop = el.style.paddingBottom = pad; });
@@ -2382,13 +2398,6 @@
         })();
     </script>
     <script>
-        (() => {   /* Reading Lists screen: both halves' blocks the same height, so the two titles sit level */
-            const ins = document.querySelectorAll('.screen-more .wpn-in'); if (ins.length !== 2) return;
-            const level = () => { ins.forEach(i => i.style.minHeight = ''); const ri = ins[1].querySelector('.wpn-intro'), li = ins[0].querySelector('.wpn-intro'); if (ri) ri.style.fontSize = ''; if (innerWidth <= innerHeight) return;
-                if (ri && li) ri.style.fontSize = getComputedStyle(li).fontSize;   /* both intros at one size */
-                const h = Math.max(...[...ins].map(i => i.offsetHeight)); ins.forEach(i => i.style.minHeight = h + 'px'); };
-            level(); addEventListener('resize', level); document.fonts && document.fonts.ready.then(level);
-        })();
     </script>
     <script>
         (() => {   /* Selected Materials: each group's count from its readings; the intros' counts too */
