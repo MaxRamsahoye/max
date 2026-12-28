@@ -295,7 +295,19 @@
         .screen-gmc .gmd-h { font-size: clamp(38px, min(3.9vw, 7vh), 84px); line-height: 0.95; }   /* each word of the title within the panel */
         /* a collection listed in full: its groups, each a short list of titles */
         .gmc-list .gmd-rin { max-width: 1120px; }
-        .screen-gfs .gmd-l { justify-content: center; }   /* the title and its epigraph centred in the left panel */
+        /* Fearful Symmetries: the title in the middle on an orange axis, the five groups mirrored either side of it */
+        .screen-gfs { background-color: #000000; }
+        .fsx { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 30vw) minmax(0, 1fr); align-items: center; padding: 0 clamp(28px, 4vw, 64px); }
+        .fsx-side { display: flex; flex-direction: column; gap: clamp(10px, 2.2vh, 24px); padding: clamp(80px, 11vh, 120px) clamp(16px, 2.6vw, 44px) clamp(48px, 7vh, 80px); }
+        .fsx-l { text-align: right; }
+        .fsx-c { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(8px, 1.4vw, 24px); text-align: center; }
+        .fsx-c::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background-color: rgba(234, 88, 12, 0.55); }
+        .fsx-ci { position: relative; padding: clamp(18px, 3.6vh, 34px) 0; background-color: #000000; }
+        .screen-gfs .fsx .gmd-h { font-size: clamp(44px, min(5.2vw, 9vh), 108px); line-height: 0.95; }
+        .fsx .gp-epi { margin-bottom: clamp(16px, 3vh, 30px); }
+        .fsx .gmd-intro { max-width: 22em; margin-left: auto; margin-right: auto; }
+        .fsx .gmc-g { padding-bottom: 0; } .fsx .gmc-g a { border-top: none; padding: clamp(2px, 0.5vh, 5px) 0; }
+        @media (max-aspect-ratio: 1/1) { .fsx { grid-template-columns: minmax(0, 1fr); padding: 0; } .fsx-c { order: -1; padding: 96px 20px 32px 64px; text-align: left; } .fsx-c::before { display: none; } .fsx-ci { padding: 0; } .fsx .gmd-intro { margin-left: 0; } .fsx-side { padding: 0 20px 28px 64px; } .fsx-l { text-align: left; } .fsx-r { padding-bottom: 64px; } }
         .gmc-g { break-inside: avoid; padding-bottom: clamp(12px, 2.4vh, 26px); }
         .gmc-g .gmd-k { margin: 0 0 clamp(4px, 0.8vh, 8px); }
         .gmc-g a { display: block; padding: clamp(4px, 0.75vh, 8px) 0; border-top: 1px solid rgba(251, 246, 236, 0.16); font-family: var(--serif); font-size: clamp(14px, min(1.1vw, 2vh), 21px); line-height: 1.22; outline: none; }
@@ -1380,19 +1392,21 @@
             <button class="screen-arrow" type="button" data-to="16" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
         <section class="screen screen-writings screen-gmc screen-gfs" aria-labelledby="gfs-h">
-            <div class="gmd gmc gmc-list">
-                <div class="gmd-l">
-                    <p class="gp-epi">‘What immortal hand or eye, / Dare frame thy fearful symmetry?’<span class="gp-by">— William Blake, <em>The Tyger</em></span></p>
-                    <h3 class="gmd-h" id="gfs-h">Fearful<br>Symmetries</h3>
-                    <p class="gmd-intro">Framing cybernetic parallels between systems and modernising philosophical thought experiments.</p>
-                </div>
-                <div class="gmd-r"><div class="gmd-rin">
+            <div class="fsx">
+                <div class="fsx-side fsx-l">
                     <div class="gmc-g"><p class="gmd-k">Core</p><a href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener">The Capital-AI: Capitalism as an Unaligned Artificial Superintelligence</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evil" target="_blank" rel="noopener">The Capitalist Problem of Evil: Capitalism as Religion &amp; Capitalist Ideology as Secular Theodicy</a><a href="https://docs.google.com/document/d/10U0OvXVyr_qxpd-9jwLNIRH2ZFinu4I7kSb4fSo0je0/preview" target="_blank" rel="noopener">Capital Phenomenology: What Is It Like to Be Capitalism?</a></div>
                     <div class="gmc-g"><p class="gmd-k">Capital-AI</p><a href="https://docs.google.com/document/d/1J7qUhhfoeI1bWVFggzr_0wlQBCayjmbN6sGIV86Ecqg/edit?usp=sharing" target="_blank" rel="noopener">Capitalism as an Inverse Mega-Mechanical Turk: A Machine Intelligence inside a Human Shell</a><a href="https://docs.google.com/document/d/1KlylnzbP9HZ8DpKxw51P1h3EzuV54VsSN7MA2DUJV-I/edit?usp=sharing" target="_blank" rel="noopener">Capital, Computing Megamachinery &amp; Superintelligence: Can Market Megamachines Think?</a></div>
                     <div class="gmc-g"><p class="gmd-k">Capitalist Problem of Evil</p><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evolutionary?authuser=0" target="_blank" rel="noopener">The Evolutionary Theodicy: Extended Order, Economic Calculation &amp; Epistemic Distance</a></div>
+                </div>
+                <div class="fsx-c"><div class="fsx-ci">
+                    <p class="gp-epi">‘What immortal hand or eye, / Dare frame thy fearful symmetry?’<span class="gp-by">— William Blake, <em>The Tyger</em></span></p>
+                    <h3 class="gmd-h" id="gfs-h">Fearful<br>Symmetries</h3>
+                    <p class="gmd-intro">Framing cybernetic parallels between systems and modernising philosophical thought experiments.</p>
+                </div></div>
+                <div class="fsx-side fsx-r">
                     <div class="gmc-g"><p class="gmd-k">Critical Alien Phenomenology</p><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/alienation" target="_blank" rel="noopener">Against Agents &amp; Alienation</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/life-world-system" target="_blank" rel="noopener">The Life-World-System: On the Universal Binding of Subjects &amp; Structures</a><a href="https://docs.google.com/document/d/1YUDAKsDlCP-byuOWPGlB1ClMBzMoGS2VCgyQR3Uz8Is/edit?rm=minimal" target="_blank" rel="noopener">The Argument from Post-Capitalist Desire: Another World is Possible</a></div>
                     <div class="gmc-g"><p class="gmd-k">Paragons</p><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/phenomenology" target="_blank" rel="noopener">Foucault on Panopticism</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/machine" target="_blank" rel="noopener">Marx &amp; Voltaire on Machine Gods</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/speechmaker" target="_blank" rel="noopener">Buber on the Tyranny of the Market</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/abyss" target="_blank" rel="noopener">Nietzsche on Gazing into The Abyss</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/moloch" target="_blank" rel="noopener">Ginsberg’s Moloch</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/angel" target="_blank" rel="noopener">Benjamin’s Angel of History</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/master" target="_blank" rel="noopener">McGilchrist’s Master &amp; His Emissary</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/oil" target="_blank" rel="noopener">Negarestani’s Oil as Entity</a></div>
-                </div></div>
+                </div>
             </div>
             <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
