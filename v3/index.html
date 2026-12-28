@@ -290,6 +290,8 @@
         .gp .gmd-intro { max-width: 34em; }
         .gp-by { display: block; margin-top: 6px; font-style: normal; font-size: 0.78em; letter-spacing: 0.01em; } .gp-by em { font-style: italic; }   /* the epigraph's source */
         .gp-in { container-type: inline-size; } .gp .gp-in .gmd-h { white-space: nowrap; font-size: min(clamp(38px, 3.9vw, 84px), 9cqi); }   /* each title on one line, both at the size that fits the longer */
+        .gp-hov { position: relative; cursor: default; outline: none; } .gp-hov .gp-by { position: absolute; z-index: 7; top: calc(100% + 8px); left: 0; margin: 0; padding: 6px 10px; border-radius: 4px; background-color: #fbf6ec; color: #111111; font-size: 14px; line-height: 1.3; width: max-content; max-width: 100%; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; }
+        .gp-hov:hover .gp-by, .gp-hov:focus .gp-by { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }   /* the source shows only as a note, on hover (or a tap) */
         .gp-epi { margin: 0 0 clamp(14px, 2.6vh, 28px); font-family: var(--serif); font-style: italic; font-size: clamp(16px, min(1.3vw, 2.3vh), 24px); line-height: 1.35; opacity: 0.8; }   /* a collection's epigraph, above its title */
         .gp { justify-content: center; } .gp-in { width: min(100%, 580px); } @media (min-aspect-ratio: 1001/1000) { .gp { align-items: center; padding-left: clamp(40px, 5vw, 110px); } }   /* each half's content centred in its half */
         .gp-list { margin-top: clamp(22px, 4.5vh, 52px); max-width: 640px; } .gp-list .gmd-p { margin-bottom: clamp(10px, 2vh, 18px); padding-bottom: clamp(10px, 2vh, 18px); } .gp-list .gmd-p:last-child { border-bottom: 0; }
@@ -1382,7 +1384,7 @@
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
             <div class="gpair">
                 <div class="gp gp-ea"><div class="gp-in">
-                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
+                    <p class="gp-epi gp-hov" tabindex="0">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                     <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
                     <div class="gp-list">
@@ -1391,7 +1393,7 @@
                     </div>
                 </div></div>
                 <div class="gp gp-dp"><div class="gp-in">
-                    <p class="gp-epi">‘Progress - the theory that you can get something for nothing’</p>
+                    <p class="gp-epi gp-hov" tabindex="0">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
                     <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
                     <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
                     <div class="gp-list">
