@@ -345,7 +345,9 @@
         body.flat-bands .screen-four .s4-top.s4-top { border-bottom: 0; } body.flat-bands .screen-four .s4-bot.s4-bot { border-left: 0; }   /* the reds give the structure: no dividing lines */
         /* Positioning I and II: no social bar */
         body.on-pos .side-band, body.on-cpl .side-band, body.on-gm .side-band { opacity: 0; pointer-events: none; }   /* no social bar on these screens, Global Maxima included */
-        body.on-cpl .corner.top.right { opacity: 0; pointer-events: none; }   /* nor the theme button, in either view */   /* nor on The Civilisational Papers */
+        body.on-cpl .corner.top.right, body.no-theme-btn .corner.top.right { opacity: 0; pointer-events: none; }   /* nor on Critical Philosophy's third screen or Global Maxima */
+        body .screen-four.screen-four, body .screen-four.screen-four .s4, body .screen-four.screen-four .s4-top, body .screen-four.screen-four .s4-mid, body .screen-four.screen-four .s4-bot, body .screen-four.screen-four .s4-bot * { transition: none; }   /* CCE changes theme in one step, with no lagging box in the centre */
+          /* nor the theme button, in either view */   /* nor on The Civilisational Papers */
         /* More: its two halves in the site's two greys, whatever the band setting */
         body.theme-pure-black .screen-more .wpn-a { background-color: #12161d; } body.theme-pure-black .screen-more .wpn-b { background-color: #1c222c; }
         body.theme-pure-white .screen-more .wpn-a { background-color: #eef4fb; } body.theme-pure-white .screen-more .wpn-b { background-color: #e3ecf7; }
@@ -1988,6 +1990,7 @@
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 7);
             document.body.classList.toggle('on-cpl', at === 8);
             document.body.classList.toggle('on-gm', at === 14 || at === 16 || at === 17);
+            document.body.classList.toggle('no-theme-btn', at === 16 || at === 17);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 15);
             document.body.classList.toggle('on-s5', at === 5 || at === 6 || (at >= 9 && at <= 13));
