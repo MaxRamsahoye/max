@@ -524,7 +524,11 @@
                 const groups = parseWritings(new DOMParser().parseFromString(html, 'text/html'));
                 if (!groups.length) throw new Error('no collections found');
                 /* links that have moved since v.1 (the Google Doc of The Capital-AI is now its own site), changed in the data so both views have them */
-                const moved = { 'https://docs.google.com/document/d/1vgQ7Spju9YbNXACNIrzICYrWCX5KRLcYc83X3HO7RrE/': 'https://maxramsahoye.github.io/capital.ai/' };
+                const moved = {
+                    'https://docs.google.com/document/d/1vgQ7Spju9YbNXACNIrzICYrWCX5KRLcYc83X3HO7RrE/': 'https://maxramsahoye.github.io/capital.ai/',
+                    'https://docs.google.com/document/d/1D5jfiz22SbA-6Wf146gaGOdou5HjKQTCzPROqfjptQ8/': 'https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan',   // Critical Effective Altruism, now on Substack
+                    'https://docs.google.com/document/d/1eY8ZL3h4xoA9leikFTfhjJb4jth3yzUwXavenGN-8vQ/': 'https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world'
+                };
                 groups.forEach(group => group.forEach(c => c.sections.forEach(sub => sub.items.forEach(item => { if (item.href) for (const k in moved) if (item.href.startsWith(k)) item.href = moved[k]; }))));
                 render(groups);
                 revealPage();

@@ -287,6 +287,7 @@
         .gp { display: flex; flex-direction: column; min-width: 0; background-color: var(--gp); padding: clamp(84px, 13vh, 140px) clamp(40px, 5vw, 110px) clamp(40px, 7vh, 80px); }
         .gp-ea { --gp: #cc0000; --gk: #ffd2c7; padding-left: clamp(88px, 9.7vw, 140px); } .gp-dp { --gp: #6b0f1a; --gk: #f4c7cc; }
         .gp .gmd-intro { max-width: 34em; }
+        .gp-by { display: block; margin-top: 6px; font-style: normal; font-size: 0.78em; letter-spacing: 0.01em; } .gp-by em { font-style: italic; }   /* the epigraph's source */
         .gp-epi { margin: 0 0 clamp(14px, 2.6vh, 28px); font-family: var(--serif); font-style: italic; font-size: clamp(16px, min(1.3vw, 2.3vh), 24px); line-height: 1.35; opacity: 0.8; }   /* a collection's epigraph, above its title */
         .gp { justify-content: center; } .gp-in { width: min(100%, 580px); } @media (min-aspect-ratio: 1001/1000) { .gp { align-items: center; padding-left: clamp(40px, 5vw, 110px); } }   /* each half's content centred in its half */
         @media (min-aspect-ratio: 1001/1000) { .gp .gp-nb { display: none; } }   /* on a wide screen, Effective Altruism on one line */
@@ -1384,6 +1385,7 @@
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
             <div class="gpair">
                 <div class="gp gp-ea"><div class="gp-in">
+                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                     <h3 class="gmd-h" id="gea-h">Critical<br>Effective <br class="gp-nb">Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
                     <div class="gp-list">
