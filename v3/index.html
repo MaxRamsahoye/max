@@ -2376,7 +2376,8 @@
     <script>
         (() => {   /* Reading Lists screen: both halves' blocks the same height, so the two titles sit level */
             const ins = document.querySelectorAll('.screen-more .wpn-in'); if (ins.length !== 2) return;
-            const level = () => { ins.forEach(i => i.style.minHeight = ''); if (innerWidth <= innerHeight) return;
+            const level = () => { ins.forEach(i => i.style.minHeight = ''); const ri = ins[1].querySelector('.wpn-intro'), li = ins[0].querySelector('.wpn-intro'); if (ri) ri.style.fontSize = ''; if (innerWidth <= innerHeight) return;
+                if (ri && li) ri.style.fontSize = getComputedStyle(li).fontSize;   /* both intros at one size */
                 const h = Math.max(...[...ins].map(i => i.offsetHeight)); ins.forEach(i => i.style.minHeight = h + 'px'); };
             level(); addEventListener('resize', level); document.fonts && document.fonts.ready.then(level);
         })();
