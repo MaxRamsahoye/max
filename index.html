@@ -306,8 +306,6 @@
         .gp .gmd-intro { max-width: 34em; }
         .gp-by { display: block; margin-top: 6px; font-style: normal; font-size: 0.78em; letter-spacing: 0.01em; } .gp-by em { font-style: italic; }   /* the epigraph's source */
         .gp-in { container-type: inline-size; } .gp .gp-in .gmd-h { white-space: nowrap; font-size: min(clamp(38px, 3.9vw, 84px), 9cqi); }   /* each title on one line, both at the size that fits the longer */
-        .gp-hov { position: relative; cursor: default; outline: none; } .gp-hov .gp-by { position: absolute; z-index: 7; top: calc(100% + 8px); left: 0; margin: 0; padding: 6px 10px; border-radius: 4px; background-color: #fbf6ec; color: #111111; font-size: 14px; line-height: 1.3; width: max-content; max-width: 100%; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; }
-        .gp-hov:hover .gp-by, .gp-hov:focus .gp-by { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }   /* the source shows only as a note, on hover (or a tap) */
         .gp-epi { margin: 0 0 clamp(14px, 2.6vh, 28px); font-family: var(--serif); font-style: italic; font-size: clamp(16px, min(1.3vw, 2.3vh), 24px); line-height: 1.35; opacity: 0.8; }   /* a collection's epigraph, above its title */
         .gp { justify-content: center; } .gp-in { width: min(100%, 580px); } @media (min-aspect-ratio: 1001/1000) { .gp { align-items: center; padding-left: clamp(40px, 5vw, 110px); } }   /* each half's content centred in its half */
         .gp-list { margin-top: clamp(22px, 4.5vh, 52px); max-width: 640px; } .gp-list .gmd-p { margin-bottom: clamp(10px, 2vh, 18px); padding-bottom: clamp(10px, 2vh, 18px); } .gp-list .gmd-p:last-child { border-bottom: 0; }
@@ -332,6 +330,8 @@
         body.theme-pure-black .screen-more .wpn-a { background-color: #12161d; } body.theme-pure-black .screen-more .wpn-b { background-color: #1c222c; }
         body.theme-pure-white .screen-more .wpn-a { background-color: #eef4fb; } body.theme-pure-white .screen-more .wpn-b { background-color: #e3ecf7; }
         body.flat-bands .screen-more .wpn-b { border-left-color: transparent; }
+        .screen-more .wsplit { grid-template-columns: minmax(0, 1fr); } .screen-more .wpn-b { justify-content: center; align-items: center; } .screen-more .wpn-b .wpn-in { padding-top: clamp(56px, 8vh, 96px); padding-bottom: clamp(56px, 8vh, 96px); }   /* Reading Lists alone, centred */
+        .gp-in .gp-epi { font-size: min(clamp(16px, min(1.3vw, 2.3vh), 24px), 3.8cqi); }   /* the quote never runs past two lines */
         /* The Civilisational Papers: the twelve covers as a grid, or as spines on a shelf (one opens under the pointer); a toggle swaps the two */
         .screen-cpl { background-color: var(--band); }   /* a band, not the contour lines */
         .cpl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: clamp(100px, 15vh, 150px) clamp(48px, 5vw, 72px) clamp(56px, 8vh, 84px) clamp(88px, 9.7vw, 140px); gap: clamp(20px, 3.4vh, 34px); }
@@ -1400,16 +1400,17 @@
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
             <div class="gpair">
                 <div class="gp gp-ea"><div class="gp-in">
-                    <p class="gp-epi gp-hov" tabindex="0">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
+                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                     <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
                     <div class="gp-list">
                     <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
                     <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1p96cg9Fa-3OIGMj4S_WGlZ7iqO4Vswvjm9jVsZiwH2c/preview" target="_blank" rel="noopener"><span class="gmd-t">Pragmatic Utopianism: Doing Systems &amp; Society Better</span><span class="gmd-s">Principles of a progressive beneficentrist movement towards a post-capitalism and post-communism for the 21st century</span></a>
                     </div>
                 </div></div>
                 <div class="gp gp-dp"><div class="gp-in">
-                    <p class="gp-epi gp-hov" tabindex="0">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
+                    <p class="gp-epi">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
                     <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
                     <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
                     <div class="gp-list">
@@ -1421,19 +1422,8 @@
             </div>
             <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
-        <section class="screen screen-writings screen-more" aria-label="Further Writings and Reading Lists">
+        <section class="screen screen-writings screen-more" aria-label="Reading Lists">
             <div class="wsplit">
-                <div class="wpn wpn-a">
-                    <div class="wpn-in">
-                        <h3 class="wpn-h">Further Writings</h3>
-                        <p class="wpn-intro">For more of my (unpublished) writings see <a href="all-writings.html">here</a>. Below is a selection of three:</p>
-                        <div class="er-list">
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History</span></a>
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy</span></a>
-                            <a class="er" href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands</span></a>
-                        </div>
-                    </div>
-                </div>
                 <div class="wpn wpn-b">
                     <div class="wpn-in">
                         <h3 class="wpn-h">Reading Lists</h3>
