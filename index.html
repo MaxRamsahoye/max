@@ -303,6 +303,7 @@
         .gp { display: flex; flex-direction: column; min-width: 0; background-color: var(--gp); padding: clamp(84px, 13vh, 140px) clamp(40px, 5vw, 110px) clamp(40px, 7vh, 80px); }
         .gp-ea { --gp: #cc0000; --gk: #ffd2c7; padding-left: clamp(88px, 9.7vw, 140px); } .gp-dp { --gp: #6b0f1a; --gk: #f4c7cc; }
         .gp .gmd-intro { max-width: 34em; }
+        .gp { justify-content: center; } .gp-in { width: min(100%, 580px); } @media (min-aspect-ratio: 1001/1000) { .gp { align-items: center; padding-left: clamp(40px, 5vw, 110px); } }   /* each half's content centred in its half */
         @media (min-aspect-ratio: 1001/1000) { .gp .gp-nb { display: none; } }   /* on a wide screen, Effective Altruism on one line */
         .gp-list { margin-top: clamp(22px, 4.5vh, 52px); max-width: 640px; } .gp-list .gmd-p { margin-bottom: clamp(10px, 2vh, 18px); padding-bottom: clamp(10px, 2vh, 18px); } .gp-list .gmd-p:last-child { border-bottom: 0; }
         @media (max-aspect-ratio: 1/1) { .gpair { grid-template-columns: minmax(0, 1fr); } .gp { padding: 96px 20px 48px 64px; } .gp .gmc-foot { margin-top: 32px; } }
@@ -1397,33 +1398,23 @@
         </section>
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
             <div class="gpair">
-                <div class="gp gp-ea">
-                    <p class="gmd-k">Global Maxima · Collection</p>
+                <div class="gp gp-ea"><div class="gp-in">
                     <h3 class="gmd-h" id="gea-h">Critical<br>Effective <br class="gp-nb">Altruism</h3>
-                    <p class="gmd-intro">A critique of effective altruism’s capitalist realism: its assumptions about the morality and immutability of capitalism.</p>
+                    <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
                     <div class="gp-list">
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-k">31 Oct</span><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-k">17 Nov</span><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
                     </div>
-                    <div class="gmc-foot">
-                        <p class="gmd-k">Two posts</p>
-                        <div class="gmd-more"><a class="wpn-all" href="https://globalmaximum.substack.com/archive" target="_blank" rel="noopener">All posts <span aria-hidden="true">→</span></a></div>
-                    </div>
-                </div>
-                <div class="gp gp-dp">
-                    <p class="gmd-k">Global Maxima · Collection</p>
+                </div></div>
+                <div class="gp gp-dp"><div class="gp-in">
                     <h3 class="gmd-h" id="gdp-h">Disputes<br>of Progress</h3>
-                    <p class="gmd-intro">Disputing progress studies: the causes of scientific, technological and economic progress, and whether to accelerate it.</p>
+                    <p class="gmd-intro">‘Progress - the theory that you can get something for nothing’.</p>
                     <div class="gp-list">
-                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Problem-Solution-Externality History</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-t">Problem-Solution-Externality History</span></a>
                     </div>
-                    <div class="gmc-foot">
-                        <p class="gmd-k">Three essays</p>
-                        <div class="gmd-more"><a class="wpn-all" href="all-writings.html">All writings <span aria-hidden="true">→</span></a></div>
-                    </div>
-                </div>
+                </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
