@@ -271,8 +271,6 @@
         /* The Global Maxima collections: the same two panels as Global Maxima, each in its own colours */
         .screen-gmc .gmd-l { background-color: var(--gl); } .screen-gmc .gmd-r { background-color: var(--gr); } .screen-gmc .gmd-k, .screen-gmc .gmd-more .wpn-all span { color: var(--gk); }
         .screen-gfs { --gl: #000000; --gr: #141414; --gk: #ea580c; }
-        .screen-gea { --gl: #a30000; --gr: #cc0000; --gk: #ffd2c7; }
-        .screen-gdp { --gl: #4a0a12; --gr: #6b0f1a; --gk: #f4c7cc; }
         .screen-gmc { color: #fbf6ec; } .screen-gmc .screen-arrow { color: #fbf6ec; }
         .gmc-foot { margin-top: auto; padding-top: clamp(20px, 4vh, 40px); border-top: 1px solid rgba(251, 246, 236, 0.2); } .gmc-foot .gmd-k { margin-top: clamp(12px, 2vh, 20px); } .gmc-foot .gmd-more { margin-top: 0; }
         .gmc-two .gmd-rin { max-width: 760px; }
@@ -284,6 +282,14 @@
         .gmc-g .gmd-k { margin: 0 0 clamp(4px, 0.8vh, 8px); }
         .gmc-g a { display: block; padding: clamp(4px, 0.75vh, 8px) 0; border-top: 1px solid rgba(251, 246, 236, 0.16); font-family: var(--serif); font-size: clamp(14px, min(1.1vw, 2vh), 21px); line-height: 1.22; outline: none; }
         .gmc-g a:hover, .gmc-g a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        /* Critical Effective Altruism and Disputes of Progress side by side, each half a collection in its own colour */
+        .gpair { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .gp { display: flex; flex-direction: column; min-width: 0; background-color: var(--gp); padding: clamp(84px, 13vh, 140px) clamp(40px, 5vw, 110px) clamp(40px, 7vh, 80px); }
+        .gp-ea { --gp: #cc0000; --gk: #ffd2c7; padding-left: clamp(88px, 9.7vw, 140px); } .gp-dp { --gp: #6b0f1a; --gk: #f4c7cc; }
+        .gp .gmd-intro { max-width: 34em; }
+        @media (min-aspect-ratio: 1001/1000) { .gp .gp-nb { display: none; } }   /* on a wide screen, Effective Altruism on one line */
+        .gp-list { margin-top: clamp(22px, 4.5vh, 52px); max-width: 640px; } .gp-list .gmd-p { margin-bottom: clamp(10px, 2vh, 18px); padding-bottom: clamp(10px, 2vh, 18px); } .gp-list .gmd-p:last-child { border-bottom: 0; }
+        @media (max-aspect-ratio: 1/1) { .gpair { grid-template-columns: minmax(0, 1fr); } .gp { padding: 96px 20px 48px 64px; } .gp .gmc-foot { margin-top: 32px; } }
         .gmc-soon { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(20px, min(1.8vw, 3.2vh), 34px); line-height: 1.3; opacity: 0.85; }
         .gmd-p:hover .gmd-t, .gmd-p:focus-visible .gmd-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         @media (max-height: 760px) and (min-aspect-ratio: 1001/1000) { .gmd-s { display: none; } }
@@ -1033,8 +1039,8 @@
             <li><a href="#civilisational-papers" data-screen="7"><b>05</b><span class="mt">The Civilisational Papers</span></a></li>
             <li><a href="#critical-conceptual-engineering" data-screen="14"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
             <li><a href="#global-maxima" data-screen="15"><b>07</b><span class="mt">Global Maxima</span></a></li>
-            <li><a href="#more" data-screen="19"><b>08</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="20"><b>09</b><span class="mt">Contact</span></a></li>
+            <li><a href="#more" data-screen="18"><b>08</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="19"><b>09</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -1373,42 +1379,37 @@
             </div>
             <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
-        <section class="screen screen-writings screen-gmc screen-gea" aria-labelledby="gea-h">
-            <div class="gmd gmc gmc-two">
-                <div class="gmd-l">
+        <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
+            <div class="gpair">
+                <div class="gp gp-ea">
                     <p class="gmd-k">Global Maxima · Collection</p>
-                    <h3 class="gmd-h" id="gea-h">Critical<br>Effective<br>Altruism</h3>
+                    <h3 class="gmd-h" id="gea-h">Critical<br>Effective <br class="gp-nb">Altruism</h3>
                     <p class="gmd-intro">A critique of effective altruism’s capitalist realism: its assumptions about the morality and immutability of capitalism.</p>
+                    <div class="gp-list">
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-k">31 Oct</span><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-k">17 Nov</span><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                    </div>
                     <div class="gmc-foot">
                         <p class="gmd-k">Two posts</p>
                         <div class="gmd-more"><a class="wpn-all" href="https://globalmaximum.substack.com/archive" target="_blank" rel="noopener">All posts <span aria-hidden="true">→</span></a></div>
                     </div>
                 </div>
-                <div class="gmd-r"><div class="gmd-rin">
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-k">31 Oct</span><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-k">17 Nov</span><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
-                </div></div>
-            </div>
-            <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
-        </section>
-        <section class="screen screen-writings screen-gmc screen-gdp" aria-labelledby="gdp-h">
-            <div class="gmd gmc gmc-two">
-                <div class="gmd-l">
+                <div class="gp gp-dp">
                     <p class="gmd-k">Global Maxima · Collection</p>
                     <h3 class="gmd-h" id="gdp-h">Disputes<br>of Progress</h3>
                     <p class="gmd-intro">Disputing progress studies: the causes of scientific, technological and economic progress, and whether to accelerate it.</p>
+                    <div class="gp-list">
+                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Problem-Solution-Externality History</span></a>
+                    </div>
                     <div class="gmc-foot">
                         <p class="gmd-k">Three essays</p>
                         <div class="gmd-more"><a class="wpn-all" href="../all-writings.html">All writings <span aria-hidden="true">→</span></a></div>
                     </div>
                 </div>
-                <div class="gmd-r"><div class="gmd-rin">
-                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-k">Essay</span><span class="gmd-t">Problem-Solution-Externality History</span></a>
-                </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="19" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
         <section class="screen screen-writings screen-more" aria-label="Further Writings and Reading Lists">
             <div class="wsplit">
@@ -1435,7 +1436,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="20" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="19" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1762,13 +1763,13 @@
         // Each screen has its own address: #about, #research-projects, #critical-conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'fearful-symmetries', 'critical-effective-altruism', 'disputes-of-progress', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'fearful-symmetries', 'critical-effective-altruism', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         let startPos = 'positioning';
         const startScreen = (() => {
             const fromPath = location.pathname.match(new RegExp('(' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'));
             const wanted = (fromPath && fromPath[1]) || new URLSearchParams(location.search).get('s') || location.hash.slice(1);
-            const w = ({ 'conceptual-engineering': 'critical-conceptual-engineering', 'metacrisis-research': 'metacrisis-theory', 'landscape': 'integral', 'influences': 'integral' })[wanted] || wanted;
+            const w = ({ 'conceptual-engineering': 'critical-conceptual-engineering', 'metacrisis-research': 'metacrisis-theory', 'landscape': 'integral', 'disputes-of-progress': 'critical-effective-altruism', 'influences': 'integral' })[wanted] || wanted;
             if (w === 'positioning' || w === 'lineage' || w === 'integral') { startPos = w; return 3; }   // a Positioning address opens that one
             const i = SLUGS.indexOf(w);   // the old Next-Generation Metacrisis Research address opens the merged screen
             return i > 0 ? i : 0;
@@ -1848,7 +1849,7 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); if (!open) menuBtn.classList.remove('chev-d'); };
-        const SECTIONS = [0, 1, 2, 4, 7, 14, 15, 19, 20];   // the menu's sections: the first screen of each
+        const SECTIONS = [0, 1, 2, 4, 7, 14, 15, 18, 19];   // the menu's sections: the first screen of each
         const sectionOf = (at) => SECTIONS.filter(n => n <= at).pop();
         let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
@@ -1865,12 +1866,12 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 7);
             document.body.classList.toggle('on-cpl', at === 8);
-            document.body.classList.toggle('on-gm', at >= 15 && at <= 18);
+            document.body.classList.toggle('on-gm', at >= 15 && at <= 17);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 14);
             document.body.classList.toggle('on-s5', at === 5 || at === 6 || (at >= 9 && at <= 13));
-            document.body.classList.toggle('on-s6', at === 19);
-            document.body.classList.toggle('on-s7', at === 20);
+            document.body.classList.toggle('on-s6', at === 18);
+            document.body.classList.toggle('on-s7', at === 19);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach(a => a.setAttribute('aria-current', +a.dataset.screen === sectionOf(at) ? 'true' : 'false'));
