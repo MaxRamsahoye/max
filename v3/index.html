@@ -164,6 +164,7 @@
                 @media (max-aspect-ratio: 1/1) { .screen-duo { height: auto; } .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(50svh, auto); } .duo .quad { padding: 48px 0; } }
         /* Works-in-Progress: three panels in the style of the Companions, light text on darker colours */
         /* Companion Projects: the Map and the Metacrisis Defined as a split; Triplicates, Cybersynergetic and Molochian as a triple */
+        body .duo.comp .quad .q-t { white-space: nowrap; font-size: min(clamp(40px, 4.4vw, 76px), 9.2cqi); }   /* the Map and the Metacrisis Defined each on one line */
         .duo.comp .quad, .duo.comp3 .quad { color: #f3efe6; } .screen-comp .q-title, .screen-comp3 .q-title { color: #f3efe6; }
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.comp:has(.q3:hover) { grid-template-columns: 1.1fr 0.9fr; } .duo.comp:has(.q4:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .trio.comp3 .cp-t { --q: #2f6fb8; }   /* Triplicates in a mid blue, deep enough for white text and lines */ @media (min-aspect-ratio: 1001/1000) { body .screen-comp3 .q-title { white-space: normal; max-width: calc(100vw / 3 - 100px); line-height: 1.1; } }   /* the title kept within the blue panel */    .trio.comp3 .cp-c { --q: #dd6a1f; } .trio.comp3 .cp-m { --q: #9b1028; }
