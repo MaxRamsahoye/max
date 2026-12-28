@@ -278,7 +278,8 @@
         .gmd-rin.gm-cats { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 3.8vw, 80px); align-items: start; }   /* Global Maxima: two featured categories side by side */
         .gm-cat > .gmd-k { margin-bottom: clamp(12px, 2.2vh, 24px); padding-bottom: clamp(8px, 1.4vh, 14px); border-bottom: 1px solid rgba(251, 246, 236, 0.35); } .gm-cat > .gmd-k a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .gm-cat .gmd-p:last-child { border-bottom: 0; }
-        .gmd-rin.gm-cats { row-gap: clamp(16px, 3.2vh, 40px); }   /* the two short categories side by side across the top, the three longer below */
+        .gmd-rin.gm-cats { row-gap: clamp(16px, 3.2vh, 40px); }   /* the three longer categories above, the two short ones side by side below */
+        .gm-cat > .gmd-k { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .gm-n { flex: none; opacity: 0.75; }   /* each category's count at the right of its title */
         .gm-stack { display: flex; flex-direction: column; gap: clamp(16px, 3.2vh, 40px); min-width: 0; }   /* five categories in two stacks; titles only, so all seventeen posts fit */
         .gm-cats .gmd-s { display: none; } .gm-cats .gmd-t { font-size: clamp(15px, min(1.2vw, 2.1vh), 25px); }
         .gm-cats .gmd-p.gmd-p { padding-bottom: clamp(6px, 1.15vh, 14px); margin-bottom: clamp(6px, 1.15vh, 14px); } .gm-cat > .gmd-k.gmd-k { margin-bottom: clamp(8px, 1.5vh, 18px); padding-bottom: clamp(6px, 1vh, 12px); }
@@ -1495,16 +1496,8 @@
                     </div>
                 </div>
                 <div class="gmd-r"><div class="gmd-rin gm-cats">
-                        <div class="gm-cat"><p class="gmd-k"><a href="https://globalmaximum.substack.com/s/macrostrategy" target="_blank" rel="noopener">Macrostrategy</a></p>
-                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/pro-human-or-anti-ai" target="_blank" rel="noopener"><span class="gmd-t">Pro-Human or Anti-AI?</span><span class="gmd-s">A response to the ‘No AI Personhood’ clause of the recent Pro-Human AI-Declaration &amp; high-level thoughts on the digital minds discourse</span></a>
-                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/post-scarcity-conceptual-deconfusion" target="_blank" rel="noopener"><span class="gmd-t">Post-Scarcity? Conceptual Deconfusion</span><span class="gmd-s">Whether it is to be Paretotopia or Oblivion will be a race right up to the final moment</span></a>
-                        </div>
-                        <div class="gm-cat"><p class="gmd-k">Modernisation of Philosophy</p>
-                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="gmd-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="gmd-s">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
-                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-ship-of-theseus-of-the-state" target="_blank" rel="noopener"><span class="gmd-t">The Ship of Theseus of the State</span><span class="gmd-s">A Philosophical Metaphor for the AI Transition</span></a>
-                        </div>
                     <div class="gm-stack">
-                        <div class="gm-cat"><p class="gmd-k"><a href="https://globalmaximum.substack.com/s/metacrisis-theory" target="_blank" rel="noopener">Metacrisis Conceptual Deconfusion</a></p>
+                        <div class="gm-cat"><p class="gmd-k"><span class="gm-ct"><a href="https://globalmaximum.substack.com/s/metacrisis-theory" target="_blank" rel="noopener">Metacrisis Conceptual Deconfusion</a></span><span class="gm-n">06</span></p>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-wisdom-gaps-moral-structural" target="_blank" rel="noopener"><span class="gmd-t">The Wisdom Gaps: Moral, Structural, Epistemic</span><span class="gmd-s">Conceptual Deconfusion &amp; Differentiation</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-sensemaking-crises-darwinian" target="_blank" rel="noopener"><span class="gmd-t">The Sensemaking Crises: Darwinian, Cartesian, Nietzschean</span><span class="gmd-s">Conceptual Deconfusion &amp; Differentiation</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/cultural-psychology" target="_blank" rel="noopener"><span class="gmd-t">Cultural Psychology: Across the Internal &amp; the Operational</span><span class="gmd-s">Transcending and including the idealist theory of the metacrisis</span></a>
@@ -1514,18 +1507,26 @@
                         </div>
                     </div>
                     <div class="gm-stack">
-                        <div class="gm-cat"><p class="gmd-k">Post-Civilisational</p>
+                        <div class="gm-cat"><p class="gmd-k"><span class="gm-ct">Post-Civilisational</span><span class="gm-n">03</span></p>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/post-post-capitalism" target="_blank" rel="noopener"><span class="gmd-t">Post-Post-Capitalism</span><span class="gmd-s">Going meta- on the capitalism vs communism mind-prison</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/economic-transition" target="_blank" rel="noopener"><span class="gmd-t">The Design of a (Post-)Transitional World-System: Uniting Schmachtenberger’s New Economics &amp; Joseph’s Integral</span><span class="gmd-s">It is about time these 21st century successors to Fresco &amp; Fuller collaborate</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/yellow-forrests" target="_blank" rel="noopener"><span class="gmd-t">Yellow Forrests: Forrest Landry: The Magician’s Master &amp; Yellow Teaming Yellow Teaming: An Infinite Algorithm?</span></a>
                         </div>
-                        <div class="gm-cat"><p class="gmd-k">Complex Systems</p>
+                        <div class="gm-cat"><p class="gmd-k"><span class="gm-ct">Complex Systems</span><span class="gm-n">04</span></p>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/universal-dynamics-emergentism-and" target="_blank" rel="noopener"><span class="gmd-t">Universal Dynamics: Emergentism &amp; Cyberneticism</span><span class="gmd-s">Across systems, scales and substrates</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-life-world-system-on-the-universal" target="_blank" rel="noopener"><span class="gmd-t">The Life-World-System: On the Universal Binding of Subjects &amp; Structures</span><span class="gmd-s">The beauty within and without</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/human-alignment" target="_blank" rel="noopener"><span class="gmd-t">The Human Collective Intelligence Alignment Problem</span><span class="gmd-s">A collective problem we can collectively solve</span></a>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-twin-neural-problem" target="_blank" rel="noopener"><span class="gmd-t">The Twin Neural Problem</span><span class="gmd-s">Mastery over neural networks in the human and the machine</span></a>
                         </div>
                     </div>
+                        <div class="gm-cat"><p class="gmd-k"><span class="gm-ct"><a href="https://globalmaximum.substack.com/s/macrostrategy" target="_blank" rel="noopener">Macrostrategy</a></span><span class="gm-n">02</span></p>
+                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/pro-human-or-anti-ai" target="_blank" rel="noopener"><span class="gmd-t">Pro-Human or Anti-AI?</span><span class="gmd-s">A response to the ‘No AI Personhood’ clause of the recent Pro-Human AI-Declaration &amp; high-level thoughts on the digital minds discourse</span></a>
+                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/post-scarcity-conceptual-deconfusion" target="_blank" rel="noopener"><span class="gmd-t">Post-Scarcity? Conceptual Deconfusion</span><span class="gmd-s">Whether it is to be Paretotopia or Oblivion will be a race right up to the final moment</span></a>
+                        </div>
+                        <div class="gm-cat"><p class="gmd-k"><span class="gm-ct">Modernisation of Philosophy</span><span class="gm-n">02</span></p>
+                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="gmd-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="gmd-s">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
+                            <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-ship-of-theseus-of-the-state" target="_blank" rel="noopener"><span class="gmd-t">The Ship of Theseus of the State</span><span class="gmd-s">A Philosophical Metaphor for the AI Transition</span></a>
+                        </div>
                 </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
