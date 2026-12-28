@@ -55,7 +55,7 @@
         .pm { margin: 0; padding: 0; list-style: none; }
         .pm a { display: flex; align-items: baseline; gap: clamp(16px, 2vw, 28px); padding: clamp(6px, 1.1vh, 12px) 0; outline: none; }
         .pm b { flex: none; width: 2.4em; font-family: var(--caps); font-size: clamp(12px, 1vw, 14px); font-weight: 500; letter-spacing: 0.08em; transition: color 0.3s ease; }
-        .pm .t { font-family: var(--sans); font-size: clamp(26px, min(3.6vw, 5.4vh), 54px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; transition: transform 0.3s ease; }
+        .pm .t { font-family: var(--sans); font-size: clamp(26px, min(3.6vw, 5.4vh), 54px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; transition: transform 0.3s ease; }
         .pm .ar { color: var(--accent); font-family: var(--sans); font-size: clamp(18px, min(2vw, 3vh), 28px); opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
         .pm a:hover b, .pm a:focus-visible b { color: var(--accent); }
         .pm a:hover .t, .pm a:focus-visible .t { transform: translateX(6px); }
@@ -64,6 +64,7 @@
         @media (min-width: 900px) {
             .wrap { width: min(1500px, 100vw - 180px); }
             .pm .t { font-size: clamp(24px, min(3vw, 4.6vh), 50px); }   /* the sections, in one column */
+            .wrap { width: max-content; max-width: calc(100vw - 180px); }   /* the list as a block in the middle of the page, its lines still flush left */
         }
         .pm a.is-from b, .pm a.is-from .t { color: var(--accent); }   /* the screen you came from */
         .pm a.is-from .ar { opacity: 1; transform: translateX(4px); }
@@ -104,7 +105,7 @@
                     <li><a href="./#positionings"><b>03</b><span class="t">Research Positioning</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li><a href="./#research-projects"><b>04</b><span class="t">Research Projects</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li><a href="./#civilisational-papers"><b>05</b><span class="t">The Civilisational Papers</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
-                    <li><a href="./#critical-conceptual-engineering"><b>06</b><span class="t">Critical Conceptual Engineering</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
+                    <li><a href="./#fearful-symmetries"><b>06</b><span class="t">Critical Philosophy</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li><a href="./#global-maxima"><b>07</b><span class="t">Global Maxima</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li><a href="./#reading-lists"><b>08</b><span class="t">Reading Lists</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>
                     <li><a href="./#contact"><b>09</b><span class="t">Contact</span><span class="ar" aria-hidden="true"><svg class="nav-ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg></span></a></li>

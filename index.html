@@ -1121,7 +1121,7 @@
             <li><a href="#positionings" data-screen="2"><b>03</b><span class="mt">Research Positioning</span></a></li>
             <li><a href="#research-projects" data-screen="4"><b>04</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#civilisational-papers" data-screen="7"><b>05</b><span class="mt">The Civilisational Papers</span></a></li>
-            <li><a href="#critical-conceptual-engineering" data-screen="15"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
+            <li><a href="#fearful-symmetries" data-screen="14"><b>06</b><span class="mt">Critical Philosophy</span></a></li>
             <li><a href="#global-maxima" data-screen="17"><b>07</b><span class="mt">Global Maxima</span></a></li>
             <li><a href="#reading-lists" data-screen="18"><b>08</b><span class="mt">Reading Lists</span></a></li>
             <li><a href="#contact" data-screen="19"><b>09</b><span class="mt">Contact</span></a></li>
@@ -1911,8 +1911,8 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); if (!open) menuBtn.classList.remove('chev-d'); };
-        const SECTIONS = [0, 1, 2, 4, 7, 15, 17, 18, 19];   // the menu's sections: the first screen of each
-        const sectionOf = (at) => (at === 14 || at === 16) ? 17 : SECTIONS.filter(n => n <= at).pop();   // the Global Maxima collections (Fearful Symmetries; Critical EA & Disputes of Progress) count as Global Maxima
+        const SECTIONS = [0, 1, 2, 4, 7, 14, 17, 18, 19];   // the menu's sections: the first screen of each
+        const sectionOf = (at) => SECTIONS.filter(n => n <= at).pop();   // Critical Philosophy runs from Fearful Symmetries to Critical EA & Disputes of Progress
         let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
             const at = screenAt();
