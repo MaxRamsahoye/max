@@ -369,11 +369,11 @@
         @media (max-aspect-ratio: 1/1) { body .screen-more .wpn-a .wpn-intro { white-space: normal; font-size: 18px; } }   /* phones: the intro wraps */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 800px) { .screen-more .wpn .wpn-in { padding-top: 22px; padding-bottom: 18px; } .screen-more .wpn-h { font-size: clamp(30px, 5.4vh, 44px); margin-bottom: 10px; } .screen-more .wpn-intro { margin-bottom: 10px; font-size: clamp(15px, 2.4vh, 18px); } .er-sel .er { padding: 4px 0 4px 2.6em; row-gap: 0; } .er-sel .er-n { top: 4px; } .er-sel .er-t { font-size: clamp(15px, 2.35vh, 18px); } .er-sel .er-d { font-size: 12.5px; } .er-g { padding-bottom: 4px; } .er-sel .er + .er-g { margin-top: 10px; } .screen-more .wpn-b .er { padding: 7px 0; } .screen-more .wpn-b .er-t { font-size: clamp(17px, 2.9vh, 21px); } .screen-more .wpn-b .er-d { font-size: 13.5px; } }   /* short windows: both lists still fit */
         @media (min-aspect-ratio: 1001/1000) {   /* Selected Materials above Reading Lists: two bands across the screen */
-            .screen-more .wsplit { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+            .screen-more .wsplit { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 3fr) minmax(min-content, 2fr); }   /* the height shared 3:2, each band's content centred in it */
             .screen-more .wpn { align-items: center; justify-content: flex-start; } body.flat-bands .screen-more .wpn-b { border-left: 0; border-top: 1px solid var(--band-rule); }
             .screen-more .wpn .wpn-in, .screen-more .wpn.wpn-a .wpn-in { max-width: none; min-height: 0; padding: 0 max(88px, 6vw); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
             .screen-more .wpn.wpn-a .wpn-in { padding-top: clamp(64px, 9vh, 96px); padding-bottom: clamp(20px, 3vh, 36px); }
-            .screen-more .wpn.wpn-b .wpn-in { padding-top: clamp(20px, 3vh, 36px); padding-bottom: clamp(36px, 6vh, 72px); }
+            .screen-more .wpn.wpn-b .wpn-in { padding-top: clamp(20px, 3vh, 36px); padding-bottom: clamp(44px, 7vh, 80px); }
             .screen-more .wpn-in > .er-list { grid-column: 1 / -1; } .screen-more .wpn-a .wpn-in > * { max-width: none; }
             .screen-more .wpn-h { font-size: clamp(30px, min(2.8vw, 4.6vh), 48px); margin-bottom: 8px; }
             body .screen-more .wpn .wpn-intro { font-size: clamp(15px, min(1.1vw, 2vh), 18px); white-space: normal; margin-bottom: clamp(10px, 2vh, 22px); }
