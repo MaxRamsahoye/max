@@ -660,6 +660,11 @@
             body .screen-four .s4 .cd-d { order: 1; margin-top: clamp(16px, 2.6vh, 28px); }
             body .screen-four .s4 .cd-go { order: 2; margin-top: clamp(30px, 4.8vh, 52px); }
         }
+        @media (min-width: 761px) {   /* Critical Conceptual Engineering: concepts and definition half and half; the top band in the lighter red, the definition in the darker */
+            body .screen-four .s4.s4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            body .screen-four .s4 .s4-top.s4-top { background-color: var(--band-deep); }
+            body .screen-four .s4 .s4-bot.s4-bot { background-color: var(--band-edge); }
+        }
         .band-deep .band-h { margin-bottom: clamp(16px, 2.6vh, 34px); }
         /* Screen four reads larger, with more room between its parts */
         .screen-four .close { max-width: 940px; font-size: clamp(21px, 1.85vw, 27px); }
