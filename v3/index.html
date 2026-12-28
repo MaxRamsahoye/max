@@ -167,6 +167,7 @@
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) { .duo.comp:has(.q3:hover) { grid-template-columns: 1.1fr 0.9fr; } .duo.comp:has(.q4:hover) { grid-template-columns: 0.9fr 1.1fr; } }
         .trio.comp3 .cp-t { --q: #2f6fb8; }   /* Triplicates in a mid blue, deep enough for white text and lines */ @media (min-aspect-ratio: 1001/1000) { body .screen-comp3 .q-title { white-space: normal; max-width: calc(100vw / 3 - 100px); line-height: 1.1; } }   /* the title kept within the blue panel */    .trio.comp3 .cp-c { --q: #dd6a1f; } .trio.comp3 .cp-m { --q: #9b1028; }
         .duo.trio { grid-template-columns: 1fr 1fr 1fr; }
+        .duo.q-locked > .quad > .q-in { width: var(--qw, 100%); max-width: none; flex: none; }   /* the text width fixed while a panel grows or shrinks */
         @media (hover: hover) and (min-aspect-ratio: 1001/1000) {
             .trio:has(.trio-wa:hover) { grid-template-columns: 1.1fr 0.95fr 0.95fr; }
             .trio:has(.trio-wb:hover) { grid-template-columns: 0.95fr 1.1fr 0.95fr; }
@@ -2086,6 +2087,30 @@
             document.body.classList.toggle('over-white', !!e.target.closest('.q2'));
         });
         document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        /* Expanding panels: each panel's text keeps the width it has at rest (no wider than the panel ever gets when it shrinks), so hovering
+           grows or shrinks only the space around the text and no line rewraps */
+        (() => {
+            const wide = matchMedia('(hover: hover) and (min-aspect-ratio: 1001/1000)');
+            const lock = () => {
+                document.querySelectorAll('.duo').forEach(duo => {
+                    const quads = [...duo.querySelectorAll(':scope > .quad')];
+                    if (!wide.matches) { quads.forEach(q => q.style.removeProperty('--qw')); duo.classList.remove('q-locked'); return; }
+                    if (duo.matches(':has(> .quad:hover)')) return;   /* measure only at rest */
+                    const f = duo.matches('.trio, .pfn') ? 0.95 : 0.9;   /* how far a panel shrinks when a neighbour is hovered */
+                    duo.classList.remove('q-locked');
+                    const sizes = quads.map(q => { const qi = q.querySelector(':scope > .q-in'); if (!qi) return null; const cs = getComputedStyle(qi);
+                        return { q, w: qi.getBoundingClientRect().width, pl: parseFloat(cs.paddingLeft), pr: parseFloat(cs.paddingRight), qw: q.getBoundingClientRect().width }; });
+                    sizes.forEach(z => { if (!z || !z.w) return;
+                        const content = Math.min(z.w - z.pl - z.pr, z.qw * f - z.pl - Math.min(24, z.pr));
+                        z.q.style.setProperty('--qw', Math.floor(content + z.pl + z.pr) + 'px'); });
+                    duo.classList.add('q-locked');
+                });
+            };
+            let raf = 0; const soon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(lock); };
+            lock(); addEventListener('resize', soon); wide.addEventListener('change', soon);
+            document.fonts && document.fonts.ready.then(soon); addEventListener('load', soon);
+            document.querySelectorAll('.duo').forEach(d => d.addEventListener('pointerleave', () => { if (!d.classList.contains('q-locked')) soon(); }));
+        })();
     </script>
     <script src="../topo.js"></script>
     <script src="../piano.js"></script>
