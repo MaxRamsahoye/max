@@ -268,6 +268,16 @@
         .gmd-p .gmd-k { margin-bottom: 6px; }
         .gmd-t { font-family: var(--serif); font-size: clamp(16.5px, min(1.42vw, 2.5vh), 29px); line-height: 1.15; }
         .gmd-s { margin-top: 6px; font-size: clamp(13px, min(0.95vw, 1.7vh), 18px); line-height: 1.4; opacity: 0.85; }
+        /* The Global Maxima collections: the same two panels as Global Maxima, each in its own colours */
+        .screen-gmc .gmd-l { background-color: var(--gl); } .screen-gmc .gmd-r { background-color: var(--gr); } .screen-gmc .gmd-k, .screen-gmc .gmd-more .wpn-all span { color: var(--gk); }
+        .screen-gfs { --gl: #000000; --gr: #141414; --gk: #ea580c; }
+        .screen-gea { --gl: #a30000; --gr: #cc0000; --gk: #ffd2c7; }
+        .screen-gdp { --gl: #4a0a12; --gr: #6b0f1a; --gk: #f4c7cc; }
+        .screen-gmc { color: #fbf6ec; } .screen-gmc .screen-arrow { color: #fbf6ec; }
+        .gmc-foot { margin-top: auto; padding-top: clamp(20px, 4vh, 40px); border-top: 1px solid rgba(251, 246, 236, 0.2); } .gmc-foot .gmd-k { margin-top: clamp(12px, 2vh, 20px); } .gmc-foot .gmd-more { margin-top: 0; }
+        .gmc-one .gmd-rin { columns: 1; max-width: 640px; } .gmc-one .gmd-p:last-child { border-bottom: 0; }
+        .screen-gmc .gmd-h { font-size: clamp(38px, min(3.9vw, 7vh), 84px); line-height: 0.95; }   /* each word of the title within the panel */
+        .gmc-soon { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(20px, min(1.8vw, 3.2vh), 34px); line-height: 1.3; opacity: 0.85; }
         .gmd-p:hover .gmd-t, .gmd-p:focus-visible .gmd-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         @media (max-height: 760px) and (min-aspect-ratio: 1001/1000) { .gmd-s { display: none; } }
         @media (max-aspect-ratio: 1/1) { .gmd { grid-template-columns: minmax(0, 1fr); } .gmd-l { padding: 96px 20px 40px 64px; } .gmd-cols { margin-top: 32px; } .gmd-r { padding: 40px 20px 56px 64px; } .gmd-rin { columns: 1; } }
@@ -1016,8 +1026,8 @@
             <li><a href="#civilisational-papers" data-screen="7"><b>05</b><span class="mt">The Civilisational Papers</span></a></li>
             <li><a href="#critical-conceptual-engineering" data-screen="14"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
             <li><a href="#global-maxima" data-screen="15"><b>07</b><span class="mt">Global Maxima</span></a></li>
-            <li><a href="#more" data-screen="16"><b>08</b><span class="mt">More</span></a></li>
-            <li><a href="#contact" data-screen="17"><b>09</b><span class="mt">Contact</span></a></li>
+            <li><a href="#more" data-screen="19"><b>08</b><span class="mt">More</span></a></li>
+            <li><a href="#contact" data-screen="20"><b>09</b><span class="mt">Contact</span></a></li>
         </ol>
     </nav>
     <div class="corner top right"><button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle theme (or press t)"><span class="note" aria-hidden="true">Toggle theme <kbd>T</kbd> · bands <kbd>B</kbd></span></button></div>
@@ -1335,6 +1345,61 @@
             </div>
             <button class="screen-arrow" type="button" data-to="16" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
+        <section class="screen screen-writings screen-gmc screen-gfs" aria-labelledby="gfs-h">
+            <div class="gmd gmc">
+                <div class="gmd-l">
+                    <p class="gmd-k">Global Maxima · Collection</p>
+                    <h3 class="gmd-h" id="gfs-h">Fearful<br>Symmetries</h3>
+                    <p class="gmd-intro">Framing cybernetic parallels between systems and modernising philosophical thought experiments.</p>
+                    <div class="gmc-foot">
+                        <p class="gmd-k">Five posts</p>
+                        <div class="gmd-more"><a class="wpn-all" href="https://globalmaximum.substack.com/s/fearful-symmetries" target="_blank" rel="noopener">The collection <span aria-hidden="true">→</span></a></div>
+                    </div>
+                </div>
+                <div class="gmd-r"><div class="gmd-rin">
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/hayeks-great-wall-under-siege-in" target="_blank" rel="noopener"><span class="gmd-k">9 Nov</span><span class="gmd-t">Hayek’s Great Wall: Under Siege in the Age of AI?</span><span class="gmd-s">Markets, Superintelligence &amp; the Economic Calculation Problem</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-capital-ai-capitalism-as-an-unaligned" target="_blank" rel="noopener"><span class="gmd-k">9 Nov</span><span class="gmd-t">The Capital-AI: Capitalism as an Unaligned Artificial Superintelligence</span><span class="gmd-s">A Critical Cybernetic Theory-Fiction of Techno-Capital Acceleration</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/universal-dynamics-emergentism-and" target="_blank" rel="noopener"><span class="gmd-k">1 Nov</span><span class="gmd-t">Universal Dynamics: Emergentism &amp; Cyberneticism</span><span class="gmd-s">Across systems, scales and substrates</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-ship-of-theseus-of-the-state" target="_blank" rel="noopener"><span class="gmd-k">30 Oct</span><span class="gmd-t">The Ship of Theseus of the State</span><span class="gmd-s">A Philosophical Metaphor for the AI Transition</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-twin-neural-problem" target="_blank" rel="noopener"><span class="gmd-k">30 Oct</span><span class="gmd-t">The Twin Neural Problem</span><span class="gmd-s">Mastery over neural networks in the human and the machine</span></a>
+                </div></div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+        <section class="screen screen-writings screen-gmc screen-gea" aria-labelledby="gea-h">
+            <div class="gmd gmc gmc-one">
+                <div class="gmd-l">
+                    <p class="gmd-k">Global Maxima · Collection</p>
+                    <h3 class="gmd-h" id="gea-h">Critical<br>Effective<br>Altruism</h3>
+                    <p class="gmd-intro">A critique of effective altruism’s capitalist realism: its assumptions about the morality and immutability of capitalism.</p>
+                    <div class="gmc-foot">
+                        <p class="gmd-k">One post</p>
+                        <div class="gmd-more"><a class="wpn-all" href="https://globalmaximum.substack.com/archive" target="_blank" rel="noopener">All posts <span aria-hidden="true">→</span></a></div>
+                    </div>
+                </div>
+                <div class="gmd-r"><div class="gmd-rin">
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-k">17 Nov</span><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                </div></div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
+        <section class="screen screen-writings screen-gmc screen-gdp" aria-labelledby="gdp-h">
+            <div class="gmd gmc gmc-one">
+                <div class="gmd-l">
+                    <p class="gmd-k">Global Maxima · Collection</p>
+                    <h3 class="gmd-h" id="gdp-h">Disputes<br>of Progress</h3>
+                    <p class="gmd-intro">Disputing progress studies: the causes of scientific, technological and economic progress, and whether to accelerate it.</p>
+                    <div class="gmc-foot">
+                        <p class="gmd-k">Forthcoming</p>
+                        <div class="gmd-more"><a class="wpn-all" href="https://globalmaximum.substack.com/subscribe" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">→</span></a></div>
+                    </div>
+                </div>
+                <div class="gmd-r"><div class="gmd-rin">
+                    <p class="gmc-soon">The first posts in this collection are forthcoming.</p>
+                </div></div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="19" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-writings screen-more" aria-label="Further Writings and Reading Lists">
             <div class="wsplit">
                 <div class="wpn wpn-a">
@@ -1360,7 +1425,7 @@
                     </div>
                 </div>
             </div>
-            <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="20" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
         <section class="screen screen-five" aria-labelledby="contact-h">
@@ -1687,7 +1752,7 @@
         // Each screen has its own address: #about, #research-projects, #critical-conceptual-engineering, #companions, #more, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'more', 'contact'];
+        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'fearful-symmetries', 'critical-effective-altruism', 'disputes-of-progress', 'more', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         let startPos = 'positioning';
         const startScreen = (() => {
@@ -1773,7 +1838,7 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); if (!open) menuBtn.classList.remove('chev-d'); };
-        const SECTIONS = [0, 1, 2, 4, 7, 14, 15, 16, 17];   // the menu's sections: the first screen of each
+        const SECTIONS = [0, 1, 2, 4, 7, 14, 15, 19, 20];   // the menu's sections: the first screen of each
         const sectionOf = (at) => SECTIONS.filter(n => n <= at).pop();
         let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
@@ -1790,12 +1855,12 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 7);
             document.body.classList.toggle('on-cpl', at === 8);
-            document.body.classList.toggle('on-gm', at === 15);
+            document.body.classList.toggle('on-gm', at >= 15 && at <= 18);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 14);
             document.body.classList.toggle('on-s5', at === 5 || at === 6 || (at >= 9 && at <= 13));
-            document.body.classList.toggle('on-s6', at === 16);
-            document.body.classList.toggle('on-s7', at === 17);
+            document.body.classList.toggle('on-s6', at === 19);
+            document.body.classList.toggle('on-s7', at === 20);
             if (at !== menuAt) { setMenu(false); menuAt = at; }   // a new screen folds the menu away
             setAddress(at);
             menuLinks.forEach(a => a.setAttribute('aria-current', +a.dataset.screen === sectionOf(at) ? 'true' : 'false'));
