@@ -985,7 +985,7 @@
         .corner.right { right: 36px; }
         /* The icon bar as a short vertical band on the left edge, in the bands' colour */
         @media (max-width: 760px) { body .side-band { display: none !important; } }   /* phones: no social bar on any screen */
-        .side-band { position: fixed; z-index: 5; left: 26px; width: 36px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; background-color: transparent; border-radius: 0 6px 6px 0; transition: background-color 0.4s ease; }
+        .side-band { position: fixed; z-index: 5; left: 26px; width: 36px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; background-color: transparent; border-radius: 0 6px 6px 0; transition: opacity 0.8s ease, background-color 0.4s ease; }
         .social-icon-link { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.75; transition: opacity 0.3s ease, color 0.4s ease; }
         .social-icon-link:hover, .social-icon-link:focus-visible { opacity: 1; color: var(--accent-color); outline: none; }
         .social-icon-link svg { width: 18px; height: 18px; }
