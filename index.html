@@ -380,7 +380,7 @@
         .er-sel .er { padding: clamp(5px, 0.85vh, 10px) 0; row-gap: 1px; } .er-sel .er-t { font-size: clamp(16px, min(1.35vw, 2.2vh), 22px); } .er-sel .er-d { font-size: clamp(13px, min(0.95vw, 1.6vh), 15.5px); opacity: 0.8; }   /* eight readings: a tighter list */
         .er-g { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 0 0 clamp(6px, 1vh, 10px); font-family: var(--caps); font-size: clamp(10.5px, 0.78vw, 12.5px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; } .er-sel .er + .er-g { margin-top: clamp(14px, 2.6vh, 30px); }   /* Selected Materials in groups */
         .er-sel .er { display: block; position: relative; padding-left: 2.6em; } .er-sel .er-n { position: absolute; left: 0; top: clamp(5px, 0.85vh, 10px); } .er-sel .er-t, .er-sel .er-d { display: inline; } .er-sel .er-d { white-space: nowrap; } .er-sel .er-d::before { content: '  \2014  '; white-space: pre; }   /* ten readings: each reading's author on the line with its title */
-        .screen-more .wpn-a .wpn-in { container-type: inline-size; } body .screen-more .wpn-a .wpn-intro { white-space: nowrap; font-size: min(clamp(18px, min(1.45vw, 2.6vh), 22px), 3.05cqi); }   /* the left intro on one line */
+        .screen-more .wpn-a .wpn-in { container-type: inline-size; } body .screen-more .wpn-a .wpn-intro { white-space: nowrap; font-size: min(clamp(18px, min(1.45vw, 2.6vh), 22px), 2.88cqi); } .wpn-n { opacity: 0.7; }   /* the left intro on one line */
         @media (max-aspect-ratio: 1/1) { body .screen-more .wpn-a .wpn-intro { white-space: normal; font-size: 18px; } }   /* phones: the intro wraps */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 800px) { .screen-more .wpn .wpn-in { padding-top: 22px; padding-bottom: 18px; } .screen-more .wpn-h { font-size: clamp(30px, 5.4vh, 44px); margin-bottom: 10px; } .screen-more .wpn-intro { margin-bottom: 10px; font-size: clamp(15px, 2.4vh, 18px); } .er-sel .er { padding: 4px 0; row-gap: 0; } .er-sel .er-t { font-size: clamp(15px, 2.35vh, 18px); } .er-sel .er-d { font-size: 12.5px; } .er-g { padding-bottom: 4px; } .er-sel .er + .er-g { margin-top: 10px; } .screen-more .wpn-b .er { padding: 7px 0; } .screen-more .wpn-b .er-t { font-size: clamp(17px, 2.9vh, 21px); } .screen-more .wpn-b .er-d { font-size: 13.5px; } }   /* short windows: both lists still fit */
         .gp-in .gp-epi { font-size: min(clamp(16px, min(1.3vw, 2.3vh), 24px), 3.8cqi); }   /* the quote never runs past two lines */
@@ -1583,14 +1583,14 @@
                 <div class="wpn wpn-a">
                     <div class="wpn-in">
                         <h3 class="wpn-h">Selected Materials</h3>
-                        <p class="wpn-intro">My highest recommendations, from <a href="https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/" target="_blank" rel="noopener">the Civilisational Reading List</a>:</p>
+                        <p class="wpn-intro">My highest recommendations <span class="wpn-n" data-count=".er-sel .er">(11)</span>, from <a href="https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/" target="_blank" rel="noopener">the Civilisational Reading List</a>:</p>
                         <div class="er-list er-sel">
                             <p class="er-g"><span>Philosophy of Technology &amp; World-Systems Theory</span><span class="er-gn">05</span></p>
                             <a class="er" href="https://www.allandafoe.com/technologicaldeterminism" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">On Technological Determinism: A Typology, Scope Conditions, and a Mechanism</span><span class="er-d">Allan Dafoe (2015)</span></a>
                             <a class="er" href="https://nickbostrom.com/papers/vulnerable.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Vulnerable World Hypothesis</span><span class="er-d">Nick Bostrom (2019)</span></a>
                             <a class="er" href="https://dl.acm.org/doi/10.1145/3461702.3462581" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Feeding the Beast: Superintelligence, Corporate Capitalism &amp; The End of Humanity</span><span class="er-d">Dominic Legget (2021)</span></a>
-                            <a class="er" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Development in Progress</span><span class="er-d">The Consilience Project (2024)</span></a>
                             <a class="er" href="https://civilizationemerging.com/new-economics-series-3/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">When the System Is the Source of the Problems: Case Studies</span><span class="er-d">Daniel Schmachtenberger (2017)</span></a>
+                            <a class="er" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Development in Progress</span><span class="er-d">The Consilience Project (2024)</span></a>
                             <p class="er-g"><span>Post-Scarcity, Competition &amp; Conflict</span><span class="er-gn">03</span></p>
                             <a class="er" href="https://jacobin.com/2011/12/four-futures" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Four Futures</span><span class="er-d">Peter Frase (2011)</span></a>
                             <a class="er" href="http://www.econ.yale.edu/smith/econ116a/keynes1.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Economic Possibilities for Our Grandchildren</span><span class="er-d">John Maynard Keynes (1930)</span></a>
@@ -1605,7 +1605,7 @@
                 <div class="wpn wpn-b">
                     <div class="wpn-in">
                         <h3 class="wpn-h">Reading Lists</h3>
-                        <p class="wpn-intro">Courses and reading lists I have put together on coordination, effective altruism and the metacrisis:</p>
+                        <p class="wpn-intro">Courses and reading lists <span class="wpn-n" data-count=".screen-more .wpn-b .er">(4)</span> I have put together on coordination, effective altruism and the metacrisis:</p>
                         <div class="er-list">
                             <a class="er" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Civilisational Reading List</span><span class="er-d">An entry into the civilisation research paradigm: fifty-nine readings in ten sections.</span></a>
                             <a class="er" href="https://docs.google.com/document/d/1Ycc9ONbqi7IqL4yHg86EteVg3NJBaySBMA-Q8bXPAXA/edit?usp=sharing" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Sensemaking Summerschool: The Metacrisis and Metamodernism</span><span class="er-d">For a foundational understanding of the current civilisational condition we are in.</span></a>
@@ -2405,7 +2405,8 @@
         })();
     </script>
     <script>
-        (() => {   /* Selected Materials: each group's count from its readings */
+        (() => {   /* Selected Materials: each group's count from its readings; the intros' counts too */
+            document.querySelectorAll('.wpn-n[data-count]').forEach(c => { c.textContent = '(' + document.querySelectorAll(c.dataset.count).length + ')'; });
             document.querySelectorAll('.er-sel .er-g').forEach(g => { let n = 0, e = g.nextElementSibling; while (e && e.classList.contains('er')) { n++; e = e.nextElementSibling; } const c = g.querySelector('.er-gn'); if (c) c.textContent = String(n).padStart(2, '0'); });
         })();
     </script>
