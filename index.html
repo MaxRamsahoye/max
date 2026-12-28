@@ -351,6 +351,9 @@
         @media (max-aspect-ratio: 1/1) { .gmd { grid-template-columns: minmax(0, 1fr); } .gmd-l { padding: 96px 20px 40px 64px; } .gmd-cols { margin-top: 32px; } .gmd-r { padding: 40px 20px 56px 64px; } .gmd-rin { columns: 1; } }
         @media (min-aspect-ratio: 1001/1000) { .screen-gm .gmd-l, body.band-rail .screen-gm .gmd-l { display: grid; grid-template-columns: max-content; justify-content: center; align-content: center; padding: clamp(40px, 7vh, 80px) clamp(32px, 3.6vw, 56px); } }   /* Global Maxima: the left panel's content centred, vertically and horizontally */ @media (min-aspect-ratio: 1001/1000) { .screen-gm .gmd-l .gmd-intro { width: 0; min-width: 100%; text-wrap: balance; } }   /* the column is as wide as the title; the intro wraps within it */
         .gm-brand { display: flex; align-items: center; gap: 0.75em; } .gm-ss { flex: none; width: 1.6em; height: 1.6em; } .screen-gm .gmd-l .gm-brand { margin-bottom: clamp(22px, 4vh, 44px); } .screen-gm .gmd-l .gm-url { font-size: clamp(15px, min(1.15vw, 2vh), 20px); }   /* the label further above the title; a larger URL */   /* Global Maxima: the Substack mark before its label */
+        .screen-gm .gmd-r { position: relative; } .gm-total { margin: 0; } .gm-total-n { color: #fbf6ec; }   /* Global Maxima: the total number of posts */
+        @media (min-aspect-ratio: 1001/1000) { .gm-total { position: absolute; top: 44px; transform: translateY(-50%); left: calc(clamp(56px, 9vw, 200px) + max(0px, (100% - 2 * clamp(56px, 9vw, 200px) - 1040px) / 2)); } }   /* on the line of the menu and theme buttons, over the first column */
+        @media (max-aspect-ratio: 1/1) { .gm-total { margin-bottom: 28px; } @media (max-width: 760px) { .gm-total { } } }
         body.band-rail .screen-gm .gmd-l { padding-left: max(32px, calc(clamp(88px, 9.7vw, 140px) - var(--rail))); }
         /* Critical Conceptual Engineering in red, as Global Maxima is in orange: light text, pale accents, whatever the theme or band setting */
         body .screen-four { --band-edge: #7f1d1d; --band-deep: #b91c1c; --text-main: #fbf6ec; --band-rule: rgba(251, 246, 236, 0.22); color: #fbf6ec; }
@@ -1114,7 +1117,7 @@
         .down:hover .note, .down:focus-visible .note { transform: translate(-50%, 0); }
         .screen-three .screen-arrow .note, .screen-comp .screen-arrow .note, .screen-comp3 .screen-arrow .note { background-color: #f3efe6; color: #111111; }
         /* Screen three: the menu button steps aside; the header band rises after three seconds, and comes back when the pointer goes where it was */
-        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .corner.top.right, body.on-s4 .side-band, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band, body.on-s7 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
+        body.on-s3 .site-menu, body.on-s3 .side-band, body.on-s3 .corner.top.right, body.on-s4 .side-band, body.on-s5 .site-menu, body.on-s5 .corner.top.right, body.on-s5 .side-band, body.on-s7 .side-band { opacity: 0; pointer-events: none; }   /* screen three keeps only its panels; screen four drops the theme button */
         .screen-three { overflow: hidden; }
         .corner { position: fixed; z-index: 5; font-size: 1.05rem; }
         @media (max-width: 760px) { body .site-menu { top: 18px; left: 16px; } body .side-band { left: 16px; } body .corner.top { top: 25px; } body .corner.right { right: 22px; } body .screen-arrow { right: 20px; bottom: 22px; } }   /* phones keep the corners a little tighter */
@@ -1522,7 +1525,7 @@
                         <a class="wpn-all gm-url" href="https://globalmaximum.substack.com/" target="_blank" rel="noopener">globalmaximum.substack.com <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
-                <div class="gmd-r"><div class="gmd-rin gm-cats">
+                <div class="gmd-r"><p class="gmd-k gm-total"><span class="gm-total-n">17</span> Posts</p><div class="gmd-rin gm-cats">
                     <div class="gm-stack">
                         <div class="gm-cat"><p class="gmd-k"><span class="gm-ct"><a href="https://globalmaximum.substack.com/s/metacrisis-theory" target="_blank" rel="noopener">Metacrisis Conceptual Deconfusion</a></span><span class="gm-n">06</span></p>
                             <a class="gmd-p" href="https://globalmaximum.substack.com/p/the-wisdom-gaps-moral-structural" target="_blank" rel="noopener"><span class="gmd-t">The Wisdom Gaps: Moral, Structural, Epistemic</span><span class="gmd-s">Conceptual Deconfusion &amp; Differentiation</span></a>
@@ -2344,5 +2347,6 @@
             level(); addEventListener('resize', level); document.fonts && document.fonts.ready.then(level);
         })();
     </script>
+    <script>(() => { const n = document.querySelector('.gm-total-n'); if (n) n.textContent = document.querySelectorAll('.gm-cats .gmd-p').length; })();</script>
 </body>
 </html>
