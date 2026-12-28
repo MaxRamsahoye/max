@@ -732,12 +732,13 @@
         body .screen-pos .band { padding-top: clamp(28px, 5vh, 64px); }
         .pos-tab { position: relative; height: 100%; display: flex; align-items: center; gap: 10px; padding: 0 clamp(16px, 2vw, 34px); border: 0; background: none; color: var(--text-main); opacity: 0.55; font-family: var(--caps); font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.3s ease; }
         .pos-tab b { font-weight: 500; color: inherit; }
+        @media (max-width: 820px) { .pos-tab .pt-x { display: none; } .pos-tabs ul { width: 100%; } .pos-tabs li { flex: 1 1 0; display: flex; } .pos-tab { flex: 1 1 auto; justify-content: center; padding: 0 6px; gap: 7px; letter-spacing: 0.1em; } }   /* on a phone the three tabs in short form, all in view */
         .pos-tab:hover, .pos-tab:focus-visible { opacity: 0.85; }
         .pos-tab.is-on { opacity: 1; }
         .pos-tab.is-on b { color: #ea580c; }
         .pos-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #ea580c; transform: scaleX(0); transition: transform 0.35s ease; }
         .pos-tab.is-on::after { transform: scaleX(1); }
-        @media (max-width: 900px) { .pos-tabs { top: 64px; height: 48px; overflow-x: auto; scrollbar-width: none; } .pos-tabs ul { margin: 0; padding: 0 16px; } .screen:has(> .pos-tabs) { padding-top: 112px; } }
+        @media (max-width: 900px) { .pos-tabs { pointer-events: auto; top: 64px; height: 48px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .pos-tabs::-webkit-scrollbar { display: none; } .pos-tabs ul { margin: 0; padding: 0 16px; } .screen:has(> .pos-tabs) { padding-top: 112px; } }
         .pos2 .pd-k { color: var(--text-main); }   /* the Positioning screens' labels all in the text colour, no orange */
         .pos2-head .band-h.pos-t { margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, min(3.4vw, 5.6vh), 62px); letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
         .pos2-head .band-h.pos-sub { margin: clamp(14px, 2.4vh, 24px) 0 0; font-size: clamp(20px, min(1.9vw, 3.1vh), 30px); }   /* the opening sentence in its earlier style, under the title */
@@ -1052,7 +1053,7 @@
         </section>
 
         <section class="screen screen-pos" aria-labelledby="pos-h">
-            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab is-on" data-pos="positioning" aria-current="true"><b>I</b>The Two Subcultures</button></li><li><button type="button" class="pos-tab" data-pos="lineage"><b>II</b>The Cybernetic Economics Lineage</button></li><li><button type="button" class="pos-tab" data-pos="integral"><b>III</b>Integral Civilisation</button></li></ul></nav>
+            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab is-on" data-pos="positioning" aria-current="true"><b>I</b><span class="pt-x">The Two </span>Subcultures</button></li><li><button type="button" class="pos-tab" data-pos="lineage"><b>II</b><span class="pt-x">The Cybernetic Economics </span>Lineage</button></li><li><button type="button" class="pos-tab" data-pos="integral"><b>III</b>Integral<span class="pt-x"> Civilisation</span></button></li></ul></nav>
             <p class="pos-k">Positioning I · <span>Noospheres</span></p>
             <div class="band band-main band-pos">
                 <div class="wrap">
@@ -1074,7 +1075,7 @@
         </section>
 
         <section class="screen screen-lin pos-off" aria-labelledby="lin-h">
-            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab" data-pos="positioning"><b>I</b>The Two Subcultures</button></li><li><button type="button" class="pos-tab is-on" data-pos="lineage" aria-current="true"><b>II</b>The Cybernetic Economics Lineage</button></li><li><button type="button" class="pos-tab" data-pos="integral"><b>III</b>Integral Civilisation</button></li></ul></nav>
+            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab" data-pos="positioning"><b>I</b><span class="pt-x">The Two </span>Subcultures</button></li><li><button type="button" class="pos-tab is-on" data-pos="lineage" aria-current="true"><b>II</b><span class="pt-x">The Cybernetic Economics </span>Lineage</button></li><li><button type="button" class="pos-tab" data-pos="integral"><b>III</b>Integral<span class="pt-x"> Civilisation</span></button></li></ul></nav>
             <p class="pos-k">Positioning II · <span>Legacies</span></p>
             <div class="band band-main band-lin">
                 <div class="wrap">
@@ -1092,7 +1093,7 @@
         </section>
 
         <section class="screen screen-lin screen-int pos-off" aria-labelledby="int-h">
-            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab" data-pos="positioning"><b>I</b>The Two Subcultures</button></li><li><button type="button" class="pos-tab" data-pos="lineage"><b>II</b>The Cybernetic Economics Lineage</button></li><li><button type="button" class="pos-tab is-on" data-pos="integral" aria-current="true"><b>III</b>Integral Civilisation</button></li></ul></nav>
+            <nav class="pos-tabs" aria-label="The three positionings"><ul><li><button type="button" class="pos-tab" data-pos="positioning"><b>I</b><span class="pt-x">The Two </span>Subcultures</button></li><li><button type="button" class="pos-tab" data-pos="lineage"><b>II</b><span class="pt-x">The Cybernetic Economics </span>Lineage</button></li><li><button type="button" class="pos-tab is-on" data-pos="integral" aria-current="true"><b>III</b>Integral<span class="pt-x"> Civilisation</span></button></li></ul></nav>
             <p class="pos-k">Positioning III · <span>Integrations</span></p>
             <div class="band band-main band-lin">
                 <div class="wrap">
