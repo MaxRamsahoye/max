@@ -523,7 +523,11 @@
             .then(html => {
                 const groups = parseWritings(new DOMParser().parseFromString(html, 'text/html'));
                 if (!groups.length) throw new Error('no collections found');
-                render(groups); revealPage();
+                render(groups);
+                /* links that have moved since v.1: the Google Doc of The Capital-AI is now its own site */
+                const moved = { 'https://docs.google.com/document/d/1vgQ7Spju9YbNXACNIrzICYrWCX5KRLcYc83X3HO7RrE/': 'https://maxramsahoye.github.io/capital.ai/' };
+                document.querySelectorAll('#collections a[href]').forEach(a => { for (const k in moved) if (a.href.startsWith(k)) a.href = moved[k]; });
+                revealPage();
             })
             .catch(() => {
                 document.getElementById('collections').innerHTML = '<p class="status">The list couldn’t be loaded. <a href="v1/#writings">View the writings on v.1</a>.</p>';
