@@ -349,7 +349,7 @@
         /* Positioning I and II: no social bar */
         body.on-pos .side-band, body.on-cpl .side-band, body.on-gm .side-band { opacity: 0; pointer-events: none; }   /* no social bar on these screens, Global Maxima included */
         body.on-cpl .corner.top.right, body.no-theme-btn .corner.top.right { opacity: 0; pointer-events: none; }   /* nor on Critical Philosophy's third screen or Global Maxima */
-        .cce-total { margin: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cce-k, #dc143c); } .cce-total-n { color: var(--text-main); }   /* CCE: the total number of concepts */
+        .cce-total { margin: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cce-k, #dc143c); } .cce-total-n { color: var(--text-main); } .cce-more { margin-left: 0.6em; text-transform: none; letter-spacing: 0.03em; font-size: 1.1em; color: var(--text-main); opacity: 0.85; } .cce-more:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }   /* CCE: the total number of concepts */
         @media (min-aspect-ratio: 1001/1000) { body .screen-four { position: relative; } .cce-total { position: absolute; z-index: 3; top: 44px; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; } }   /* centred on the line of the menu and theme buttons */
         @media (max-aspect-ratio: 1/1) { .cce-total { display: none; } }   /* phones keep the label beside the concepts */
         body .screen-four.screen-four, body .screen-four.screen-four .s4, body .screen-four.screen-four .s4-top, body .screen-four.screen-four .s4-mid, body .screen-four.screen-four .s4-bot, body .screen-four.screen-four .s4-bot * { transition: none; }   /* CCE changes theme in one step, with no lagging box in the centre */
@@ -1392,7 +1392,7 @@
             <button class="screen-arrow" type="button" data-to="15" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
         <section class="screen screen-four" aria-labelledby="concepts-h">
-            <p class="cce-total"><span class="concept-count cce-total-n">32</span> Concepts</p>
+            <p class="cce-total"><span class="concept-count cce-total-n">32</span> Concepts <a class="cce-more" href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener">(+ more at civilisationtheory.map)</a></p>
             <div class="band band-deep s4">
                 <div class="s4-top"><div class="wrap">
                     <h2 class="band-h reveal" id="concepts-h" style="--i: 0"><em>Critical</em> Conceptual Engineering</h2>
