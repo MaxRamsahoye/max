@@ -279,6 +279,7 @@
         .gm-cat > .gmd-k { margin-bottom: clamp(12px, 2.2vh, 24px); padding-bottom: clamp(8px, 1.4vh, 14px); border-bottom: 1px solid rgba(251, 246, 236, 0.35); } .gm-cat > .gmd-k a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .gm-cat .gmd-p:last-child { border-bottom: 0; }
         .gmd-rin.gm-cats { row-gap: clamp(16px, 3.2vh, 40px); }   /* the three longer categories above, the two short ones side by side below */
+        .gm-stack:has(> .gm-cat > .gm-sub) { align-self: stretch; } .gm-stack > .gm-cat:has(> .gm-sub) { flex: 1 1 auto; display: flex; flex-direction: column; } .gm-cat > .gm-sub { margin-top: auto; margin-bottom: auto; } @media (min-aspect-ratio: 1001/1000) { .gm-stack > .gm-cat:has(> .gm-sub) { margin-bottom: calc(clamp(6px, 1.15vh, 14px) - clamp(16px, 3.2vh, 40px)); } }   /* the nested subcategory sits midway between the posts above it and the category below */
         .gm-sub { margin-left: clamp(14px, 1.6vw, 28px); padding-left: clamp(12px, 1.2vw, 20px); border-left: 1px solid rgba(251, 246, 236, 0.35); }   /* nested subcategory */
         .gm-sub-k { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 clamp(6px, 1.1vh, 12px); font-family: var(--caps); font-size: clamp(10px, 0.72vw, 13px); letter-spacing: 0.12em; text-transform: uppercase; color: #fed7aa; opacity: 0.9; }
         .gm-cat > .gmd-k { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .gm-n { flex: none; opacity: 0.75; }   /* each category's count at the right of its title */
@@ -361,6 +362,7 @@
         }
         @media (min-aspect-ratio: 1001/1000) {
             .gpair.gp3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .gp3 .gp.gp { justify-content: center; } .gp3 .gp-in .gmd-h.gmd-h { min-height: calc(var(--gp-lines, 2) * 1.08em); display: flex; align-items: flex-end; }   /* the three titles level: top-aligned panels, title boxes of one height (JS sets --gp-lines to the tallest) */
             .gp3 .gp { padding-left: clamp(26px, 2.8vw, 60px); padding-right: clamp(26px, 2.8vw, 60px); } .gp3 .gp-ea { padding-left: clamp(76px, 6.2vw, 120px); }
             .gp3 .gp-in .gmd-h.gmd-h { white-space: normal; font-size: clamp(28px, min(2.4vw, 4.3vh), 54px); line-height: 1.08; }   /* the titles wrap, all three at one size */
             .gp3 .gp-in .gp-epi { font-size: clamp(13px, min(1.05vw, 2vh), 20px); }
@@ -1456,9 +1458,9 @@
                     <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with actually-existing capitalism.</p>
                     <div class="gp-list">
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1p96cg9Fa-3OIGMj4S_WGlZ7iqO4Vswvjm9jVsZiwH2c/preview" target="_blank" rel="noopener"><span class="gmd-t">Pragmatic Utopianism: Doing Systems &amp; Society Better</span><span class="gmd-s">Principles of a progressive beneficentrist movement towards a post-capitalism and post-communism for the 21st century</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1p96cg9Fa-3OIGMj4S_WGlZ7iqO4Vswvjm9jVsZiwH2c/preview" target="_blank" rel="noopener"><span class="gmd-t">Pragmatic Utopianism: Doing Systems &amp; Society Better</span></a>
                     </div>
                     <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                 </div></div>
@@ -1466,11 +1468,11 @@
                     <h3 class="gmd-h" id="gser-h">Critical Systems Existential Risk Studies</h3>
                     <p class="gmd-intro">A heterodox alternative uniting critical theory and systems theory to identify the generative mechanisms of existential risk.</p>
                     <div class="gp-list">
-                    <a class="gmd-p" href="https://docs.google.com/document/d/15sDGsw6FLgL-JDksovOWZI_MFLvlb3Bv9BloUIODNtA/preview" target="_blank" rel="noopener"><span class="gmd-t">Seven Concepts for a Critical Systems Existential Risk Studies (CS/ER)</span><span class="gmd-s">A heterodox alternative uniting critical theory and systems theory to identify the generative mechanisms of existential risk</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1GpuOxRRFZjrRiPS03UfHRv02VwNhPd4fT1PD1BRolWI/preview" target="_blank" rel="noopener"><span class="gmd-t">The End of History?: The Missing (Critical) Theory of Power in AI Macrostrategy Research</span><span class="gmd-s">Without incorporating critical thought, Forethought will reproduce the problem of power it seeks to solve</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1uM7MUqZs7sMxqjk_o0uscOKirvOCGMKMkeuxRxgylJg/preview" target="_blank" rel="noopener"><span class="gmd-t">The Void of Viatopia: The Missing (Post-Capitalist) Political Vision in AI Macrostrategy Research</span><span class="gmd-s">Absent an actual plan for the form post-AGI society will take, Forethought will only produce vague philosophical notions, system-blind in their effect</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1yxtjCXXRHuLdNovXeq2WsHJvf4D_nAqTQjL5O5hGuVw/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-t">The Spectre of the Status Quo: The Missing (Hegemonic) Ideologies in S-Risk Studies</span><span class="gmd-s">Long-Term Risk from Post-Ideological Hyper-Normalisation</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1A3Nk1Z2_ED9pDkrVuOGaLJ1fDKAo1dOtBZOCdRdHVvU/preview" target="_blank" rel="noopener"><span class="gmd-t">The Player of Games: AGI as the Victory Condition of Class Warfare &amp; Exterminism as the Elite End-Game of Capitalism</span><span class="gmd-s">From permanent underclass to neomalthusian classicide, the default future of AI-capitalism does not look good for the 99%</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/15sDGsw6FLgL-JDksovOWZI_MFLvlb3Bv9BloUIODNtA/preview" target="_blank" rel="noopener"><span class="gmd-t">Seven Concepts for a Critical Systems Existential Risk Studies (CS/ER)</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1GpuOxRRFZjrRiPS03UfHRv02VwNhPd4fT1PD1BRolWI/preview" target="_blank" rel="noopener"><span class="gmd-t">The End of History?: The Missing (Critical) Theory of Power in AI Macrostrategy Research</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1uM7MUqZs7sMxqjk_o0uscOKirvOCGMKMkeuxRxgylJg/preview" target="_blank" rel="noopener"><span class="gmd-t">The Void of Viatopia: The Missing (Post-Capitalist) Political Vision in AI Macrostrategy Research</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1yxtjCXXRHuLdNovXeq2WsHJvf4D_nAqTQjL5O5hGuVw/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-t">The Spectre of the Status Quo: The Missing (Hegemonic) Ideologies in S-Risk Studies</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1A3Nk1Z2_ED9pDkrVuOGaLJ1fDKAo1dOtBZOCdRdHVvU/preview" target="_blank" rel="noopener"><span class="gmd-t">The Player of Games: AGI as the Victory Condition of Class Warfare &amp; Exterminism as the Elite End-Game of Capitalism</span></a>
                     </div>
                     <p class="gp-epi">‘The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest.’<span class="gp-by">— Ludwig von Mises, <em>Human Action</em></span></p>
                 </div></div>
@@ -2309,5 +2311,13 @@
     <script src="../topo.js"></script>
     <script src="../piano.js"></script>
     <script src="../sound.js"></script>
+    <script>
+        (() => {   /* Critical Philosophy 3: level the three panel titles by giving each the line count of the tallest */
+            const gp = document.querySelector('.gpair.gp3'); if (!gp) return;
+            const hs = [...gp.querySelectorAll('.gp-in > .gmd-h')];
+            const level = () => { gp.style.removeProperty('--gp-lines'); hs.forEach(h => h.style.minHeight = '0'); const n = Math.max(...hs.map(h => Math.round(h.offsetHeight / (parseFloat(getComputedStyle(h).fontSize) * 1.08)))); hs.forEach(h => h.style.minHeight = ''); gp.style.setProperty('--gp-lines', n); const ins = hs.map(h => h.parentElement); ins.forEach(x => x.style.minHeight = ''); if (innerWidth > innerHeight) { const m = Math.max(...ins.map(x => x.offsetHeight)); ins.forEach(x => x.style.minHeight = m + 'px'); } };
+            level(); addEventListener('resize', level); document.fonts && document.fonts.ready.then(level);
+        })();
+    </script>
 </body>
 </html>
