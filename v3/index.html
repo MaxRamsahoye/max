@@ -281,6 +281,7 @@
         .gmc-list .gmd-rin { max-width: 1120px; }
         /* Fearful Symmetries: the title in the middle on an orange axis, the five groups mirrored either side of it */
         .screen-gfs { background-color: #000000; }
+        body.theme-pure-white .screen-gfs, body.theme-pure-white .screen-gfs .fsx-ci { background-color: #ffffff; } body.theme-pure-white .screen-gfs, body.theme-pure-white .screen-gfs .screen-arrow { color: #111111; }   /* white on the white theme */
         .fsx { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 30vw) minmax(0, 1fr); align-items: center; padding: 0 clamp(28px, 4vw, 64px); }
         .fsx-side { display: flex; flex-direction: column; gap: clamp(10px, 2.2vh, 24px); padding: clamp(80px, 11vh, 120px) clamp(16px, 2.6vw, 44px) clamp(48px, 7vh, 80px); }
         .fsx-l { text-align: right; }
@@ -317,7 +318,6 @@
         body .screen-four .cd-kicker, body .screen-four .concept-list .ar { color: #fecaca; } body .screen-four .concept-list li.is-active a .ct.ct { color: #fecaca; }
         body .screen-four .concept-list li::before { background-color: #fecaca; }
         body .screen-four .screen-arrow { color: #fbf6ec; }
-        body .screen-four .s4-top.s4-top { background-color: #000; }
         body .screen-four { border-top: 1px solid color-mix(in srgb, #fbf6ec 20%, transparent); }   /* a rule above the black top band, between it and the screen before */   /* Critical Conceptual Engineering: the top band in black */
         body.flat-bands .screen-four .s4-top.s4-top { border-bottom: 0; } body.flat-bands .screen-four .s4-bot.s4-bot { border-left: 0; }   /* the reds give the structure: no dividing lines */
         /* Positioning I and II: no social bar */
@@ -1056,8 +1056,8 @@
             <li><a href="#positionings" data-screen="2"><b>03</b><span class="mt">Research Positioning</span></a></li>
             <li><a href="#research-projects" data-screen="4"><b>04</b><span class="mt">Research Projects</span></a></li>
             <li><a href="#civilisational-papers" data-screen="7"><b>05</b><span class="mt">The Civilisational Papers</span></a></li>
-            <li><a href="#critical-conceptual-engineering" data-screen="14"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
-            <li><a href="#global-maxima" data-screen="15"><b>07</b><span class="mt">Global Maxima</span></a></li>
+            <li><a href="#critical-conceptual-engineering" data-screen="15"><b>06</b><span class="mt">Critical Conceptual Engineering</span></a></li>
+            <li><a href="#global-maxima" data-screen="17"><b>07</b><span class="mt">Global Maxima</span></a></li>
             <li><a href="#reading-lists" data-screen="18"><b>08</b><span class="mt">Reading Lists</span></a></li>
             <li><a href="#contact" data-screen="19"><b>09</b><span class="mt">Contact</span></a></li>
         </ol>
@@ -1275,6 +1275,24 @@
             <button class="screen-arrow" type="button" data-to="14" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-writings screen-gmc screen-gfs" aria-labelledby="gfs-h">
+            <div class="fsx">
+                <div class="fsx-side fsx-l">
+                    <div class="gmc-g"><p class="gmd-k">Core</p><a href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener">The Capital-AI: Capitalism as an Unaligned Artificial Superintelligence</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evil" target="_blank" rel="noopener">The Capitalist Problem of Evil: Capitalism as Religion &amp; Capitalist Ideology as Secular Theodicy</a><a href="https://docs.google.com/document/d/10U0OvXVyr_qxpd-9jwLNIRH2ZFinu4I7kSb4fSo0je0/preview" target="_blank" rel="noopener">Capital Phenomenology: What Is It Like to Be Capitalism?</a></div>
+                    <div class="gmc-g"><p class="gmd-k">Capital-AI</p><a href="https://docs.google.com/document/d/1J7qUhhfoeI1bWVFggzr_0wlQBCayjmbN6sGIV86Ecqg/edit?usp=sharing" target="_blank" rel="noopener">Capitalism as an Inverse Mega-Mechanical Turk: A Machine Intelligence inside a Human Shell</a><a href="https://docs.google.com/document/d/1KlylnzbP9HZ8DpKxw51P1h3EzuV54VsSN7MA2DUJV-I/edit?usp=sharing" target="_blank" rel="noopener">Capital, Computing Megamachinery &amp; Superintelligence: Can Market Megamachines Think?</a></div>
+                </div>
+                <div class="fsx-c"><div class="fsx-ci">
+                    <p class="gp-epi">‘What immortal hand or eye, / Dare frame thy fearful symmetry?’<span class="gp-by">— William Blake, <em>The Tyger</em></span></p>
+                    <h3 class="gmd-h" id="gfs-h">Fearful<br>Symmetries</h3>
+                    <p class="gmd-intro">Framing cybernetic parallels between systems and modernising philosophical thought experiments.</p>
+                </div></div>
+                <div class="fsx-side fsx-r">
+                    <div class="gmc-g"><p class="gmd-k">Capitalist Problem of Evil</p><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evolutionary?authuser=0" target="_blank" rel="noopener">The Evolutionary Theodicy: Extended Order, Economic Calculation &amp; Epistemic Distance</a></div>
+                    <div class="gmc-g"><p class="gmd-k">Critical Alien Phenomenology</p><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands</a></div>
+                </div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="15" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-four" aria-labelledby="concepts-h">
             <div class="band band-deep s4">
                 <div class="s4-top"><div class="wrap">
@@ -1340,9 +1358,34 @@
                     </div>
                 </div></div>
             </div>
-            <button class="screen-arrow" type="button" data-to="15" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+            <button class="screen-arrow" type="button" data-to="16" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
         </section>
 
+        <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
+            <div class="gpair">
+                <div class="gp gp-ea"><div class="gp-in">
+                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
+                    <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
+                    <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
+                    <div class="gp-list">
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
+                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1p96cg9Fa-3OIGMj4S_WGlZ7iqO4Vswvjm9jVsZiwH2c/preview" target="_blank" rel="noopener"><span class="gmd-t">Pragmatic Utopianism: Doing Systems &amp; Society Better</span><span class="gmd-s">Principles of a progressive beneficentrist movement towards a post-capitalism and post-communism for the 21st century</span></a>
+                    </div>
+                </div></div>
+                <div class="gp gp-dp"><div class="gp-in">
+                    <p class="gp-epi">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
+                    <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
+                    <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
+                    <div class="gp-list">
+                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
+                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-t">Problem-Solution-Externality History</span></a>
+                    </div>
+                </div></div>
+            </div>
+            <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
+        </section>
         <section class="screen screen-writings screen-gm" aria-labelledby="gm-h">
             <div class="gmd">
                 <div class="gmd-l">
@@ -1371,50 +1414,6 @@
                     <a class="gmd-p" href="https://globalmaximum.substack.com/p/post-post-capitalism" target="_blank" rel="noopener"><span class="gmd-t">Post-Post-Capitalism</span><span class="gmd-s">Going meta- on the capitalism vs communism mind-prison</span></a>
                     <a class="gmd-p" href="https://globalmaximum.substack.com/p/human-alignment" target="_blank" rel="noopener"><span class="gmd-t">The Human Collective Intelligence Alignment Problem</span><span class="gmd-s">A collective problem we can collectively solve</span></a>
                     <a class="gmd-p" href="https://globalmaximum.substack.com/p/civilisational-collective-action" target="_blank" rel="noopener"><span class="gmd-t">Civilisation is the Solving of Collective Action Problems</span><span class="gmd-s">A brief history of human competition, conflict and convergence</span></a>
-                </div></div>
-            </div>
-            <button class="screen-arrow" type="button" data-to="16" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
-        </section>
-        <section class="screen screen-writings screen-gmc screen-gfs" aria-labelledby="gfs-h">
-            <div class="fsx">
-                <div class="fsx-side fsx-l">
-                    <div class="gmc-g"><p class="gmd-k">Core</p><a href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener">The Capital-AI: Capitalism as an Unaligned Artificial Superintelligence</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evil" target="_blank" rel="noopener">The Capitalist Problem of Evil: Capitalism as Religion &amp; Capitalist Ideology as Secular Theodicy</a><a href="https://docs.google.com/document/d/10U0OvXVyr_qxpd-9jwLNIRH2ZFinu4I7kSb4fSo0je0/preview" target="_blank" rel="noopener">Capital Phenomenology: What Is It Like to Be Capitalism?</a></div>
-                    <div class="gmc-g"><p class="gmd-k">Capital-AI</p><a href="https://docs.google.com/document/d/1J7qUhhfoeI1bWVFggzr_0wlQBCayjmbN6sGIV86Ecqg/edit?usp=sharing" target="_blank" rel="noopener">Capitalism as an Inverse Mega-Mechanical Turk: A Machine Intelligence inside a Human Shell</a><a href="https://docs.google.com/document/d/1KlylnzbP9HZ8DpKxw51P1h3EzuV54VsSN7MA2DUJV-I/edit?usp=sharing" target="_blank" rel="noopener">Capital, Computing Megamachinery &amp; Superintelligence: Can Market Megamachines Think?</a></div>
-                    <div class="gmc-g"><p class="gmd-k">Capitalist Problem of Evil</p><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/realism?authuser=0" target="_blank" rel="noopener">The Best of All Possible World-Systems Theodicy: Capitalist Realism &amp; The End of History</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evolutionary?authuser=0" target="_blank" rel="noopener">The Evolutionary Theodicy: Extended Order, Economic Calculation &amp; Epistemic Distance</a></div>
-                </div>
-                <div class="fsx-c"><div class="fsx-ci">
-                    <p class="gp-epi">‘What immortal hand or eye, / Dare frame thy fearful symmetry?’<span class="gp-by">— William Blake, <em>The Tyger</em></span></p>
-                    <h3 class="gmd-h" id="gfs-h">Fearful<br>Symmetries</h3>
-                    <p class="gmd-intro">Framing cybernetic parallels between systems and modernising philosophical thought experiments.</p>
-                </div></div>
-                <div class="fsx-side fsx-r">
-                    <div class="gmc-g"><p class="gmd-k">Critical Alien Phenomenology</p><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/demons" target="_blank" rel="noopener">The Demons of Surveillance Capitalism: Descartes &amp; Laplace’s Demons as Technological Prophecy</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/benevolent" target="_blank" rel="noopener">The Benevolent Dictator: Rousseau &amp; Bentham on Morality &amp; ‘Its’ Demands</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/alienation" target="_blank" rel="noopener">Against Agents &amp; Alienation</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/life-world-system" target="_blank" rel="noopener">The Life-World-System: On the Universal Binding of Subjects &amp; Structures</a><a href="https://docs.google.com/document/d/1YUDAKsDlCP-byuOWPGlB1ClMBzMoGS2VCgyQR3Uz8Is/edit?rm=minimal" target="_blank" rel="noopener">The Argument from Post-Capitalist Desire: Another World is Possible</a></div>
-                    <div class="gmc-g"><p class="gmd-k">Paragons</p><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/phenomenology" target="_blank" rel="noopener">Foucault on Panopticism</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/machine" target="_blank" rel="noopener">Marx &amp; Voltaire on Machine Gods</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/speechmaker" target="_blank" rel="noopener">Buber on the Tyranny of the Market</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/abyss" target="_blank" rel="noopener">Nietzsche on Gazing into The Abyss</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/moloch" target="_blank" rel="noopener">Ginsberg’s Moloch</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/angel" target="_blank" rel="noopener">Benjamin’s Angel of History</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/master" target="_blank" rel="noopener">McGilchrist’s Master &amp; His Emissary</a><a href="https://sites.google.com/view/civilisationalmechanics/critical-alien-phenomenology/oil" target="_blank" rel="noopener">Negarestani’s Oil as Entity</a></div>
-                </div>
-            </div>
-            <button class="screen-arrow" type="button" data-to="17" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
-        </section>
-        <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gdp-h">
-            <div class="gpair">
-                <div class="gp gp-ea"><div class="gp-in">
-                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
-                    <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
-                    <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with global techno-capitalism.</p>
-                    <div class="gp-list">
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/is-there-no-alternative-singers-world" target="_blank" rel="noopener"><span class="gmd-t">Is There No Alternative?: Singer’s World-Systems Change Cruxes &amp; The Capitalist Realism of Effective Altruism</span><span class="gmd-s">Actually-existing reformist EA hinges on two dubious dominant ideological assumptions about the morality and immutability of capitalism</span></a>
-                    <a class="gmd-p" href="https://globalmaximum.substack.com/p/who-speaks-for-earth-ord-and-sagan" target="_blank" rel="noopener"><span class="gmd-t">Who Speaks for Earth?: Ord &amp; Sagan on Existential Risk &amp; The End of History?</span><span class="gmd-s">The Wisdom Gap as Civilisational Alignment Problem</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1p96cg9Fa-3OIGMj4S_WGlZ7iqO4Vswvjm9jVsZiwH2c/preview" target="_blank" rel="noopener"><span class="gmd-t">Pragmatic Utopianism: Doing Systems &amp; Society Better</span><span class="gmd-s">Principles of a progressive beneficentrist movement towards a post-capitalism and post-communism for the 21st century</span></a>
-                    </div>
-                </div></div>
-                <div class="gp gp-dp"><div class="gp-in">
-                    <p class="gp-epi">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
-                    <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
-                    <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
-                    <div class="gp-list">
-                    <a class="gmd-p" href="https://docs.google.com/document/d/168BTaYT0-U96ceO98agZcP9DipHf5pXPG4fzvAtKDmI/preview?tab=t.o5ire8h5btff" target="_blank" rel="noopener"><span class="gmd-t">Introducing Disputes of Progress: A Critical Response to the Roots of Progress</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1y4eUZRA5FXPZcqVHaZEDc6lixlJbGrhG89bGuhR56z8/preview?tab=t.0" target="_blank" rel="noopener"><span class="gmd-t">We Need a New Critical Philosophy of Progress for the 21st Century</span></a>
-                    <a class="gmd-p" href="https://docs.google.com/document/d/1-nYNCssSc77seqzji9CiBO7jUV9VPRqCYcdoosJBqDI/edit?usp=sharing" target="_blank" rel="noopener"><span class="gmd-t">Problem-Solution-Externality History</span></a>
-                    </div>
                 </div></div>
             </div>
             <button class="screen-arrow" type="button" data-to="18" aria-label="Down to the next screen (or press Enter)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/></svg><span class="note" aria-hidden="true">Next screen <kbd>Enter</kbd></span></button>
@@ -1761,7 +1760,7 @@
         // Each screen has its own address: #about, #research-projects, #critical-conceptual-engineering, #companions, #reading-lists, #contact
         // (the landing screen is the base address). The address follows the screen in view; arriving at one opens on its screen.
         // Older /about-style links (forwarded here by 404.html as ?s=about) still open the right screen.
-        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'critical-conceptual-engineering', 'global-maxima', 'fearful-symmetries', 'critical-effective-altruism', 'reading-lists', 'contact'];
+        const SLUGS = ['', 'about', 'positionings', 'positioning', 'research-projects', 'companions', 'further-companions', 'civilisational-papers', 'papers', 'wips', 'paradigm-formation', 'metacrisis-theory', 'civilisation-design', 'critical-accelerationism', 'fearful-symmetries', 'critical-conceptual-engineering', 'critical-effective-altruism', 'global-maxima', 'reading-lists', 'contact'];
         const BASE = (() => { let b = location.pathname.replace(/index\.html$/, '').replace(new RegExp('(?:' + SLUGS.slice(1).concat(['lineage', 'integral']).join('|') + ')/?$'), ''); return b.endsWith('/') ? b : b + '/'; })();
         let startPos = 'positioning';
         const startScreen = (() => {
@@ -1847,8 +1846,8 @@
         const menuBtn = menu.querySelector('.menu-btn');
         const menuLinks = [...menu.querySelectorAll('a[data-screen]')];
         const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); if (!open) menuBtn.classList.remove('chev-d'); };
-        const SECTIONS = [0, 1, 2, 4, 7, 14, 15, 18, 19];   // the menu's sections: the first screen of each
-        const sectionOf = (at) => SECTIONS.filter(n => n <= at).pop();
+        const SECTIONS = [0, 1, 2, 4, 7, 15, 17, 18, 19];   // the menu's sections: the first screen of each
+        const sectionOf = (at) => (at === 14 || at === 16) ? 17 : SECTIONS.filter(n => n <= at).pop();   // the Global Maxima collections (Fearful Symmetries; Critical EA & Disputes of Progress) count as Global Maxima
         let menuAt = -1, menuSettled = true, peeking = false;   // the menu is the hamburger from the start, on every screen
         const syncMenu = () => {
             const at = screenAt();
@@ -1864,9 +1863,9 @@
             }
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 7);
             document.body.classList.toggle('on-cpl', at === 8);
-            document.body.classList.toggle('on-gm', at >= 15 && at <= 17);
+            document.body.classList.toggle('on-gm', at === 14 || at === 16 || at === 17);
             document.body.classList.toggle('on-s3', at === 4);
-            document.body.classList.toggle('on-s4', at === 14);
+            document.body.classList.toggle('on-s4', at === 15);
             document.body.classList.toggle('on-s5', at === 5 || at === 6 || (at >= 9 && at <= 13));
             document.body.classList.toggle('on-s6', at === 18);
             document.body.classList.toggle('on-s7', at === 19);
