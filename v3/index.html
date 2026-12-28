@@ -348,7 +348,7 @@
         body .screen-four { border-top: 1px solid color-mix(in srgb, #fbf6ec 20%, transparent); }   /* a rule above the black top band, between it and the screen before */   /* Critical Conceptual Engineering: the top band in black */
         body.flat-bands .screen-four .s4-top.s4-top { border-bottom: 0; } body.flat-bands .screen-four .s4-bot.s4-bot { border-left: 0; }   /* the reds give the structure: no dividing lines */
         /* Positioning I and II: no social bar */
-        body.on-pos .side-band, body.on-cpl .side-band, body.on-gm .side-band { opacity: 0; pointer-events: none; }   /* no social bar on these screens, Global Maxima included */
+        body.on-pos .side-band, body.on-cpl .side-band, body.on-gm .side-band, body.on-rl .side-band { opacity: 0; pointer-events: none; }   /* no social bar on these screens, Global Maxima included */
         @media (max-aspect-ratio: 1/1) { .gp3 .gp-in .gmd-h.gmd-h { font-size: min(26px, 7.4cqi); } }   /* phones: each title still on one line */
         body.on-cpl .corner.top.right, body.no-theme-btn .corner.top.right { opacity: 0; pointer-events: none; }   /* nor on Critical Philosophy's third screen or Global Maxima */
         .cce-total { margin: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cce-k, #dc143c); } .cce-total-n { color: var(--text-main); } .cce-more { margin-left: 0.6em; text-transform: none; letter-spacing: 0.03em; font-size: 1.1em; color: var(--text-main); opacity: 0.85; } .cce-more a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .cce-more a:hover { text-decoration-thickness: 2px; }   /* CCE: the total number of concepts */
@@ -361,8 +361,11 @@
         body.theme-pure-white .screen-more .wpn-a { background-color: #eef4fb; } body.theme-pure-white .screen-more .wpn-b { background-color: #e3ecf7; }
         body.flat-bands .screen-more .wpn-b { border-left-color: transparent; }
         .screen-more .wpn { align-items: center; } .screen-more .wpn .wpn-in { padding-top: clamp(56px, 8vh, 96px); padding-bottom: clamp(40px, 6vh, 80px); }   /* Selected Materials beside Reading Lists, both centred in their halves */
-        .er-sel .er { padding: clamp(6px, 1.05vh, 12px) 0; row-gap: 2px; } .er-sel .er-t { font-size: clamp(17px, min(1.45vw, 2.45vh), 24px); } .er-sel .er-d { font-size: clamp(13px, min(0.95vw, 1.6vh), 15.5px); opacity: 0.8; }   /* eight readings: a tighter list */
-        @media (min-aspect-ratio: 1001/1000) and (max-height: 720px) { .screen-more .wpn .wpn-in { padding-top: 22px; padding-bottom: 18px; } .screen-more .wpn-h { font-size: clamp(30px, 5.4vh, 44px); margin-bottom: 10px; } .screen-more .wpn-intro { margin-bottom: 10px; font-size: clamp(15px, 2.4vh, 18px); } .er-sel .er { padding: 4px 0; row-gap: 0; } .er-sel .er-t { font-size: clamp(15px, 2.35vh, 18px); } .er-sel .er-d { font-size: 12.5px; } .screen-more .wpn-b .er { padding: 7px 0; } .screen-more .wpn-b .er-t { font-size: clamp(17px, 2.9vh, 21px); } .screen-more .wpn-b .er-d { font-size: 13.5px; } }   /* short windows: both lists still fit */
+        .er-sel .er { padding: clamp(5px, 0.85vh, 10px) 0; row-gap: 1px; } .er-sel .er-t { font-size: clamp(16px, min(1.35vw, 2.2vh), 22px); } .er-sel .er-d { font-size: clamp(13px, min(0.95vw, 1.6vh), 15.5px); opacity: 0.8; }   /* eight readings: a tighter list */
+        .er-g { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 0 0 clamp(6px, 1vh, 10px); font-family: var(--caps); font-size: clamp(10.5px, 0.78vw, 12.5px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; } .er-sel .er + .er-g { margin-top: clamp(14px, 2.6vh, 30px); }   /* Selected Materials in two groups */
+        .screen-more .wpn-a .wpn-in { container-type: inline-size; } body .screen-more .wpn-a .wpn-intro { white-space: nowrap; font-size: min(clamp(18px, min(1.45vw, 2.6vh), 22px), 3.05cqi); }   /* the left intro on one line */
+        @media (max-aspect-ratio: 1/1) { body .screen-more .wpn-a .wpn-intro { white-space: normal; font-size: 18px; } }   /* phones: the intro wraps */
+        @media (min-aspect-ratio: 1001/1000) and (max-height: 800px) { .screen-more .wpn .wpn-in { padding-top: 22px; padding-bottom: 18px; } .screen-more .wpn-h { font-size: clamp(30px, 5.4vh, 44px); margin-bottom: 10px; } .screen-more .wpn-intro { margin-bottom: 10px; font-size: clamp(15px, 2.4vh, 18px); } .er-sel .er { padding: 4px 0; row-gap: 0; } .er-sel .er-t { font-size: clamp(15px, 2.35vh, 18px); } .er-sel .er-d { font-size: 12.5px; } .er-g { padding-bottom: 4px; } .er-sel .er + .er-g { margin-top: 10px; } .screen-more .wpn-b .er { padding: 7px 0; } .screen-more .wpn-b .er-t { font-size: clamp(17px, 2.9vh, 21px); } .screen-more .wpn-b .er-d { font-size: 13.5px; } }   /* short windows: both lists still fit */
         .gp-in .gp-epi { font-size: min(clamp(16px, min(1.3vw, 2.3vh), 24px), 3.8cqi); }   /* the quote never runs past two lines */
         /* Critical EA, Critical Systems Existential Risk Studies and Disputes of Progress: three panels side by side on wide screens, the middle in a red between the other two */
         .gp-ser { --gp: #990812; --gk: #fbcfca; }
@@ -1565,11 +1568,13 @@
                         <h3 class="wpn-h">Selected Materials</h3>
                         <p class="wpn-intro">My highest recommendations, from <a href="https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/" target="_blank" rel="noopener">the Civilisational Reading List</a>:</p>
                         <div class="er-list er-sel">
+                            <p class="er-g"><span>Technology, Risk &amp; Systems</span><span class="er-gn">05</span></p>
                             <a class="er" href="https://www.allandafoe.com/technologicaldeterminism" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">On Technological Determinism: A Typology, Scope Conditions, and a Mechanism</span><span class="er-d">Allan Dafoe (2015)</span></a>
                             <a class="er" href="https://nickbostrom.com/papers/vulnerable.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">The Vulnerable World Hypothesis</span><span class="er-d">Nick Bostrom (2019)</span></a>
                             <a class="er" href="https://dl.acm.org/doi/10.1145/3461702.3462581" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Feeding the Beast: Superintelligence, Corporate Capitalism &amp; The End of Humanity</span><span class="er-d">Dominic Legget (2021)</span></a>
                             <a class="er" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Development in Progress</span><span class="er-d">The Consilience Project (2024)</span></a>
                             <a class="er" href="https://civilizationemerging.com/new-economics-series-3/" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">‘When the System Is the Source of the Problems: Case Studies’</span><span class="er-d">Daniel Schmachtenberger (2017)</span></a>
+                            <p class="er-g"><span>Futures</span><span class="er-gn">03</span></p>
                             <a class="er" href="https://jacobin.com/2011/12/four-futures" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Four Futures</span><span class="er-d">Peter Frase (2011)</span></a>
                             <a class="er" href="http://www.econ.yale.edu/smith/econ116a/keynes1.pdf" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Economic Possibilities for Our Grandchildren</span><span class="er-d">John Maynard Keynes (1930)</span></a>
                             <a class="er" href="https://archive.org/details/fp_HumanitysPath" target="_blank" rel="noopener"><span class="er-n" aria-hidden="true">↗</span><span class="er-t">Humanity’s Critical Path: From Livingry to Weaponry</span><span class="er-d">R. Buckminster Fuller (1983)</span></a>
@@ -2020,6 +2025,7 @@
             document.body.classList.toggle('on-pos', at === 2 || at === 3 || at === 7);
             document.body.classList.toggle('on-cpl', at === 8);
             document.body.classList.toggle('on-gm', at === 14 || at === 16 || at === 17);
+            document.body.classList.toggle('on-rl', at === 18);
             document.body.classList.toggle('no-theme-btn', at === 16 || at === 17);
             document.body.classList.toggle('on-s3', at === 4);
             document.body.classList.toggle('on-s4', at === 15);
@@ -2373,6 +2379,11 @@
             const level = () => { ins.forEach(i => i.style.minHeight = ''); if (innerWidth <= innerHeight) return;
                 const h = Math.max(...[...ins].map(i => i.offsetHeight)); ins.forEach(i => i.style.minHeight = h + 'px'); };
             level(); addEventListener('resize', level); document.fonts && document.fonts.ready.then(level);
+        })();
+    </script>
+    <script>
+        (() => {   /* Selected Materials: each group's count from its readings */
+            document.querySelectorAll('.er-sel .er-g').forEach(g => { let n = 0, e = g.nextElementSibling; while (e && e.classList.contains('er')) { n++; e = e.nextElementSibling; } const c = g.querySelector('.er-gn'); if (c) c.textContent = String(n).padStart(2, '0'); });
         })();
     </script>
 </body>
