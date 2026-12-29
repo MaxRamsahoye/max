@@ -386,7 +386,7 @@
             .gp3 .gmd-intro.gmd-intro { font-size: 14px; line-height: 1.4; }
             .gp3 .gp-list .gmd-t.gmd-t { font-size: 14px; line-height: 1.25; } .gp3 .gp-list .gmd-s.gmd-s { font-size: 11.5px; line-height: 1.3; }
             .gp3 .gp-list.gp-list { margin-top: 22px; } .gp3 .gp-list .gmd-p.gmd-p { margin-bottom: 5px; padding-bottom: 5px; }
-            .screen-gpair .gp3 .gp-in .gp-epi.gp-epi { margin: 0 0 24px; font-size: 13px; } .screen-gpair .gp3 .gp-in .gp-by.gp-by { margin-top: 6px; }
+            .screen-gpair .gp3 .gp-in .gp-epi.gp-epi { margin: 0 0 14px; font-size: 13px; } .screen-gpair .gp3 .gp-in .gp-by.gp-by { margin-top: 6px; }
         }
         @media (min-aspect-ratio: 1001/1000) {
             .gpair.gp3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -397,13 +397,16 @@
             .gp3 .gp-in .gmd-h.gmd-h { white-space: normal; font-size: clamp(28px, min(2.4vw, 4.3vh), 54px); line-height: 1.08; }   /* the titles wrap, all three at one size */
             .gp3 .gp-in .gp-epi { font-size: clamp(13px, min(1.05vw, 2vh), 20px); }
             .gp3 .gp { padding-top: clamp(40px, 6vh, 92px); padding-bottom: clamp(40px, 6vh, 92px); }   /* equal above and below, so the block sits centred */
-            .screen-gpair .gp3 .gp-in .gp-epi { margin: 0 0 clamp(32px, 6vh, 84px); } .gp3 .gp-list { margin-top: clamp(28px, 5.5vh, 76px); } .gp3 .gp-list .gmd-p { margin-bottom: clamp(7px, 1.35vh, 16px); padding-bottom: clamp(7px, 1.35vh, 16px); }
+            .screen-gpair .gp3 .gp-in .gp-epi { margin: 0 0 clamp(14px, 2.4vh, 30px); } .gp3 .gp-list { margin-top: clamp(28px, 5.5vh, 76px); } .gp3 .gp-list .gmd-p { margin-bottom: clamp(7px, 1.35vh, 16px); padding-bottom: clamp(7px, 1.35vh, 16px); }
             .gp3 .gmd-intro { font-size: clamp(15px, min(1.1vw, 2.05vh), 21px); }
             .gp3 .gp-list .gmd-t { font-size: clamp(14.5px, min(1.1vw, 2vh), 22px); } .gp3 .gp-list .gmd-s { font-size: clamp(12px, min(0.82vw, 1.55vh), 16px); }
         }
         .screen-gpair .gp-list > .gp-cat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 clamp(8px, 1.5vh, 18px); padding-bottom: clamp(6px, 1vh, 12px); border-bottom: 1px solid rgba(251, 246, 236, 0.35); color: var(--gk); text-transform: none; }   /* each list headed as on Global Maxima: its short name, its count at the right */
         .screen-gpair .gp-in .gp-epi { opacity: 1; }   /* the epigraphs in full white, not greyed */
-        .screen-gpair .gp-in .gp-epi { margin: 0 0 clamp(26px, 4.6vh, 56px); }   /* the epigraphs at the head of each panel, above the label */ .screen-gpair .gp-in .gp-by { margin-top: clamp(12px, 1.9vh, 22px); }   /* Critical EA and Disputes of Progress: more air between quote, source and title */
+        .screen-gpair .gp-in .gp-epi { margin: 0 0 clamp(14px, 2.4vh, 30px); }   /* the epigraphs just above the titles */
+        .screen-gpair .gp-in .gp-epi { position: relative; display: flex; flex-direction: column; justify-content: flex-end; cursor: default; outline: none; }   /* shorter quotes sit at the foot of their box, on the title */
+        .screen-gpair .gp-in .gp-by.gp-by.gp-by { position: absolute; z-index: 7; left: 0; bottom: calc(100% + 10px); width: max-content; max-width: 100%; margin: 0; padding: 6px 10px; border-radius: 4px; background-color: #fbf6ec; color: #111111; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.35; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s; pointer-events: none; }   /* the source as a hover note above the quote */
+        .screen-gpair .gp-in .gp-epi:hover .gp-by, .screen-gpair .gp-in .gp-epi:focus .gp-by { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.2s ease; } .screen-gpair .gp-in .gp-by { margin-top: clamp(12px, 1.9vh, 22px); }   /* Critical EA and Disputes of Progress: more air between quote, source and title */
         /* The Civilisational Papers: the twelve covers as a grid, or as spines on a shelf (one opens under the pointer); a toggle swaps the two */
         .screen-cpl { background-color: var(--band); }   /* a band, not the contour lines */
         .cpl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: clamp(100px, 15vh, 150px) clamp(48px, 5vw, 72px) clamp(56px, 8vh, 84px) clamp(88px, 9.7vw, 140px); gap: clamp(20px, 3.4vh, 34px); }
@@ -1496,7 +1499,7 @@
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gser-h gdp-h">
             <div class="gpair gp3">
                 <div class="gp gp-ea"><div class="gp-in">
-                    <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
+                    <p class="gp-epi" tabindex="0">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                     <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with actually-existing capitalism.</p>
                     <div class="gp-list">
@@ -1507,7 +1510,7 @@
                     </div>
                                     </div></div>
                 <div class="gp gp-ser"><div class="gp-in">
-                    <p class="gp-epi">‘The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest.’<span class="gp-by">— Ludwig von Mises, <em>Human Action</em></span></p>
+                    <p class="gp-epi" tabindex="0">‘The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest.’<span class="gp-by">— Ludwig von Mises, <em>Human Action</em></span></p>
                     <h3 class="gmd-h" id="gser-h">Critical Systems Existential Risk</h3>
                     <p class="gmd-intro">A heterodox alternative uniting critical theory and systems theory to identify the generative mechanisms of existential risk.</p>
                     <div class="gp-list">
@@ -1520,7 +1523,7 @@
                     </div>
                                     </div></div>
                 <div class="gp gp-dp"><div class="gp-in">
-                    <p class="gp-epi">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
+                    <p class="gp-epi" tabindex="0">‘Progress - the theory that you can get something for nothing’<span class="gp-by">— Aldous Huxley, <em>Ape and Essence</em></span></p>
                     <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
                     <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
                     <div class="gp-list">
