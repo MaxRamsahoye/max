@@ -1741,7 +1741,7 @@
             });
         });
 
-        // The arrow moves to screen two; Enter moves on a screen at a time, and from the last back to the top
+        // The arrow moves to screen two; Enter moves on a screen at a time, stopping at the last
         const screens = { get list() { return [...document.querySelectorAll('.screen:not(.pos-off)')]; } };   // the Positioning screens not chosen are left out
         const downBtn = document.getElementById('down');
         const toScreen = (n) => window.scrollTo({ top: screens.list[n].offsetTop, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -1756,8 +1756,9 @@
                 downBtn.classList.add('key-pressed');
                 setTimeout(() => downBtn.classList.remove('key-pressed'), 500);
             }
+            if (at >= screens.list.length - 1) return;   /* the last screen: Enter stays put */
             if (typeof playClickSound === 'function') playClickSound();
-            toScreen((at + 1) % screens.list.length);
+            toScreen(at + 1);
         });
 
         // The arrow keys: down and up a screen at a time (no wrap at either end); held or pressed fast, each press counts from where the last one is heading
