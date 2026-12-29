@@ -82,6 +82,7 @@
         /* Bobbing arrows in the bottom right: down on screens two and three, back to the top on screen four */
         .screen-arrow { position: absolute; z-index: 4; right: 40px; bottom: 34px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: none; background: none; color: var(--text-main); transition: opacity 0.6s ease; }
         .screen-three .screen-arrow, .screen-comp .screen-arrow, .screen-comp3 .screen-arrow { color: #f3efe6; }
+        body .screen-ngt .screen-arrow { right: auto; left: 40px; }   /* Next-Generation Metacrisis Theory: the arrow in the bottom left corner */
         .screen-arrow svg { width: 30px; height: 30px; animation: arrow-bob 2s ease-in-out infinite; }
         .screen-arrow.up svg { animation-name: arrow-bob-up; }
         @media (max-width: 760px) { .screen-arrow:not(.up) { display: none; } }   /* phones scroll: no down arrows past the first screen */
