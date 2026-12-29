@@ -405,7 +405,7 @@
         }
         @media (min-aspect-ratio: 1001/1000) {
             .gpair.gp3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .gp3 .gp-in .gmd-h.gmd-h.gmd-h { white-space: nowrap; font-size: min(clamp(16px, 1.6vw, 54px), 4.3vh); }   /* each title on one line, all three at one size: the size that fits the narrowest column */
+            .gp3 .gp-in .gmd-h.gmd-h.gmd-h { white-space: nowrap; font-size: min(clamp(16px, 1.9vw, 40px), 5vh); font-weight: 600; }   /* larger, in the semi-bold */   /* each title on one line, all three at one size: the size that fits the narrowest column */
             .gp3 .gp-in .gmd-intro { font-style: italic; }
             .gp3 .gp.gp { justify-content: center; } .gp3 .gp-in .gmd-h.gmd-h { min-height: calc(var(--gp-lines, 2) * 1.08em); display: flex; align-items: flex-start; }   /* the three titles level: top-aligned panels, title boxes of one height (JS sets --gp-lines to the tallest) */
             .gp3 .gp { padding-left: clamp(26px, 2.8vw, 60px); padding-right: clamp(26px, 2.8vw, 60px); } .gp3 .gp-ea { padding-left: clamp(76px, 6.2vw, 120px); }
@@ -416,6 +416,8 @@
             .gp3 .gmd-intro { font-size: clamp(15px, min(1.1vw, 2.05vh), 21px); }
             .gp3 .gp-list .gmd-t { font-size: clamp(14.5px, min(1.1vw, 2vh), 22px); } .gp3 .gp-list .gmd-s { font-size: clamp(12px, min(0.82vw, 1.55vh), 16px); }
         }
+        .screen-gpair .gp-in .gp-k { margin: 0 0 clamp(8px, 1.4vh, 16px); text-transform: none; letter-spacing: 0.1em; opacity: 0.85; }   /* each collection's short name above its title */
+        .screen-gpair .gp-in .gp-epi { opacity: 1; }   /* the epigraphs in full white, not greyed */
         .screen-gpair .gp-in .gp-epi { margin: clamp(26px, 4.6vh, 56px) 0 0; }   /* the epigraphs at the foot of each panel */ .screen-gpair .gp-in .gp-by { margin-top: clamp(12px, 1.9vh, 22px); }   /* Critical EA and Disputes of Progress: more air between quote, source and title */
         /* The Civilisational Papers: the twelve covers as a grid, or as spines on a shelf (one opens under the pointer); a toggle swaps the two */
         .screen-cpl { background-color: var(--band); }   /* a band, not the contour lines */
@@ -1508,6 +1510,7 @@
         <section class="screen screen-writings screen-gmc screen-gpair" aria-labelledby="gea-h gser-h gdp-h">
             <div class="gpair gp3">
                 <div class="gp gp-ea"><div class="gp-in">
+                    <p class="label gp-k">C/EA</p>
                     <h3 class="gmd-h" id="gea-h">Critical Effective Altruism</h3>
                     <p class="gmd-intro">A sequence of writings that critique the actually-existing EA movement for its dominant ideological alignment with actually-existing capitalism.</p>
                     <div class="gp-list">
@@ -1518,6 +1521,7 @@
                     <p class="gp-epi">‘If we say that that is just the way the world is, and always will be, and there is nothing we can do about it, we are not part of the left.’<span class="gp-by">— Peter Singer, <em>A Darwinian Left</em>, What is Essential to the Left?</span></p>
                 </div></div>
                 <div class="gp gp-ser"><div class="gp-in">
+                    <p class="label gp-k">C/SER</p>
                     <h3 class="gmd-h" id="gser-h">Critical Systems Existential Risk</h3>
                     <p class="gmd-intro">A heterodox alternative uniting critical theory and systems theory to identify the generative mechanisms of existential risk.</p>
                     <div class="gp-list">
@@ -1530,6 +1534,7 @@
                     <p class="gp-epi">‘The root of the evil is not the construction of new, more dreadful weapons. It is the spirit of conquest.’<span class="gp-by">— Ludwig von Mises, <em>Human Action</em></span></p>
                 </div></div>
                 <div class="gp gp-dp"><div class="gp-in">
+                    <p class="label gp-k">DoP</p>
                     <h3 class="gmd-h" id="gdp-h">Disputes of Progress</h3>
                     <p class="gmd-intro">A critical response to the actually-existing progress movement (Roots of Progress) for its ideological alignment with actually-existing techno-capitalism.</p>
                     <div class="gp-list">
