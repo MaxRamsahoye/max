@@ -371,7 +371,8 @@
         body.on-cpl .corner.top.right, body.no-theme-btn .corner.top.right { opacity: 0; pointer-events: none; }   /* nor on Critical Philosophy's third screen or Global Maxima */
         .cce-total { margin: 0; font-family: var(--caps); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cce-k, #dc143c); } .cce-total-n { color: var(--text-main); } .cce-more { margin-left: 0.6em; text-transform: none; letter-spacing: 0.03em; font-size: 1.1em; color: var(--text-main); opacity: 0.85; } .cce-more a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .cce-more a:hover { text-decoration-thickness: 2px; }   /* CCE: the total number of concepts */
         @media (min-aspect-ratio: 1001/1000) { body .screen-four { position: relative; } .cce-total { position: absolute; z-index: 3; top: 44px; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; } }   /* centred on the line of the menu and theme buttons */
-        @media (max-aspect-ratio: 1/1) { .cce-total { display: none; } }   /* phones keep the label beside the concepts */
+        @media (max-aspect-ratio: 1/1) { .cce-total { display: none; } }
+        .screen-gfs { position: relative; } .fs-total.fs-total { display: block; position: absolute; z-index: 3; top: 44px; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 8px 14px; background-color: #000000; } body.theme-pure-white .fs-total { background-color: #ffffff; } @media (max-aspect-ratio: 1/1) { .fs-total.fs-total { left: 64px; transform: translateY(-50%); padding: 0; background: none; } }   /* Fearful Symmetries: its article count, the centre line broken around it; on phones in line with the text */ /*, centred on the line of the menu and theme buttons, phones too */   /* phones keep the label beside the concepts */
         body .screen-four.screen-four, body .screen-four.screen-four .s4, body .screen-four.screen-four .s4-top, body .screen-four.screen-four .s4-mid, body .screen-four.screen-four .s4-bot, body .screen-four.screen-four .s4-bot * { transition: none; }   /* CCE changes theme in one step, with no lagging box in the centre */
           /* nor the theme button, in either view */   /* nor on The Civilisational Papers */
         /* More: its two halves in the site's two greys, whatever the band setting */
@@ -1415,6 +1416,7 @@
         </section>
 
         <section class="screen screen-writings screen-gmc screen-gfs" aria-labelledby="gfs-h">
+            <p class="cce-total fs-total"><span class="cce-total-n fs-total-n">9</span> Articles</p>
             <div class="fsx">
                 <div class="fsx-side fsx-l">
                     <div class="gmc-g"><p class="gmd-k"><b class="fs-n">I</b><span>Core</span></p><a href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener">The Capital-AI: Capitalism as an Unaligned Artificial Superintelligence</a><a href="https://sites.google.com/view/civilisationalmechanics/capitalist-theodicy/evil" target="_blank" rel="noopener">The Capitalist Problem of Evil: Capitalism as Religion &amp; Capitalist Ideology as Secular Theodicy</a><a href="https://globalmaximum.substack.com/p/capital-phenomenology" target="_blank" rel="noopener">Capital Phenomenology: What Is It Like to Be Capitalism?</a></div>
@@ -1500,7 +1502,7 @@
                                 <li><a href="https://maxramsahoye.github.io/civilisationtheory.map/#loop-in-the-human" target="_blank" rel="noopener" data-def="&lt;em&gt;Loop in the human&lt;/em&gt; inverts the familiar phrase “human in the loop”. Rather than humans overseeing automated systems, algorithmic loops – feedback cycles of recommendation, prediction and optimisation – come to run through human attention, behaviour and belief, so that people become components executing a system’s logic rather than supervisors of it."><span class="ct">Loop in the Human</span><span class="ar" aria-hidden="true">↗</span></a></li>
                             </ul></div>
                         </div>
-                        <script>(function () { var n = document.querySelectorAll('.concept-list li').length; document.querySelectorAll('.concept-count').forEach(function (c) { c.textContent = n; }); })();</script>
+                        <script>(function () { var f = document.querySelector('.fs-total-n'); if (f) f.textContent = document.querySelectorAll('.fsx .gmc-g > a').length; var n = document.querySelectorAll('.concept-list li').length; document.querySelectorAll('.concept-count').forEach(function (c) { c.textContent = n; }); })();</script>
                     </div>
                 </div></div>
             </div>
