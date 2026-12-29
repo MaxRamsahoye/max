@@ -68,6 +68,7 @@
         .screen-three .screen-arrow, .screen-comp .screen-arrow, .screen-comp3 .screen-arrow { color: #f3efe6; }
         .screen-arrow svg { width: 30px; height: 30px; animation: arrow-bob 2s ease-in-out infinite; }
         .screen-arrow.up svg { animation-name: arrow-bob-up; }
+        @media (max-width: 760px) { .screen-arrow:not(.up) { display: none; } }   /* phones scroll: no down arrows past the first screen */
         .screen-arrow:hover, .screen-arrow:focus-visible, .screen-arrow.key-pressed { opacity: 0.6; outline: none; }
         @keyframes arrow-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
         @keyframes arrow-bob-up { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(6px); } }
@@ -1801,7 +1802,7 @@
                 const keep = current; let h = 0;
                 links.forEach(a => { current = null; show(a, true); h = Math.max(h, panel.offsetHeight); a.parentElement.classList.remove('is-active'); });
                 current = null; show(keep || links[0], true);
-                panel.style.minHeight = h + 'px';
+                if (innerWidth >= 761) panel.style.minHeight = h + 'px';   /* phones: the panel as tall as its definition, no reserved space */
             };
             // whatever the window, screen four's contents scale down just enough to stay on one screen (phones scroll instead)
             const s4 = document.querySelector('.screen-four'), wrap4 = s4.querySelector('.s4');
