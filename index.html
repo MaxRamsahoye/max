@@ -1078,7 +1078,8 @@ body .screen-four .s4 .concept-group:nth-child(odd) { grid-column: 1; padding-le
             .fields { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
             :root { --wrap: calc(100vw - 88px); }
             .wrap { margin-left: 64px; }   /* clear of the icon band on the left edge */
-            .screen-one { padding: 0 16px 0 56px; }
+            .screen-one { padding: 0 24px; }   /* even sides, so the name and subtitle sit on the centre line */
+            .foot-email.foot-email { max-width: 100%; font-size: min(22px, 5.6vw); } .fe-addr { overflow-wrap: anywhere; } .foot-h.foot-h { font-size: min(34px, 9.2vw); }   /* the address fits a narrow phone, so the page never widens past the screen */
         }
         /* The Papers title stays on one line at the same size as the other three: its panel gives it room instead,
            widening a little on wide screens and drawing its side margins in when its column is narrow */
