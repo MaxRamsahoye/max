@@ -1020,6 +1020,11 @@
             :is(.duo, .quads):has(> .quad:hover) > .quad:not(:hover) .q-in { opacity: 0.4; }
             :is(.duo, .quads):has(> .quad:hover) > .quad:not(:hover) .q-topo { opacity: 0.45; }
             :is(.duo, .quads) > .quad:hover .q-in { transform: translateY(-6px); }
+            .top-band > *, .cax-col > * { transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }   /* the TCP bands, top and side, take part too */
+            .duo:has(> .quad:hover) > .cax-col > *, .screen-tb:has(.duo > .quad:hover) > .top-band > * { opacity: 0.4; }
+            .duo:has(> .cax-col:hover) > .quad .q-in, .screen-tb:has(> .top-band:hover) .duo > .quad .q-in { opacity: 0.4; }
+            .duo:has(> .cax-col:hover) > .quad .q-topo, .screen-tb:has(> .top-band:hover) .duo > .quad .q-topo { opacity: 0.45; }
+            .cax-col:hover > *, .top-band:hover > * { transform: translateY(-6px); }
         }
 
         /* short wide screens (laptops): slightly smaller panel text, so it fits the shorter quadrants */
