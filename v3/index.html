@@ -1094,6 +1094,10 @@
         html.anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
         html.anim .in .reveal { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
+        /* Each screen's content comes in the first time the screen is reached: its blocks rise and fade in, one after another */
+        html.anim .ld-wait .ld { opacity: 0; }
+        html.anim .ld-go .ld { animation: ld-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--ld-i, 0) * 55ms + 60ms); }
+        @keyframes ld-rise { from { opacity: 0; transform: translateY(16px); } }
 
         /* The theme button top right */
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
@@ -2395,6 +2399,40 @@
             document.querySelectorAll('.pos2 .pos-d, .pos2 .pos-def').forEach(el => { el.addEventListener('pointerenter', hold); el.addEventListener('pointerleave', handBack); el.addEventListener('focusout', handBack); });
             new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.5; }, { threshold: [0, 0.5, 1] }).observe(document.querySelector('.screen-pos'));
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (inView && !manual) groups.forEach(g => show(g, g.terms[(g.terms.indexOf(g.current) + 1) % g.terms.length])); }, 6000);
+        })();
+
+        // Each screen's content comes in the first time it is reached (the landing screen and the banded screens have their own entrances)
+        (() => {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const quietStart = document.documentElement.classList.contains('from-inside');   // back from another page: the screen in view is simply there
+            const PICK = 'h1, h2, h3, h4, p, li, svg, figure, img, a.er, a.gmd-p, .gmc-g > a, .quad .q-in > *, .er-list > *, .gp-list > *';
+            const start = () => {
+                const mid = innerHeight / 2;
+                document.querySelectorAll('.screen:not(.screen-one)').forEach(sc => {
+                    if (sc.querySelector('.reveal')) return;
+                    if (quietStart) { const r = sc.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) return; }
+                    const picked = [];
+                    sc.querySelectorAll(PICK).forEach(el => {
+                        if (el.closest('.screen-arrow, .note, [hidden], [aria-hidden="true"]') || picked.some(a => a.contains(el))) return;
+                        if (!el.getClientRects().length) return;
+                        const cs = getComputedStyle(el);
+                        if (cs.position === 'absolute' || cs.position === 'fixed' || cs.transform !== 'none' || cs.animationName !== 'none') return;
+                        picked.push(el);
+                    });
+                    if (!picked.length) return;
+                    picked.forEach((el, i) => { el.classList.add('ld'); el.style.setProperty('--ld-i', Math.min(i, 14)); });
+                    sc.classList.add('ld-wait');
+                    const io = new IntersectionObserver(([en]) => {
+                        if (!en.isIntersecting) return;
+                        io.disconnect();
+                        sc.classList.remove('ld-wait'); sc.classList.add('ld-go');
+                        setTimeout(() => { sc.classList.remove('ld-go'); picked.forEach(el => { el.classList.remove('ld'); el.style.removeProperty('--ld-i'); }); }, 14 * 55 + 1100);
+                    }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });   // when the screen's top passes 70% of the way down the window, however tall the screen
+                    io.observe(sc);
+                });
+            };
+            if (!document.body.classList.contains('loading')) start();
+            else new MutationObserver((m, o) => { if (!document.body.classList.contains('loading')) { o.disconnect(); start(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         })();
 
         // Each band's text comes in when the band is on screen
