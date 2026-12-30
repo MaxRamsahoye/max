@@ -338,16 +338,16 @@
         .fsx .gp-epi { margin-bottom: clamp(16px, 3vh, 30px); }
         .fs-l { display: block; white-space: nowrap; }   /* Blake's two lines, as verse */
         .fsx .gmd-intro { max-width: 22em; margin-left: auto; margin-right: auto; }
-        .fs-about { max-width: 36em; margin: clamp(12px, 2.2vh, 26px) auto 0; font-size: clamp(12.5px, min(0.98vw, 1.65vh), 16px); line-height: 1.5; text-align: left; hyphens: auto; } .fs-about p { margin: 0; } .fs-about p + p { margin-top: 0.7em; }   /* Fearful Symmetries: what it is, below its subtitle */
-        .fsx .fs-epi2 { max-width: 30em; margin: clamp(14px, 2.6vh, 30px) auto 0; font-size: clamp(13px, min(1vw, 1.75vh), 16.5px); text-wrap: balance; }   /* a second epigraph to close */
-        @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h.gmd-h { font-size: clamp(34px, min(3.3vw, 5.6vh), 76px); } .screen-gfs .fsx .gp-epi:not(.fs-epi2) { font-size: clamp(13px, min(1.05vw, 1.9vh), 19px); } .screen-gfs .fsx .gmd-intro { font-size: clamp(14px, min(1.15vw, 2vh), 20px); } .screen-gfs .fsx-c { padding: 0 clamp(28px, 3vw, 56px) 0 clamp(48px, 5.4vw, 104px); } }   /* the band holds more now: the title and quotes a little smaller */
+        .fs-about { max-width: 36em; margin: clamp(12px, 2.2vh, 26px) auto 0; font-size: clamp(13.5px, min(1.12vw, 1.95vh), 18.5px); line-height: 1.5; text-align: left; hyphens: auto; } .fs-about p { margin: 0; } .fs-about p + p { margin-top: 0.7em; }   /* Fearful Symmetries: what it is, below its subtitle */
+        .fsx .fs-epi2 { margin: clamp(14px, 2.6vh, 30px) auto 0; text-wrap: balance; }   /* a second epigraph to close, set like the first */
+        @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h.gmd-h { font-size: clamp(34px, min(3.3vw, 5.6vh), 76px); } .screen-gfs .fsx .gp-epi { font-size: clamp(13px, min(1.05vw, 1.9vh), 19px); } .screen-gfs .fsx .gmd-intro { font-size: clamp(14px, min(1.15vw, 2vh), 20px); font-style: italic; } .screen-gfs .fsx-c { padding: 0 clamp(28px, 3vw, 56px) 0 clamp(48px, 5.4vw, 104px); } }   /* the band holds more now: the title and quotes a little smaller */
         @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h br { display: none; } .screen-gfs .fsx .gmd-h.gmd-h { white-space: nowrap; } .screen-gfs .fsx-c.fsx-c { padding-top: 84px; padding-bottom: 28px; } .screen-gfs .fsx-ci.fsx-ci { padding: 0; } .screen-gfs .fsx .gmd-intro { max-width: 30em; } }   /* the title on one line, the text clear of the count */
         @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx-c.fsx-c { text-align: left; } .screen-gfs .fsx .gp-epi.gp-epi, .screen-gfs .fsx .gmd-intro, .screen-gfs .fs-about.fs-about { margin-left: 0; margin-right: 0; } }   /* the band's text left-aligned */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 780px) {   /* shorter screens: everything in the band tighter, so it fits between the count and the foot */
             .screen-gfs .fsx-ci.fsx-ci { padding: 0; } .screen-gfs .fsx-c { padding-top: 64px; padding-bottom: 16px; }
             .screen-gfs .fsx .gp-epi.gp-epi { font-size: 12.5px; line-height: 1.3; margin-bottom: 10px; } .screen-gfs .fsx .gp-by { margin-top: 3px; }
             .screen-gfs .fsx .gmd-h.gmd-h { font-size: clamp(30px, 5.6vh, 44px); } .screen-gfs .fsx .gmd-intro.gmd-intro { font-size: 14px; margin-top: 8px; }
-            .screen-gfs .fs-about.fs-about { font-size: 12px; line-height: 1.4; margin-top: 10px; } .screen-gfs .fsx .fs-epi2.fs-epi2 { margin: 12px 0 0; }
+            .screen-gfs .fs-about.fs-about { font-size: 13px; line-height: 1.4; margin-top: 10px; } .screen-gfs .fsx .fs-epi2.fs-epi2 { margin: 12px 0 0; }
         }
         .fsx .gmc-g { padding-bottom: 0; } .fsx .gmc-g a { border-top: none; padding: clamp(2px, 0.5vh, 5px) 0; }
         .fsx .gmc-g .gmd-k { display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(6px, 1.2vh, 12px); font-family: var(--serif); font-style: italic; font-size: clamp(19px, min(1.6vw, 2.9vh), 30px); letter-spacing: 0; text-transform: none; }   /* group titles: a roman numeral, then the name in italic */
@@ -814,7 +814,7 @@
             body .screen-four .s4 .s4-top.s4-top.s4-top { grid-column: 3; grid-row: 1 / -1; align-self: start; margin: 0; padding: clamp(96px, 15vh, 160px) clamp(40px, 4.6vw, 88px) 0; background-color: transparent; }   /* the title and intro well down the head of the band, apart from the groups' rows */
             body .screen-four .s4 .s4-bot.s4-bot.s4-bot.s4-bot.s4-bot { grid-column: 3; grid-row: 1 / -1; padding-top: var(--cce-top, 0px); }   /* the definition centred in the band below them */
             body .screen-four .s4 .s4-top .band-h { font-size: clamp(28px, min(2.6vw, 4.6vh), 44px); }
-            body .screen-four .s4 .s4-top .close.close { white-space: normal; text-wrap: balance; font-size: clamp(15px, min(1.2vw, 2.1vh), 19px); line-height: 1.4; margin-top: clamp(10px, 1.6vh, 18px); } body .screen-four .s4 .s4-top .close br { display: none; }
+            body .screen-four .s4 .s4-top .close.close { white-space: normal; text-wrap: balance; font-size: clamp(17px, min(1.45vw, 2.5vh), 23px); line-height: 1.4; margin-top: clamp(10px, 1.6vh, 18px); } body .screen-four .s4 .s4-top .close br { display: none; }
             body .screen-four .s4 .s4-top, body .screen-four .s4 .s4-top *, body .screen-four .cce-total, body .screen-four .cce-total * { color: #000000; }
             body .screen-four .s4 .s4-top.s4-top.s4-top.s4-top { text-align: left; } body .screen-four .s4 .s4-top .band-h.band-h { margin-left: 0; margin-right: 0; }   /* the band's text left-aligned */
             body .screen-four .s4 .s4-bot .concept-def.concept-def { align-items: flex-start; text-align: left; padding-left: clamp(40px, 4.6vw, 88px); padding-right: clamp(40px, 4.6vw, 88px); }   /* the band's text well inside it */ body .screen-four .s4 .s4-bot .cd-timer.cd-timer { align-self: flex-start; }
@@ -2556,7 +2556,7 @@ body .screen-four .s4 .concept-group:nth-child(odd) { grid-column: 1; padding-le
                     let r = -1, k = 0; kids(inn.querySelector('.er-list')).forEach(e => { if (e.matches('.rl-cat')) { r++; k = 0; T(e, 300 + r * 220, L); } else T(e, 300 + r * 220 + ++k * 110, { y: 18 }); });
                 } else if (sc.matches('.screen-cpl')) {   // the library: the heading, then the spines or covers rising onto the shelf one after another
                     rise(sc.querySelector('.cpl-top'), 0, 90); T(sc.querySelector('.cpl-toggle'), 200, F);
-                    [...sc.querySelectorAll('.cpl-sp, .cpl-cv')].filter(vis).forEach((b, i) => T(b, 220 + i * 140, b.matches('.cpl-sp') ? { y: 90, t: 1600 } : { y: 36, s: 0.97, t: 1300 }));   // unhurried, one after another
+                    [...sc.querySelectorAll('.cpl-sp, .cpl-cv')].filter(vis).forEach((b, i) => T(b, 220 + i * 140, b.matches('.cpl-sp') ? { y: 90, t: 1600 } : { y: 90, s: 0.97, t: 1600 }));   // unhurried, one after another; the covers rise at the spines' pace
                 } else if (sc.matches('.screen-cpo')) {   // the Papers overview: the title, the domains figure turning into place, the four domains in turn, then the domain's pane opening from the left
                     kids(sc.querySelector('.cpo-l')).forEach((c, i) => c.matches('.cpo-fig') ? T(c, 160, { s: 0.82, r: -30, y: 0 }) : c.matches('.cpo-nav') ? kids(c).forEach((o, k) => T(o, 260 + k * 90, L)) : T(c, i * 90));
                     T(sc.querySelector('.pos-k'), 0, F); T(sc.querySelector('.cpo-r'), 300, W('right')); rise(sc.querySelector('.cpo-pane.is-on'), 600, 90);
