@@ -2298,11 +2298,10 @@
             openStartScreen();
             loader.classList.add('gone');
             const quiet = document.documentElement.classList.contains('from-inside');   // back from the menu or All Writings: no intro
-            const ldOff = document.documentElement.classList.contains('ld-off');   // load-in effects off (l): the landing screen is simply there
-            if (!quiet && !ldOff) document.body.classList.add('intro');
+            if (!quiet) document.body.classList.add('intro');   // the landing sequence always plays, whatever the load-in setting (l)
             document.body.classList.remove('loading');
             if (quiet) setTimeout(() => document.documentElement.classList.remove('from-inside'), 1200);
-            const introMs = quiet || ldOff || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
+            const introMs = quiet || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
             setTimeout(() => document.body.classList.remove('intro'), introMs);
             setTimeout(arriveS1, introMs);
             setTimeout(() => loader.remove(), 800);
