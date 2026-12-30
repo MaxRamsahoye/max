@@ -324,9 +324,10 @@
         .fsx-ci { position: relative; padding: clamp(18px, 3.6vh, 34px) 0; background-color: #000000; }
         @media not (max-aspect-ratio: 1/1) {   /* the centre column a crimson band, the full height of the screen, in place of the line */
             .screen-gfs .fsx-c::before { left: 0; width: 100%; margin-left: 0; background-color: #a3112d; }
+            .screen-gfs .fsx-l.fsx-l { padding-right: clamp(36px, 4.2vw, 80px); } .screen-gfs .fsx-r.fsx-r { padding-left: clamp(36px, 4.2vw, 80px); }   /* the groups well clear of the band */
             .screen-gfs .fsx-ci, body.theme-pure-white .screen-gfs .fsx-ci { background-color: transparent; }
-            .screen-gfs .fsx-c, body.theme-pure-white .screen-gfs .fsx-c { color: #fbf1ea; }
-            .screen-gfs .fs-total.fs-total, body.theme-pure-white .screen-gfs .fs-total.fs-total { background: none; color: #ffd2c7; } .screen-gfs .fs-total .fs-total-n { color: #ffffff; }
+            .screen-gfs .fsx-c, .screen-gfs .fsx-c *, body.theme-pure-white .screen-gfs .fsx-c, body.theme-pure-white .screen-gfs .fsx-c * { color: #000000; }   /* the band's text in black */
+            .screen-gfs .fs-total.fs-total, body.theme-pure-white .screen-gfs .fs-total.fs-total, .screen-gfs .fs-total.fs-total .fs-total-n { background: none; color: #000000; }
         }
         .screen-gfs .fsx .gmd-h { font-size: clamp(44px, min(5.2vw, 9vh), 108px); line-height: 0.95; }
         .fsx .gp-epi { margin-bottom: clamp(16px, 3vh, 30px); }
@@ -790,9 +791,15 @@
             body .screen-four .s4 .s4-bot::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background-color: rgba(220, 20, 60, 0.7); }
             body .screen-four .s4 .s4-bot > .wrap { position: relative; width: 100%; padding: 0; }
             body .screen-four .s4 .concept-def { align-items: center; text-align: center; background-color: var(--band-deep); padding: clamp(18px, 3vh, 32px) clamp(20px, 2vw, 32px); }
-            body .screen-four .s4 .s4-bot::before { left: 0; width: 100%; margin-left: 0; background-color: #a3112d; border-radius: clamp(14px, 1.6vw, 26px) clamp(14px, 1.6vw, 26px) 0 0; }   /* the line becomes a crimson band, its top corners rounded */
+            body .screen-four .s4.s4.s4::before { content: ''; grid-column: 2; grid-row: 1 / -1; background-color: #a3112d; }   /* the centre column a crimson band, the full height of the screen, like Fearful Symmetries */
+            body .screen-four .s4 .s4-bot::before { display: none; }
+            body .screen-four .s4 .s4-top.s4-top.s4-top { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; padding: clamp(96px, 15vh, 160px) clamp(24px, 2.4vw, 40px) 0; background-color: transparent; }   /* the title and intro well down the head of the band, apart from the groups' rows */
+            body .screen-four .s4 .s4-bot.s4-bot.s4-bot.s4-bot.s4-bot { grid-row: 1 / -1; padding-top: var(--cce-top, 0px); }   /* the definition centred in the band below them */
+            body .screen-four .s4 .s4-top .band-h { font-size: clamp(28px, min(2.6vw, 4.6vh), 44px); }
+            body .screen-four .s4 .s4-top .close.close { white-space: normal; text-wrap: balance; font-size: clamp(15px, min(1.2vw, 2.1vh), 19px); line-height: 1.4; margin-top: clamp(10px, 1.6vh, 18px); } body .screen-four .s4 .s4-top .close br { display: none; }
+            body .screen-four .s4 .s4-top, body .screen-four .s4 .s4-top *, body .screen-four .cce-total, body .screen-four .cce-total * { color: #000000; }
             body .screen-four .s4 .s4-bot .concept-def.concept-def, body .screen-four .s4 .s4-bot .concept-def.concept-def * { background-color: transparent; color: #000000; --cce-k: #000000; } body .screen-four .s4 .s4-bot .cd-go { border-color: #000000; } body .screen-four .s4 .s4-bot .cd-timer i.cd-timer i, body .screen-four .s4 .s4-bot .concept-def .cd-timer i { background-color: rgba(0, 0, 0, 0.25); }   /* the band's text in black */
-            body .screen-four .s4 .concept-group { padding: 0 clamp(24px, 2.6vw, 48px); }
+            body .screen-four .s4 .concept-group { padding: 0 clamp(36px, 4.2vw, 80px); }   /* the groups well clear of the band */
             body .screen-four .s4 .concept-group { align-self: start; padding-top: clamp(10px, 1.7vh, 22px); padding-bottom: clamp(10px, 1.7vh, 22px); }
             body .screen-four .s4 .concept-group:nth-child(-n+3) { grid-column: 1; text-align: right; padding-left: clamp(48px, 4.4vw, 72px); }   /* Capital, State, Machine on the left */
             body .screen-four .s4 .concept-group:nth-child(n+4) { grid-column: 3; padding-right: clamp(48px, 4.4vw, 72px); }   /* Mind, Risk and Alien on the right */
@@ -1134,8 +1141,8 @@
         @keyframes ld-in { from { opacity: 0; transform: translate(calc(var(--ld-x, 0) * 1px), calc(var(--ld-y, 16) * 1px)) scale(var(--ld-s, 1)) rotate(calc(var(--ld-r, 0) * 1deg)); } }
         @keyframes ld-fade { from { opacity: 0; } }
         html .ld-done.ld-done { animation: none; }   /* once in, its own entrance does not run again */
-        html.anim .screen-four.ld-wait .s4-bot::before { transform: scaleY(0); }
-        html.anim .screen-four.ld-go .s4-bot::before { transform-origin: 50% 0; animation: ld-grow 1.3s cubic-bezier(0.6, 0, 0.2, 1) 0.3s backwards; }   /* CCE: the crimson line draws down */
+        html.anim .screen-four.ld-wait .s4::before { transform: scaleY(0); }
+        html.anim .screen-four.ld-go .s4::before { transform-origin: 50% 0; animation: ld-grow 1.3s cubic-bezier(0.6, 0, 0.2, 1) 0.3s backwards; }   /* CCE: the crimson band draws down */
         html.anim .ld-go .ld[data-ld="c"] { animation-name: ld-wipe; animation-duration: 1.05s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
         @keyframes ld-wipe { from { clip-path: var(--ld-c); } to { clip-path: inset(0 0 0 0); } }   /* a panel or a rule revealed across */
         html.anim .screen-gfs.ld-wait .fsx-c::before { transform: scaleY(0); }
@@ -2687,5 +2694,6 @@
             document.querySelectorAll('.wpn-n[data-count]').forEach(c => { c.textContent = '(' + document.querySelectorAll(c.dataset.count).length + ')'; });
         })();
     </script>
+<script>(function () { var t = document.querySelector('.screen-four .s4-top'), s = t && t.parentNode; if (!t || !window.ResizeObserver) return; new ResizeObserver(function () { s.style.setProperty('--cce-top', t.offsetHeight + 'px'); }).observe(t); })();   /* CCE: the definition kept below the title in the band */</script>
 </body>
 </html>
