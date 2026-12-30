@@ -306,6 +306,12 @@
         .fsx-c { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(8px, 1.4vw, 24px); text-align: center; }
         .fsx-c::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background-color: rgba(220, 20, 60, 0.7); }
         .fsx-ci { position: relative; padding: clamp(18px, 3.6vh, 34px) 0; background-color: #000000; }
+        @media not (max-aspect-ratio: 1/1) {   /* the centre column a crimson band, the full height of the screen, in place of the line */
+            .screen-gfs .fsx-c::before { left: 0; width: 100%; margin-left: 0; background-color: #a3112d; }
+            .screen-gfs .fsx-ci, body.theme-pure-white .screen-gfs .fsx-ci { background-color: transparent; }
+            .screen-gfs .fsx-c, body.theme-pure-white .screen-gfs .fsx-c { color: #fbf1ea; }
+            .screen-gfs .fs-total.fs-total, body.theme-pure-white .screen-gfs .fs-total.fs-total { background: none; color: #ffd2c7; } .screen-gfs .fs-total .fs-total-n { color: #ffffff; }
+        }
         .screen-gfs .fsx .gmd-h { font-size: clamp(44px, min(5.2vw, 9vh), 108px); line-height: 0.95; }
         .fsx .gp-epi { margin-bottom: clamp(16px, 3vh, 30px); }
         .fs-l { display: block; white-space: nowrap; }   /* Blake's two lines, as verse */
