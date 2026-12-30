@@ -1094,10 +1094,15 @@
         html.anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
         html.anim .in .reveal { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
-        /* Each screen's content comes in the first time the screen is reached: its blocks rise and fade in, one after another */
+        /* Each screen's content comes in the first time the screen is reached, in a way suited to the screen (the script sets each block's delay and motion) */
         html.anim .ld-wait .ld { opacity: 0; }
-        html.anim .ld-go .ld { animation: ld-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--ld-i, 0) * 55ms + 60ms); }
-        @keyframes ld-rise { from { opacity: 0; transform: translateY(16px); } }
+        html.anim .ld-go .ld { animation: ld-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--ld-d, 0) * 1ms + 60ms); }
+        html.anim .ld-go .ld[data-ld="f"] { animation-name: ld-fade; animation-duration: 1.1s; }
+        @keyframes ld-in { from { opacity: 0; transform: translate(calc(var(--ld-x, 0) * 1px), calc(var(--ld-y, 16) * 1px)) scale(var(--ld-s, 1)) rotate(calc(var(--ld-r, 0) * 1deg)); } }
+        @keyframes ld-fade { from { opacity: 0; } }
+        html.anim .screen-gfs.ld-wait .fsx-c::before { transform: scaleY(0); }
+        html.anim .screen-gfs.ld-go .fsx-c::before { transform-origin: 50% 0; animation: ld-grow 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.1s backwards; }   /* FS: the centre line draws down */
+        @keyframes ld-grow { from { transform: scaleY(0); } }
 
         /* The theme button top right */
         /* Screen one settles two seconds after it appears: the social bar leaves, the menu row folds into the hamburger by way of a < */
@@ -2401,32 +2406,73 @@
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (inView && !manual) groups.forEach(g => show(g, g.terms[(g.terms.indexOf(g.current) + 1) % g.terms.length])); }, 6000);
         })();
 
-        // Each screen's content comes in the first time it is reached (the landing screen and the banded screens have their own entrances)
+        // Each screen's content comes in the first time it is reached, choreographed by the kind of screen (the landing screen and the banded screens have their own entrances)
         (() => {
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const quietStart = document.documentElement.classList.contains('from-inside');   // back from another page: the screen in view is simply there
             const PICK = 'h1, h2, h3, h4, p, li, svg, figure, img, a.er, a.gmd-p, .gmc-g > a, .quad .q-in > *, .er-list > *, .gp-list > *';
+            const vis = (e) => e && e.getClientRects().length && !e.closest('.screen-arrow, .note, [hidden]');
+            const kids = (e) => e ? [...e.children].filter(vis) : [];
+            const plan = (sc) => {   // [element, delay in ms, motion]
+                const out = [], T = (el, d, o = {}) => { if (vis(el) && !out.some(x => x[0] === el || x[0].contains(el))) out.push([el, d, o]); };
+                const L = { x: -26, y: 0 }, R = { x: 26, y: 0 }, F = { f: 1 };
+                const duo = sc.querySelector(':scope .duo, :scope .quads');
+                if (duo && duo.querySelector(':scope > .quad')) {   // panel screens: bands first, then each panel in turn, its contour lines fading up behind its text
+                    const tb = sc.querySelector('.top-band'); kids(tb).forEach((c, i) => T(c, i * 90, { y: -14 }));
+                    T(sc.querySelector('.q-title'), 0, F);
+                    const base = tb ? 220 : 0;
+                    [...duo.children].filter(c => c.matches('.quad, .cax-col')).forEach((q, qi, all) => {
+                        const d = base + qi * 180;
+                        if (q.matches('.cax-col')) { kids(q).forEach((c, i) => T(c, d + i * 90, qi === 0 ? L : qi === all.length - 1 ? R : {})); return; }
+                        T(q.querySelector('.q-topo'), d, F);
+                        kids(q.querySelector('.q-in')).forEach((c, i) => T(c, d + 90 + i * 75));
+                    });
+                } else if (sc.matches('.screen-gfs')) {   // Fearful Symmetries: the title settles at the centre as the line draws, and the groups come in towards it from either side
+                    T(sc.querySelector('.fs-total'), 0, F);
+                    kids(sc.querySelector('.fsx-ci') || sc.querySelector('.fsx-c')).forEach((c, i) => T(c, 120 + i * 110, { s: 0.96, y: 10 }));
+                    [['.fsx-l', L], ['.fsx-r', R]].forEach(([side, m]) => sc.querySelectorAll(side + ' .gmc-g').forEach((g, gi) => kids(g).forEach((c, i) => T(c, 420 + gi * 160 + i * 70, m))));
+                } else if (sc.matches('.screen-gpair')) {   // CP3: the three panels in turn, each from its epigraph down
+                    sc.querySelectorAll('.gp-in').forEach((g, pi) => { let i = 0; kids(g).forEach(c => c.matches('.gp-list') ? kids(c).forEach(e => T(e, pi * 170 + i++ * 65)) : T(c, pi * 170 + i++ * 65)); });
+                } else if (sc.matches('.screen-gm')) {   // Global Maxima: the title, then each category's header and posts in a cascade
+                    kids(sc.querySelector('.gmd-l')).forEach((c, i) => T(c, i * 100));
+                    T(sc.querySelector('.gm-total'), 150, F);
+                    sc.querySelectorAll('.gm-cat, .gm-sub').forEach((c, ci) => { const d = 260 + ci * 120; kids(c).forEach((e, i) => e.matches('.gm-sub') ? null : T(e, d + i * 55, i ? {} : { y: 8 })); });
+                } else if (sc.matches('.screen-more')) {   // Selected Materials, then Reading Lists, each list in a cascade
+                    sc.querySelectorAll('.wpn').forEach((w, wi) => { let i = 0; const inn = w.querySelector('.wpn-in'); kids(inn).forEach(c => c.matches('.er-list') ? kids(c).forEach(e => T(e, wi * 240 + i++ * 50)) : T(c, wi * 240 + i++ * 50)); });
+                } else if (sc.matches('.screen-rland')) {   // Research Landscape: the heading, then row by row, the category from the left and its two institutions after it
+                    const inn = sc.querySelector('.rland .wpn-in'); T(inn.querySelector('.wpn-h'), 0); T(inn.querySelector('.wpn-intro'), 90);
+                    let r = -1, k = 0; kids(inn.querySelector('.er-list')).forEach(e => { if (e.matches('.rl-cat')) { r++; k = 0; T(e, 260 + r * 190, L); } else T(e, 260 + r * 190 + ++k * 100); });
+                } else if (sc.matches('.screen-cpl')) {   // the library: the heading, then the spines or covers rising onto the shelf one after another
+                    kids(sc.querySelector('.cpl-top')).forEach((c, i) => T(c, i * 90)); T(sc.querySelector('.cpl-toggle'), 200, F);
+                    [...sc.querySelectorAll('.cpl-sp, .cpl-cv')].filter(vis).forEach((b, i) => T(b, 180 + i * 50, b.matches('.cpl-sp') ? { y: 70 } : { y: 36, s: 0.97 }));
+                } else if (sc.matches('.screen-cpo')) {   // the Papers overview: the text, the domains figure turning into place, then the domain's pane from the right
+                    kids(sc.querySelector('.cpo-l')).forEach((c, i) => c.matches('.cpo-fig') ? T(c, 160, { s: 0.82, r: -30, y: 0 }) : T(c, i * 90));
+                    T(sc.querySelector('.pos-k'), 0, F); T(sc.querySelector('.cpo-r'), 280, R);
+                }
+                if (!out.length) {   // any other screen: its blocks rise in order
+                    sc.querySelectorAll(PICK).forEach(el => { if (el.closest('[aria-hidden="true"]')) return; const cs = getComputedStyle(el); if (cs.position === 'absolute' || cs.position === 'fixed' || cs.transform !== 'none' || cs.animationName !== 'none') return; T(el, Math.min(out.length, 14) * 55); });
+                }
+                return out;
+            };
             const start = () => {
                 const mid = innerHeight / 2;
                 document.querySelectorAll('.screen:not(.screen-one)').forEach(sc => {
                     if (sc.querySelector('.reveal')) return;
                     if (quietStart) { const r = sc.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) return; }
-                    const picked = [];
-                    sc.querySelectorAll(PICK).forEach(el => {
-                        if (el.closest('.screen-arrow, .note, [hidden], [aria-hidden="true"]') || picked.some(a => a.contains(el))) return;
-                        if (!el.getClientRects().length) return;
-                        const cs = getComputedStyle(el);
-                        if (cs.position === 'absolute' || cs.position === 'fixed' || cs.transform !== 'none' || cs.animationName !== 'none') return;
-                        picked.push(el);
+                    const items = plan(sc); if (!items.length) return;
+                    let last = 0;
+                    items.forEach(([el, d, o]) => {
+                        const cs = getComputedStyle(el), fixedT = cs.transform !== 'none' || cs.position === 'absolute' || cs.position === 'fixed';
+                        el.classList.add('ld'); el.style.setProperty('--ld-d', Math.min(d, 1700)); last = Math.max(last, Math.min(d, 1700));
+                        if (o.f || fixedT) el.dataset.ld = 'f';   // already placed by a transform or absolutely: a fade alone
+                        else { if (o.x) el.style.setProperty('--ld-x', o.x); if (o.y !== undefined) el.style.setProperty('--ld-y', o.y); if (o.s) el.style.setProperty('--ld-s', o.s); if (o.r) el.style.setProperty('--ld-r', o.r); }
                     });
-                    if (!picked.length) return;
-                    picked.forEach((el, i) => { el.classList.add('ld'); el.style.setProperty('--ld-i', Math.min(i, 14)); });
                     sc.classList.add('ld-wait');
                     const io = new IntersectionObserver(([en]) => {
                         if (!en.isIntersecting) return;
                         io.disconnect();
                         sc.classList.remove('ld-wait'); sc.classList.add('ld-go');
-                        setTimeout(() => { sc.classList.remove('ld-go'); picked.forEach(el => { el.classList.remove('ld'); el.style.removeProperty('--ld-i'); }); }, 14 * 55 + 1100);
+                        setTimeout(() => { sc.classList.remove('ld-go'); items.forEach(([el]) => { el.classList.remove('ld'); delete el.dataset.ld; ['--ld-d', '--ld-x', '--ld-y', '--ld-s', '--ld-r'].forEach(v => el.style.removeProperty(v)); }); }, last + 1600);
                     }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });   // when the screen's top passes 70% of the way down the window, however tall the screen
                     io.observe(sc);
                 });
