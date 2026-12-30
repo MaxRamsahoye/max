@@ -1103,7 +1103,7 @@
         html.anim .in .reveal { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } }
         /* Each screen's content comes in the first time the screen is reached, in a way suited to the screen (the script sets each block's delay and motion) */
-        html.ld-off .screen:not(.screen-one, .screen-two) .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }   /* load-in effects off (l): content is simply there, except on the Landing and About screens */
+        html.ld-off .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }   /* load-in effects off (l): content is simply there */
         html.anim .ld-wait .ld { opacity: 0; }
         html.anim .ld-go .ld { animation: ld-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-duration: calc(var(--ld-t, 900) * 1ms); animation-delay: calc(var(--ld-d, 0) * 1ms + 60ms); }
         html.anim .ld-go .ld[data-ld="f"] { animation-name: ld-fade; animation-duration: 1.1s; }
@@ -2282,10 +2282,11 @@
             openStartScreen();
             loader.classList.add('gone');
             const quiet = document.documentElement.classList.contains('from-inside');   // back from the menu or All Writings: no intro
-            if (!quiet) document.body.classList.add('intro');
+            const ldOff = document.documentElement.classList.contains('ld-off');   // load-in effects off (l): the landing screen is simply there
+            if (!quiet && !ldOff) document.body.classList.add('intro');
             document.body.classList.remove('loading');
             if (quiet) setTimeout(() => document.documentElement.classList.remove('from-inside'), 1200);
-            const introMs = quiet || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
+            const introMs = quiet || ldOff || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
             setTimeout(() => document.body.classList.remove('intro'), introMs);
             setTimeout(arriveS1, introMs);
             setTimeout(() => loader.remove(), 800);
@@ -2514,7 +2515,7 @@
                 }
                 return out;
             };
-            const ALWAYS = '.screen-two, .screen-cpo, .screen-cpl, .screen-wip, .screen-pfp2, .screen-ngt, .screen-cdx, .screen-cax';   // About and The Civilisational Papers always load in (the Landing screen has its own entrance)
+            const ALWAYS = '.screen-cpl';   // only the Papers' shelf of spines always loads in
             const off = () => document.documentElement.classList.contains('ld-off');
             const pending = new Map(), played = new WeakSet();
             const setup = (sc) => {
