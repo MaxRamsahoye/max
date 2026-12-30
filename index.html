@@ -324,12 +324,12 @@
         .fsx-ci { position: relative; padding: clamp(18px, 3.6vh, 34px) 0; background-color: #000000; }
         @media not (max-aspect-ratio: 1/1) {   /* the centre column a crimson band, the full height of the screen, in place of the line */
             .screen-gfs .fsx-c::before { left: 0; width: 100%; margin-left: 0; background-color: #a3112d; }
-            .screen-gfs .fsx.fsx { grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: stretch; padding: 0; }   /* two columns: the band on the left, the four groups in order on the right */
+            .screen-gfs .fsx.fsx { grid-template-columns: calc((100% - clamp(280px, 24vw, 420px)) / 2) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: stretch; padding: 0; }   /* two columns: the band on the left, the four groups in order on the right */
             .screen-gfs .fsx-c { grid-column: 1; grid-row: 1 / -1; }
             .screen-gfs .fsx-side.fsx-side { grid-column: 2; text-align: left; justify-content: center; padding: 0 clamp(48px, 4.4vw, 80px); }
             .screen-gfs .fsx-l.fsx-l { grid-row: 2; align-self: end; margin-bottom: clamp(10px, 2.2vh, 26px); } .screen-gfs .fsx-r.fsx-r { grid-row: 3; align-self: start; margin-top: clamp(10px, 2.2vh, 26px); } .screen-gfs .fsx-side.fsx-side { gap: clamp(20px, 4.4vh, 52px); }   /* more room between the numbered groups */
             .screen-gfs .fsx-l .gmc-g .gmd-k, .screen-gfs .fsx-l .gmc-g a { flex-direction: row; }   /* the numerals and dashes first, as on the right */
-            .screen-gfs .fs-total.fs-total { left: 20%; }   /* the count centred over the band */
+            .screen-gfs .fs-total.fs-total { left: calc((100% - clamp(280px, 24vw, 420px)) / 4); }   /* the band matches the Capitalist Self-Destruction Hypothesis panel above */   /* the count centred over the band */
             .screen-gfs .fsx-ci, body.theme-pure-white .screen-gfs .fsx-ci { background-color: transparent; }
             .screen-gfs .fsx-c, .screen-gfs .fsx-c *, body.theme-pure-white .screen-gfs .fsx-c, body.theme-pure-white .screen-gfs .fsx-c * { color: #000000; }   /* the band's text in black */
             .screen-gfs .fs-total.fs-total, body.theme-pure-white .screen-gfs .fs-total.fs-total, .screen-gfs .fs-total.fs-total .fs-total-n { background: none; color: #000000; }
@@ -340,7 +340,7 @@
         .fsx .gmd-intro { max-width: 22em; margin-left: auto; margin-right: auto; }
         .fs-about { max-width: 36em; margin: clamp(12px, 2.2vh, 26px) auto 0; font-size: clamp(12.5px, min(0.98vw, 1.65vh), 16px); line-height: 1.5; text-align: left; hyphens: auto; } .fs-about p { margin: 0; } .fs-about p + p { margin-top: 0.7em; }   /* Fearful Symmetries: what it is, below its subtitle */
         .fsx .fs-epi2 { max-width: 30em; margin: clamp(14px, 2.6vh, 30px) auto 0; font-size: clamp(13px, min(1vw, 1.75vh), 16.5px); text-wrap: balance; }   /* a second epigraph to close */
-        @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h.gmd-h { font-size: clamp(34px, min(3.3vw, 5.6vh), 76px); } .screen-gfs .fsx .gp-epi:not(.fs-epi2) { font-size: clamp(13px, min(1.05vw, 1.9vh), 19px); } .screen-gfs .fsx .gmd-intro { font-size: clamp(14px, min(1.15vw, 2vh), 20px); } .screen-gfs .fsx-c { padding: 0 clamp(28px, 3vw, 56px); } }   /* the band holds more now: the title and quotes a little smaller */
+        @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h.gmd-h { font-size: clamp(34px, min(3.3vw, 5.6vh), 76px); } .screen-gfs .fsx .gp-epi:not(.fs-epi2) { font-size: clamp(13px, min(1.05vw, 1.9vh), 19px); } .screen-gfs .fsx .gmd-intro { font-size: clamp(14px, min(1.15vw, 2vh), 20px); } .screen-gfs .fsx-c { padding: 0 clamp(28px, 3vw, 56px) 0 clamp(48px, 5.4vw, 104px); } }   /* the band holds more now: the title and quotes a little smaller */
         @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx .gmd-h br { display: none; } .screen-gfs .fsx .gmd-h.gmd-h { white-space: nowrap; } .screen-gfs .fsx-c.fsx-c { padding-top: 84px; padding-bottom: 28px; } .screen-gfs .fsx-ci.fsx-ci { padding: 0; } .screen-gfs .fsx .gmd-intro { max-width: 30em; } }   /* the title on one line, the text clear of the count */
         @media not (max-aspect-ratio: 1/1) { .screen-gfs .fsx-c.fsx-c { text-align: left; } .screen-gfs .fsx .gp-epi.gp-epi, .screen-gfs .fsx .gmd-intro, .screen-gfs .fs-about.fs-about { margin-left: 0; margin-right: 0; } }   /* the band's text left-aligned */
         @media (min-aspect-ratio: 1001/1000) and (max-height: 780px) {   /* shorter screens: everything in the band tighter, so it fits between the count and the foot */
@@ -807,26 +807,25 @@
             body .screen-four .s4 .s4-bot::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background-color: rgba(220, 20, 60, 0.7); }
             body .screen-four .s4 .s4-bot > .wrap { position: relative; width: 100%; padding: 0; }
             body .screen-four .s4 .concept-def { align-items: center; text-align: center; background-color: var(--band-deep); padding: clamp(18px, 3vh, 32px) clamp(20px, 2vw, 32px); }
-            body .screen-four .s4.s4.s4.s4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40%; }   /* two columns: the groups on the left, the band on the right */
-            body .screen-four .cce-total.cce-total { left: 80%; }   /* the count centred over the band */
+            body .screen-four .s4.s4.s4.s4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46%; }   /* two columns: the groups on the left, the band on the right */
+            body .screen-four .cce-total.cce-total { left: 77%; }   /* the count centred over the band */
             body .screen-four .s4.s4.s4::before { content: ''; grid-column: 3; grid-row: 1 / -1; background-color: #a3112d; }   /* the centre column a crimson band, the full height of the screen, like Fearful Symmetries */
             body .screen-four .s4 .s4-bot::before { display: none; }
-            body .screen-four .s4 .s4-top.s4-top.s4-top { grid-column: 3; grid-row: 1 / -1; align-self: start; margin: 0; padding: clamp(96px, 15vh, 160px) clamp(24px, 2.4vw, 40px) 0; background-color: transparent; }   /* the title and intro well down the head of the band, apart from the groups' rows */
+            body .screen-four .s4 .s4-top.s4-top.s4-top { grid-column: 3; grid-row: 1 / -1; align-self: start; margin: 0; padding: clamp(96px, 15vh, 160px) clamp(40px, 4.6vw, 88px) 0; background-color: transparent; }   /* the title and intro well down the head of the band, apart from the groups' rows */
             body .screen-four .s4 .s4-bot.s4-bot.s4-bot.s4-bot.s4-bot { grid-column: 3; grid-row: 1 / -1; padding-top: var(--cce-top, 0px); }   /* the definition centred in the band below them */
             body .screen-four .s4 .s4-top .band-h { font-size: clamp(28px, min(2.6vw, 4.6vh), 44px); }
             body .screen-four .s4 .s4-top .close.close { white-space: normal; text-wrap: balance; font-size: clamp(15px, min(1.2vw, 2.1vh), 19px); line-height: 1.4; margin-top: clamp(10px, 1.6vh, 18px); } body .screen-four .s4 .s4-top .close br { display: none; }
             body .screen-four .s4 .s4-top, body .screen-four .s4 .s4-top *, body .screen-four .cce-total, body .screen-four .cce-total * { color: #000000; }
             body .screen-four .s4 .s4-top.s4-top.s4-top.s4-top { text-align: left; } body .screen-four .s4 .s4-top .band-h.band-h { margin-left: 0; margin-right: 0; }   /* the band's text left-aligned */
-            body .screen-four .s4 .s4-bot .concept-def.concept-def { align-items: flex-start; text-align: left; padding-left: clamp(24px, 2.4vw, 40px); padding-right: clamp(24px, 2.4vw, 40px); } body .screen-four .s4 .s4-bot .cd-timer.cd-timer { align-self: flex-start; }
+            body .screen-four .s4 .s4-bot .concept-def.concept-def { align-items: flex-start; text-align: left; padding-left: clamp(40px, 4.6vw, 88px); padding-right: clamp(40px, 4.6vw, 88px); }   /* the band's text well inside it */ body .screen-four .s4 .s4-bot .cd-timer.cd-timer { align-self: flex-start; }
             body .screen-four .s4 .s4-bot .concept-def.concept-def, body .screen-four .s4 .s4-bot .concept-def.concept-def * { background-color: transparent; color: #000000; --cce-k: #000000; } body .screen-four .s4 .s4-bot .cd-go { border-color: #000000; } body .screen-four .s4 .s4-bot .cd-timer i.cd-timer i, body .screen-four .s4 .s4-bot .concept-def .cd-timer i { background-color: rgba(0, 0, 0, 0.25); }   /* the band's text in black */
             body .screen-four .s4 .concept-group { padding: 0 clamp(16px, 1.6vw, 30px); }
             body .screen-four .s4 .concept-group { align-self: start; padding-top: clamp(10px, 2.7vh, 34px); padding-bottom: clamp(10px, 2.7vh, 34px); }   /* more room between the numbered groups */
-            body .screen-four .s4 .concept-group:nth-child(-n+3) { grid-column: 1; padding-left: clamp(48px, 4.4vw, 80px); }   /* Capital, State, Machine in the first column */
-            body .screen-four .s4 .concept-group:nth-child(n+4) { grid-column: 2; padding-right: clamp(48px, 4.4vw, 80px); }   /* Mind, Risk and Alien in the second, well clear of the band */
-            body .screen-four .s4 .concept-group:nth-child(1) { grid-row: 3; } body .screen-four .s4 .concept-group:nth-child(2) { grid-row: 4; } body .screen-four .s4 .concept-group:nth-child(3) { grid-row: 5; }
-            body .screen-four .s4 .concept-group:nth-child(4) { grid-row: 3; } body .screen-four .s4 .concept-group:nth-child(5) { grid-row: 4; } body .screen-four .s4 .concept-group:nth-child(6) { grid-row: 5; }
-            body .screen-four .s4 .concept-group:nth-child(1), body .screen-four .s4 .concept-group:nth-child(4) { padding-top: clamp(20px, 3vh, 40px); }
-            body .screen-four .s4 .concept-group:nth-child(3), body .screen-four .s4 .concept-group:nth-child(6) { padding-bottom: clamp(30px, 5vh, 60px); }
+body .screen-four .s4 .concept-group:nth-child(odd) { grid-column: 1; padding-left: clamp(48px, 4.4vw, 80px); }   /* I, III, V in the first column: read across, then down */
+            body .screen-four .s4 .concept-group:nth-child(even) { grid-column: 2; padding-right: clamp(48px, 4.4vw, 80px); }   /* II, IV, VI in the second, well clear of the band */
+            body .screen-four .s4 .concept-group:nth-child(-n+2) { grid-row: 3; } body .screen-four .s4 .concept-group:nth-child(n+3):nth-child(-n+4) { grid-row: 4; } body .screen-four .s4 .concept-group:nth-child(n+5) { grid-row: 5; }
+            body .screen-four .s4 .concept-group:nth-child(-n+2) { padding-top: clamp(20px, 3vh, 40px); }
+            body .screen-four .s4 .concept-group:nth-child(n+5) { padding-bottom: clamp(30px, 5vh, 60px); }
             body .screen-four .s4 .concept-list .ar { display: none; }
             body .screen-four .s4 .concept-list .ct { hyphens: manual; }
         }
@@ -1510,7 +1509,6 @@
                     <div class="fs-about">
                         <p><em>Fearful Symmetries</em> derives its name and philosophical significance from a recurring line (at the end of the first and last stanzas) from William Blake’s poem <em>The Tyger</em> from <em>The Songs of Experience</em>.</p>
                         <p>As opposed to the Evil God of <em>The Tyger</em>, the intelligent designer, the ‘immortal hand or eye’, that <em>Fearful Symmetries</em> is concerned with is ‘the invisible hand’ and ‘life-blind watchmaker’ (and watch) of the market. As opposed to the natural universe, <em>Fearful Symmetries</em> is concerned with the ‘tremendous cosmos of the modern [spontaneous capitalist] economic order’ that is ‘the result of human action, but not the execution of any human design’.</p>
-                        <p>FS (re)conceptualises and critiques capital as an unaligned artificial intelligence and intelligent design – an autopoetic architect and architecture, creator and creation – that has manufactured an artificial nature with an artificial selection process and form of artificial life. Ultimately, FS aims to construct a meta-modern mythos for more-than-human civilisation and a metanarrative for the metacrisis.</p>
                     </div>
                     <p class="gp-epi fs-epi2"><span>‘The charm of history and its enigmatic lesson consist in the fact that, from age to age, nothing changes and yet everything is completely different…’</span><span class="gp-by">— Aldous Huxley, <em>The Devils of Loudun</em></span></p>
                 </div></div>
