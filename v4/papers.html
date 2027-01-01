@@ -45,8 +45,8 @@ em{font-style:italic}
 .bar #theme i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:var(--bg);transition:transform .3s ease,background-color .4s ease}
 .bar #theme:hover i{transform:scale(1.15)}
 /* controls: the icon slides open on hover to show the M, the body text's font toggle (the M set in the current font) */
-.ctl{position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:30px;padding:0 5px;border:1px solid transparent;border-radius:999px;background:var(--bg);transition:border-color .3s;margin-left:calc(32px - clamp(16px,2.2vw,32px) - var(--cx,0px))}
-/* the pill opens leftwards over the gap, so nothing in the bar moves */
+.ctl{position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:30px;padding:0 5px;border:1px solid transparent;border-radius:999px;background:var(--bg);transition:border-color .3s;margin-left:calc(28px - var(--cx,0px))}
+/* room is kept on the left for the pill, so it opens leftwards into it and nothing in the bar moves */
 .ctl:hover,.ctl:focus-within{--cx:28px}
 .ctl{transition:border-color .3s,margin-left .35s cubic-bezier(.2,.7,.2,1)}
 .ctl:hover,.ctl:focus-within{border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
