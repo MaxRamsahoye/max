@@ -44,19 +44,18 @@ em{font-style:italic}
 /* the theme button as in v3: a disc of the current theme's colour */
 .bar #theme i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:var(--bg);transition:transform .3s ease,background-color .4s ease}
 .bar #theme:hover i{transform:scale(1.15)}
-/* controls: hovering shows the body-text font */
-.ctl{position:relative;display:flex;align-items:center}
-.bar .ctl-b{padding:2px;color:var(--fg)}
-/* the font toggle: an M initial, set in the body text's current font */
-.ctl-b span{display:block;width:20px;font-size:19px;font-weight:600;line-height:20px;text-align:center;letter-spacing:0}
-.serif .ctl-b span{font-family:'ET Bembo',Georgia,serif;font-size:22px;font-weight:600}
-.ctl-m{position:absolute;top:100%;right:-10px;margin-top:12px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--fg);white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:2}
-.ctl-m::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:14px}
-.ctl:hover .ctl-m,.ctl:focus-within .ctl-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
-.ctl-l{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:8px}
-.bar .ctl-m button{font-size:13px;padding:6px 10px;color:var(--fg);border:1px solid transparent}
-.bar .ctl-m button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.bar .ctl-m button[data-font="serif"]{font-family:'ET Bembo',Georgia,serif;font-size:15px;line-height:1}
+/* controls: the icon slides open on hover to show the M, the body text's font toggle (the M set in the current font) */
+.ctl{position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:30px;padding:0 5px;border:1px solid transparent;border-radius:999px;background:var(--bg);transition:border-color .3s;margin-left:calc(32px - clamp(16px,2.2vw,32px) - var(--cx,0px))}
+/* the pill opens leftwards over the gap, so nothing in the bar moves */
+.ctl:hover,.ctl:focus-within{--cx:28px}
+.ctl{transition:border-color .3s,margin-left .35s cubic-bezier(.2,.7,.2,1)}
+.ctl:hover,.ctl:focus-within{border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+.ctl-i svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.ctl-s{display:flex;max-width:0;overflow:hidden;opacity:0;margin-left:0;transition:max-width .35s cubic-bezier(.2,.7,.2,1),opacity .25s,margin-right .35s cubic-bezier(.2,.7,.2,1)}
+.ctl-s{margin-right:0}.ctl:hover .ctl-s,.ctl:focus-within .ctl-s{max-width:40px;opacity:1;margin-right:6px}
+.bar .ctl-f{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;font-size:15px;font-weight:600;line-height:1;color:var(--fg);transition:background-color .25s,color .25s}
+.bar .ctl-f:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.serif .bar .ctl-f{font-family:'ET Bembo',Georgia,serif;font-size:18px}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:calc(var(--barh) + 32px) var(--pad) var(--pad)}
@@ -184,7 +183,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><button type="button" class="ctl-b" aria-label="Body text font" title="Body text font"><span aria-hidden="true">M</span></button><span class="ctl-m" role="group" aria-label="Body text"><span class="ctl-l">Text</span><button type="button" data-font="sans" aria-pressed="true">Sans</button><button type="button" data-font="serif" aria-pressed="false">Serif</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
+<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
 <section class="hero">
 <h1>Civilisation<br>Theory</h1>
@@ -223,8 +222,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   // three themes in turn: light, dark, navy
   document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');try{localStorage.setItem('v4-theme',n)}catch(e){}});
   // the body text's font, from the controls
-  var fb=[].slice.call(document.querySelectorAll('[data-font]'));function setFont(f){d.classList.toggle('serif',f==='serif');fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.font===f))});try{localStorage.setItem('v4-font',f)}catch(e){}dispatchEvent(new Event('resize'))}
-  fb.forEach(function(b){b.addEventListener('click',function(){setFont(b.dataset.font)})});fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.font===(d.classList.contains('serif')?'serif':'sans')))});
+  var ff=document.querySelector('.ctl-f');function setFont(f){d.classList.toggle('serif',f==='serif');ff.setAttribute('aria-pressed',String(f==='serif'));try{localStorage.setItem('v4-font',f)}catch(e){}dispatchEvent(new Event('resize'))}
+  ff.addEventListener('click',function(){setFont(d.classList.contains('serif')?'sans':'serif')});ff.setAttribute('aria-pressed',String(d.classList.contains('serif')));
   addEventListener('keydown',function(e){if(e.key==='t'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||'')))document.getElementById('theme').click()});
   var bar=document.getElementById('bar');var onS=function(){bar.classList.toggle('on',scrollY>8)};addEventListener('scroll',onS,{passive:true});onS();
   // reveal
