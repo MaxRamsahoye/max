@@ -24,7 +24,7 @@
 @font-face{font-family:'ET Bembo';src:url('fonts/et-book/et-book-roman-line-figures.woff') format('woff');font-weight:300 500;font-style:normal;font-display:swap}
 @font-face{font-family:'ET Bembo';src:url('fonts/et-book/et-book-display-italic-old-style-figures.woff') format('woff');font-weight:300 900;font-style:italic;font-display:swap}
 @font-face{font-family:'ET Bembo';src:url('fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
-.serif :is(.lede,.intro,.big,.hero .row .d,.cols4 p:not(.k),.r-s,.def,.def p,.epi,.prose,.cat-d,.dd p,.sp-od,.sp-os,.cv-def,.ps){font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
+.serif :is(.lede,.intro,.big,.hero .row .d,.cols4 p:not(.k),.r-s,.def,.def p,.epi,.prose,.cat-d,.dd p,.sp-od,.cv-def,.ps){font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barh) + 8px)}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -107,11 +107,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .view-covers.sel .top-all,.view-covers.sel .top-d{display:none!important}.view-covers.sel .top-p.on{display:block}
 .view-covers.seld .top-all,.view-covers.seld .top-d:not(.on){display:none!important}.view-covers.seld .top-d.on{display:block}
 /* focus: hovering a spine or a cover quietens the rest */
-@media (hover:hover) and (min-width:901px){.shelf:not(.solo):has(.sp:hover) .sp:not(:hover),.covers:not(.solo):has(.cv:hover) .cv:not(:hover){opacity:.45}}
-/* a selection leaves its paper the only one in view; selecting it again opens its site */
-.shelf.solo .dg:not(:has(.sel)),.shelf.solo .sp:not(.sel){display:none!important}
-.covers.solo .cv:not(.picked){display:none!important}
-.shelf.solo .sp.sel,.covers.solo .cv.picked{cursor:alias}
+@media (hover:hover) and (min-width:901px){.shelf:has(.sp:hover) .sp:not(:hover),.covers:has(.cv:hover) .cv:not(:hover){opacity:.45}}
 .covers .cv{transition:opacity .3s,box-shadow .2s}
 
 /* spines: four domains of three; the spine under the pointer opens */
@@ -141,9 +137,9 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .sp-o>*{zoom:var(--oz,1)}
 .sp-k{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .sp-ot{margin:clamp(12px,2vh,20px) 0 10px;font-size:clamp(24px,min(7.6cqw,5vh),52px);overflow-wrap:break-word;font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:12em}
-.sp-os{font-size:clamp(15px,min(1.35vw,7.4cqw),20px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em}
+.sp-os{font-size:clamp(17px,min(1.6vw,8.6cqw),24px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em}
 .sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:14px;line-height:1.6;max-width:36em}
-.sp.about .sp-od{font-size:clamp(13.5px,min(1.18vw,6.6cqw),18px);max-width:40em}.sp.about .sp-od+.sp-od{margin-top:10px}
+.sp.about .sp-od{font-size:clamp(15px,min(1.36vw,7.6cqw),20px);max-width:40em}.sp.about .sp-od+.sp-od{margin-top:10px}
 .sp-go{margin-top:clamp(22px,4vh,40px);align-self:flex-start;max-width:100%;overflow-wrap:break-word;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid currentColor}
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (min-width:901px){.shelf.filtered,.shelf.doms{align-self:center}}
@@ -228,7 +224,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .sp-n,.sp-t,.sp-wip{display:none}
   .sp-o,.sp.open .sp-o{position:static;width:auto;opacity:1;padding:0;pointer-events:auto}
   .sp-ot{font-size:24px;margin:8px 0 6px}
-  .sp-od{font-size:14.5px}
+  .sp-od{font-size:15.5px}
   .sp-go{margin-top:14px}
   .covers,.covers.filtered{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important}
   .cv{min-height:calc((100vw - 2 * var(--pad) - var(--cg)) * 2 / 3)}.cv>*{flex-shrink:0}.cv-head{flex:1 0 auto;padding:12px 0}.cv-t{font-size:max(14px,9.6cqw)}.cv-s{font-size:max(12px,6cqw)}
@@ -300,7 +296,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     shelf.style.setProperty('--kh',h+'px');
   }
   // the open spine: on All what eleven closed spines leave; on a domain or the Domains page a quarter of the way from that to all the room the closed spines leave (the shelf then stands centred); measured from the narrowest closed one (one that has just closed is still shrinking)
-  function fit(){fitK();var sel=shelf.classList.contains('solo')&&shelf.querySelector('.sp.sel');if(sel&&wide.matches){var W0=shelf.parentElement.clientWidth-1,b0=parseFloat(getComputedStyle(sel).borderRightWidth)||0,o0=Math.floor(W0-b0);shelf.style.setProperty('--ob',o0+'px');shelf.style.setProperty('--openw',o0+'px');fitOpen([sel]);return}var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis)}
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis)}
   // an open spine's contents step down together until they fit its height (a long description in a narrow window)
   function fitOpen(vis){vis.forEach(function(sp){var o=sp.querySelector('.sp-o');if(!o)return;o.style.removeProperty('--oz');if(!wide.matches)return;var cs=getComputedStyle(o),av=o.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=1,h=function(){var a=o.firstElementChild,b=o.lastElementChild;return b.getBoundingClientRect().bottom-a.getBoundingClientRect().top+parseFloat(getComputedStyle(a).marginTop)*k};while(h()>av+1&&k>.6){k=Math.round((k-.04)*100)/100;o.style.setProperty('--oz',k)}})}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
@@ -309,7 +305,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     sp.addEventListener('mouseenter',function(){if(wide.matches)open(sp)});
     sp.addEventListener('focus',function(){open(sp)});
     // touch on the shelf: the first tap opens a spine, the second follows its link
-    sp.addEventListener('click',function(e){if(!wide.matches||sp.classList.contains('sel'))return;e.preventDefault();if(!sp.classList.contains('open'))open(sp);solo(sp)});
+    sp.addEventListener('click',function(e){if(wide.matches&&!sp.classList.contains('open')){e.preventDefault();open(sp)}});
   });
   shelf.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();var vis=sps.filter(shown),k=vis.findIndex(function(x){return x.classList.contains('open')});vis[(k+(e.key==='ArrowRight'?1:vis.length-1))%vis.length].focus()});
   // domains: a domain shows its about tab first, then its three papers
@@ -343,7 +339,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
     var n=cvs.filter(shown).length,W=covers.parentElement.clientWidth,H=covers.clientHeight,g=parseFloat(getComputedStyle(covers).columnGap)||0,best=0,cols=6;
-    var dm=covers.classList.contains('doms')&&!covers.classList.contains('solo');for(var c=dm?2:1;c<=(dm?2:n);c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
+    var dm=covers.classList.contains('doms');for(var c=dm?2:1;c<=(dm?2:n);c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
     covers.style.setProperty('--cols',cols);covers.style.setProperty('--cw',best+'px');
     // an about card's definition steps down in size until it fits its cover
     cvs.filter(function(c){return c.classList.contains('about')&&shown(c)}).forEach(function(c){var d=c.querySelector('.cv-def');d.style.removeProperty('font-size');var f=parseFloat(getComputedStyle(d).fontSize);while(c.scrollHeight>c.clientHeight+1&&f>9){f-=.5;d.style.fontSize=f+'px'}});
@@ -352,17 +348,13 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function fitSide(){var sd=document.querySelector('.side');sd.style.removeProperty('--sk');if(!matchMedia('(min-width:1200px)').matches)return;
     var k=1;while(sd.scrollHeight>sd.clientHeight+1&&k>.6){k=Math.round((k-.03)*100)/100;sd.style.setProperty('--sk',k)}}
   var fitAll=function(){fit();fitCovers();fitSide()};
-  // a spine selected: the shelf shows it alone, across the whole width
-  function nt(){shelf.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){shelf.classList.remove('nt')})})}
-  function solo(sp){if(typeof cstop==='function')cstop();sps.forEach(function(x){x.classList.toggle('sel',x===sp)});shelf.classList.add('solo');fit()}
-  function unsolo(){if(!shelf.classList.contains('solo'))return;nt();shelf.classList.remove('solo');sps.forEach(function(x){x.classList.remove('sel')});fit()}
-  // covers can be selected (wide windows, where the left column stands beside them): the first click picks a cover and shows its details in the left column, a second opens it; Escape or a click elsewhere lets go
+  // hovering a cover (wide windows) shows its details in the left column; leaving the covers or pressing Escape brings back the overview
   var tops=[].slice.call(document.querySelectorAll('.top-d')),topp=[].slice.call(document.querySelectorAll('.top-p')),curF='all',side=matchMedia('(min-width:1200px)');
-  function unpick(){unsolo();if(!main.classList.contains('sel')&&!main.classList.contains('seld'))return;main.classList.remove('sel','seld');covers.classList.remove('solo');cvs.forEach(function(c){c.classList.remove('picked')});fitCovers();topp.forEach(function(t){t.classList.remove('on')});tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===curF)});fitSide()}
-  function pick(c){if(typeof cstop==='function')cstop();unpick();c.classList.add('picked');covers.classList.add('solo');fitCovers();if(c.classList.contains('about')){main.classList.add('seld');tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===c.dataset.d)})}else{main.classList.add('sel');topp.forEach(function(t){t.classList.toggle('on',t.dataset.n===c.dataset.n)})}fitSide()}
-  cvs.forEach(function(c){c.addEventListener('click',function(e){if(wide.matches&&!c.classList.contains('picked')){e.preventDefault();pick(c)}})});
+  function unpick(){if(!main.classList.contains('sel')&&!main.classList.contains('seld'))return;main.classList.remove('sel','seld');cvs.forEach(function(c){c.classList.remove('picked')});topp.forEach(function(t){t.classList.remove('on')});tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===curF)});fitSide()}
+  function pick(c){if(c.classList.contains('picked'))return;unpick();c.classList.add('picked');if(c.classList.contains('about')){main.classList.add('seld');tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===c.dataset.d)})}else{main.classList.add('sel');topp.forEach(function(t){t.classList.toggle('on',t.dataset.n===c.dataset.n)})}fitSide()}
+  cvs.forEach(function(c){c.addEventListener('mouseenter',function(){if(wide.matches)pick(c)});c.addEventListener('focus',function(){if(wide.matches)pick(c)})});
+  covers.addEventListener('mouseleave',unpick);
   addEventListener('keydown',function(e){if(e.key==='Escape')unpick()});
-  document.addEventListener('click',function(e){if(!e.target.closest('.cv,.sp,.side'))unpick()});
   // load-in: the books dealt out like a deck, in turn; switching the view or the domain deals them again
   function play(){
     setTimeout(function(){[].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.style.willChange='auto'})},6000);
