@@ -52,7 +52,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .tools button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 /* the filters: square, unframed, each led by its papers' colours; the view toggle square and framed */
 .tools button{border-radius:0}
-.flt button{border:0;padding:10px 12px 10px 10px;align-items:center;gap:10px}
+.flt button{border:0;padding:clamp(6px,1.1vh,10px) 12px clamp(6px,1.1vh,10px) 10px;align-items:center;gap:10px}
 .flt{gap:4px}
 .sw{display:inline-flex;gap:2px;flex:none}
 .sw i{display:block;width:9px;height:18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)}
@@ -63,6 +63,24 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .tools .vw svg{width:13px;height:13px;fill:currentColor}
 .tools .vw button[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--fg) 14%,transparent)}
 .flt .c{font-variant-numeric:tabular-nums;font-size:11px}
+/* the cycle's timer: fills over each step, holds while the pointer is on the shelf */
+.vwrow{display:flex;align-items:center;gap:14px;align-self:flex-start;flex:none}
+.tmr{position:relative;display:block;width:clamp(72px,6vw,112px);height:2px;overflow:hidden;background:color-mix(in srgb,var(--fg) 22%,transparent);opacity:0;transition:opacity .4s}
+.tmr.on{opacity:1}
+.tmr i{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+.tmr.run i{animation:tmr calc(var(--dur,1300) * 1ms) linear forwards}
+.tmr.hold i{animation-play-state:paused}
+@keyframes tmr{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.tmr{display:none}}
+/* a domain's covers: its name and definition take the overview's place in the left column */
+.top-d{display:none}
+.view-covers.cat .top-all{display:none}.view-covers.cat .top-d.on{display:block}
+.dk{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.dh{margin-top:clamp(10px,1.6vh,16px);font-size:clamp(28px,min(2.6vw,4.8vh),46px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.dd p{margin-top:clamp(8px,1.5vh,16px);font-size:clamp(14px,1vw,16px);line-height:1.55;max-width:40em}
+.dd em{font-style:italic}
+.dm{display:inline-block;margin-top:clamp(14px,2.4vh,24px);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);text-decoration:none;padding-bottom:2px;border-bottom:1px solid currentColor}
+.dm:hover{border-bottom-width:2px}
 
 /* spines: four domains of three; the spine under the pointer opens */
 .shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg)}
@@ -75,7 +93,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .dg-k:focus-visible{outline-offset:-2px}
 .dg:not(:has(.open)) .dg-k{width:calc(var(--spw)*3)}
 /* groups are always exactly as wide as their spines: the open spine is given its width directly, so moving it into another group slides smoothly with no gap */
-@media (min-width:901px){.dg .dg-k,.dg:not(:has(.open)) .dg-k{width:0;min-width:100%}.sp.open{flex-basis:var(--ob,var(--openw));flex-grow:0}.shelf.filtered .dg.on{flex:1 1 auto}.shelf.filtered .sp.open{flex-grow:1}}
+@media (min-width:901px){.dg .dg-k,.dg:not(:has(.open)) .dg-k{width:0;min-width:100%}.sp.open{flex-basis:var(--ob,var(--openw));flex-grow:0}}
 .dg-s{flex:1 1 auto;display:flex;min-height:0}
 .sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border:1px solid var(--fg);border-left:0;background:var(--cv);color:var(--ink);outline:none;transition:flex-basis .6s cubic-bezier(.2,.7,.2,1)}
 .shelf.nt .sp,.shelf.nt .dg{transition:none}
@@ -97,10 +115,17 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .shelf.filtered .dg:not(.on){display:none}
 .shelf.filtered .sp.about{display:block}
+.sp-tn{display:none}
+/* the Domains page: the four domains' about spines, named */
+.shelf.doms .sp:not(.about){display:none}.shelf.doms .sp.about{display:block}.shelf.doms .dg-k{display:none}
+.shelf.doms .sp.about{border-right-color:color-mix(in srgb,var(--bg) 35%,var(--fg))}.shelf.doms .dg:last-of-type .sp.about{border-right-color:var(--fg)}
+.shelf.doms .sp.about .sp-t{display:none}.shelf.doms .sp.about .sp-tn{display:block}
 .shelf.filtered .dg-k{cursor:default}.shelf.filtered .dg-k:hover .l{text-decoration:none}
 
 /* covers: the twelve as a grid, or a domain's about card and its three papers */
 .covers{display:none;flex:1 1 0;min-height:0;--cg:clamp(8px,1vw,14px);gap:var(--cg);grid-template-columns:repeat(var(--cols,6),var(--cw,minmax(0,1fr)));grid-auto-rows:calc(var(--cw,160px) * 4 / 3);align-content:start;justify-content:center}
+/* the Domains page's four cards stand in one row, taller than the covers so their definitions fit */
+.covers.doms{grid-auto-rows:calc(var(--cw,160px) * 5 / 3)}
 .view-covers .shelf{display:none}.view-covers .covers{display:grid}
 .covers.filtered .cv:not(.on){display:none}
 .cv{container-type:inline-size;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:9%;background:var(--cv);color:var(--ink);outline:none}
@@ -130,7 +155,14 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .bar:not(.on){background-size:0 0,auto}
   .bar>a:first-child,footer>span:first-child{color:var(--bg)}
   .dark .side{--fg:#0a0a0a;--bg:#f2f2f2}
-  .top h1{font-size:clamp(38px,min(3.3vw,6vh),60px);line-height:.95}
+  .top h1{font-size:calc(clamp(38px,min(3.3vw,6vh),60px) * var(--sk,1));line-height:.95}
+  /* the column scales as one (--sk, set by fitSide) until it fits the window */
+  .top{padding:calc(clamp(20px,3.2vh,36px) * var(--sk,1)) 0 calc(clamp(22px,3.6vh,40px) * var(--sk,1))}
+  .top .lede{font-size:calc(clamp(15px,1.1vw,18px) * var(--sk,1));margin-top:calc(clamp(10px,2vh,20px) * var(--sk,1))}
+  .dh{font-size:calc(clamp(28px,min(2.6vw,4.8vh),46px) * var(--sk,1))}
+  .dd p{font-size:calc(clamp(14px,1vw,16px) * var(--sk,1));margin-top:calc(clamp(8px,1.5vh,16px) * var(--sk,1))}
+  .dm{margin-top:calc(clamp(14px,2.4vh,24px) * var(--sk,1))}
+  .flt button{padding-top:calc(clamp(6px,1.1vh,10px) * var(--sk,1));padding-bottom:calc(clamp(6px,1.1vh,10px) * var(--sk,1))}
   .tools{flex:1 1 auto;flex-direction:column;justify-content:space-between;gap:24px;margin:0}
   .flt{flex-direction:column;align-items:flex-start}
   .flt button{text-align:left;line-height:1.25;width:100%}
@@ -173,11 +205,11 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <body>
 <header class="bar" id="bar"><a href="./">Max Ramsahoye</a><nav><a class="cur" href="papers.html">Papers</a><a href="./#concepts">Concepts</a><a href="./#writings">Writings</a><a href="./#reading">Reading</a><a href="./#contact">Contact</a><button type="button" id="theme" aria-label="Toggle dark mode"><i></i></button></nav></header>
 <main id="main">
-<aside class="side"><div class="top"><h1>The Civilisational Papers</h1>
-<p class="lede">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory &amp; civilisational mechanics, and civilisation design &amp; transition.</p></div>
-<div class="tools"><div class="flt" role="group" aria-label="Show papers by domain"><button type="button" data-f="all" aria-pressed="true"><span class="sw all" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>All <span class="c">12</span></button><button type="button" data-f="metatheory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i></span>Metatheory</button><button type="button" data-f="metacrisis" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i></span>The Metacrisis</button><button type="button" data-f="macrohistory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i></span>Macrohistory &amp; Civilisational Mechanics</button><button type="button" data-f="design" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>Civilisation Design &amp; Transition</button></div><div class="vw" role="group" aria-label="View the papers as"><button type="button" data-v="spines" aria-pressed="true" aria-label="Spines" title="Spines"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="2.4" height="13"/><rect x="5.4" y="1.5" width="2.4" height="13"/><rect x="9.3" y="1.5" width="2.4" height="13"/><rect x="13.2" y="1.5" width="1.6" height="13"/></svg></button><button type="button" data-v="covers" aria-pressed="false" aria-label="Covers" title="Covers"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5"/><rect x="9" y="1.5" width="5.5" height="5.5"/><rect x="1.5" y="9" width="5.5" height="5.5"/><rect x="9" y="9" width="5.5" height="5.5"/></svg></button></div></div></aside>
+<aside class="side"><div class="top"><div class="top-all"><h1>The Civilisational Papers</h1>
+<p class="lede">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory &amp; civilisational mechanics, and civilisation design &amp; transition.</p></div><div class="top-d" data-d="metatheory"><p class="dk">Domain I</p><h2 class="dh">Metatheory</h2><div class="dd"><p><em>Metatheory</em> is theory about theories: the study of the frameworks, assumptions and methods through which the world is understood, and of how different theories relate, conflict and might be integrated. It gathers the sciences of systems, evolution and strategy, the critical tradition, theories of technology and the study of replicators.</p></div><a class="dm" href="https://maxramsahoye.github.io/civilisationtheory.map/#metatheory" target="_blank" rel="noopener">On the map <span aria-hidden="true">↗</span></a></div><div class="top-d" data-d="metacrisis"><p class="dk">Domain II</p><h2 class="dh">The Metacrisis</h2><div class="dd"><p>‘The Metacrisis’ is a conceptual frame for capturing civilisation’s total problem complex, the generative dynamics that (re)produce it and the attractor states it vectors towards. It marks the terminal phase in the developmental process of the current world-system, which is now emergently posing an existential risk to humanity.</p></div><a class="dm" href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">On the map <span aria-hidden="true">↗</span></a></div><div class="top-d" data-d="macrohistory"><p class="dk">Domain III</p><h2 class="dh">Macrohistory &amp; Civilisational Mechanics</h2><div class="dd"><p><em>Macrohistory</em> is the study of history at the largest scales – the long-run patterns, stages and trajectories of civilisations, and the forces that drive them. It asks whether history has a direction, how civilisations rise and fall, and where the present sits within the arc of human and planetary history.</p><p><em>Civilisational mechanics</em> is the study of how a civilisation actually works – the dynamics, incentives, feedback loops and structures that generate its behaviour over time.</p></div><a class="dm" href="https://maxramsahoye.github.io/civilisationtheory.map/#macrohistory" target="_blank" rel="noopener">On the map <span aria-hidden="true">↗</span></a></div><div class="top-d" data-d="design"><p class="dk">Domain IV</p><h2 class="dh">Civilisation Design &amp; Transition</h2><div class="dd"><p><em>Civilisation design</em> is the deliberate design of a civilisation’s basic structures – political economy, cultural psychology and technology – as one integrated system.</p><p><em>Transition</em> is the path, rather than the destination: moving from the present civilisation to a designed one.</p></div><a class="dm" href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisational-mechanics" target="_blank" rel="noopener">On the map <span aria-hidden="true">↗</span></a></div></div>
+<div class="tools"><div class="flt" role="group" aria-label="Show papers by domain"><button type="button" data-f="all" aria-pressed="true"><span class="sw all" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>All <span class="c">12</span></button><button type="button" data-f="domains" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#a50e2d"></i><i style="background:#000000"></i><i style="background:#0e5a5a"></i></span>Domains <span class="c">4</span></button><button type="button" data-f="metatheory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i></span>Metatheory</button><button type="button" data-f="metacrisis" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i></span>The Metacrisis</button><button type="button" data-f="macrohistory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i></span>Macrohistory &amp; Civilisational Mechanics</button><button type="button" data-f="design" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>Civilisation Design &amp; Transition</button></div><div class="vwrow"><div class="vw" role="group" aria-label="View the papers as"><button type="button" data-v="spines" aria-pressed="true" aria-label="Spines" title="Spines"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="2.4" height="13"/><rect x="5.4" y="1.5" width="2.4" height="13"/><rect x="9.3" y="1.5" width="2.4" height="13"/><rect x="13.2" y="1.5" width="1.6" height="13"/></svg></button><button type="button" data-v="covers" aria-pressed="false" aria-label="Covers" title="Covers"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5"/><rect x="9" y="1.5" width="5.5" height="5.5"/><rect x="1.5" y="9" width="5.5" height="5.5"/><rect x="9" y="9" width="5.5" height="5.5"/></svg></button></div><span class="tmr" id="tmr" aria-hidden="true" title="Cycling through the papers"><i></i></span></div></div></aside>
 <div class="stage" id="stage"><div class="shelf" id="shelf"><div class="dg" data-d="metatheory"><button type="button" class="dg-k" data-f="metatheory" title="Show only Metatheory"><span class="n">I</span><span class="l">Metatheory</span></button><div class="dg-s"><a class="sp about" href="https://maxramsahoye.github.io/civilisationtheory.map/#metatheory" target="_blank" rel="noopener">
-<span class="sp-n">I</span><span class="sp-t">About</span>
+<span class="sp-n">I</span><span class="sp-t">About</span><span class="sp-t sp-tn">Metatheory</span>
 <span class="sp-o"><span class="sp-k">Domain I · About</span><span class="sp-ot">Metatheory</span><span class="sp-od"><em>Metatheory</em> is theory about theories: the study of the frameworks, assumptions and methods through which the world is understood, and of how different theories relate, conflict and might be integrated. It gathers the sciences of systems, evolution and strategy, the critical tradition, theories of technology and the study of replicators.</span><span class="sp-go">On the map <span aria-hidden="true">↗</span></span></span></a><a class="sp open" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--cv:#0a2d1b;--ink:#8dd9aa">
 <span class="sp-n">01</span><span class="sp-t">The Civilisation Research Paradigm</span>
 <span class="sp-o"><span class="sp-k">01 · Metatheory</span><span class="sp-ot">The Civilisation Research Paradigm</span><span class="sp-os">From Mechanics to Design to Transition</span><span class="sp-od">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</span><span class="sp-go">civilisationresearch.<wbr>paradigm <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener" style="--cv:#e8b10e;--ink:#1a1400">
@@ -185,7 +217,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <span class="sp-o"><span class="sp-k">02 · Metatheory</span><span class="sp-ot">Multi-Scale Ethics</span><span class="sp-os">The Cultural Evolution of Major Ethical Theories</span><span class="sp-od">Reconciling theories of normative action across scales, systems and societies.</span><span class="sp-go">multiscale.<wbr>ethics <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener" style="--cv:#1d1135;--ink:#c4b5fd">
 <span class="sp-n">03</span><span class="sp-t">The Complex Emergence Model</span>
 <span class="sp-o"><span class="sp-k">03 · Metatheory</span><span class="sp-ot">The Complex Emergence Model</span><span class="sp-os">Decomposing the Generative Dynamics of Existential Risk</span><span class="sp-od">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</span><span class="sp-go">complexemergence.<wbr>systems <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="metacrisis"><button type="button" class="dg-k" data-f="metacrisis" title="Show only The Metacrisis"><span class="n">II</span><span class="l">The Metacrisis</span></button><div class="dg-s"><a class="sp about" href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">
-<span class="sp-n">II</span><span class="sp-t">About</span>
+<span class="sp-n">II</span><span class="sp-t">About</span><span class="sp-t sp-tn">The Metacrisis</span>
 <span class="sp-o"><span class="sp-k">Domain II · About</span><span class="sp-ot">The Metacrisis</span><span class="sp-od">‘The Metacrisis’ is a conceptual frame for capturing civilisation’s total problem complex, the generative dynamics that (re)produce it and the attractor states it vectors towards. It marks the terminal phase in the developmental process of the current world-system, which is now emergently posing an existential risk to humanity.</span><span class="sp-go">On the map <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener" style="--cv:#a50e2d;--ink:#fbf1ea">
 <span class="sp-n">04</span><span class="sp-t">The Metacrisis</span>
 <span class="sp-o"><span class="sp-k">04 · The Metacrisis</span><span class="sp-ot">The Metacrisis</span><span class="sp-os">as Problem Complex, Generative Dynamics and Attractor States</span><span class="sp-od">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</span><span class="sp-go">themetacrisis.<wbr>global <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener" style="--cv:#d9352b;--ink:#fff3ea">
@@ -193,7 +225,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <span class="sp-o"><span class="sp-k">05 · The Metacrisis</span><span class="sp-ot">Still <em>In Search of the Third Attractor?</em></span><span class="sp-os">Human Capability Control &amp; Value Alignment</span><span class="sp-od">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</span><span class="sp-go">globalmaximum.<wbr>substack.<wbr>com <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener" style="--cv:#03130a;--ink:#7df59a">
 <span class="sp-n">06</span><span class="sp-t">The Capital-AI</span>
 <span class="sp-o"><span class="sp-k">06 · The Metacrisis</span><span class="sp-ot">The Capital-AI</span><span class="sp-os">Capitalism as an Unaligned Artificial Superintelligence</span><span class="sp-od">A critical cybernetic theory-fiction of techno-capital acceleration.</span><span class="sp-go">capital.<wbr>ai <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="macrohistory"><button type="button" class="dg-k" data-f="macrohistory" title="Show only Macrohistory &amp; Civilisational Mechanics"><span class="n">III</span><span class="l">Macrohistory &amp; Civilisational Mechanics</span></button><div class="dg-s"><a class="sp about" href="https://maxramsahoye.github.io/civilisationtheory.map/#macrohistory" target="_blank" rel="noopener">
-<span class="sp-n">III</span><span class="sp-t">About</span>
+<span class="sp-n">III</span><span class="sp-t">About</span><span class="sp-t sp-tn">Macrohistory &amp; Civilisational Mechanics</span>
 <span class="sp-o"><span class="sp-k">Domain III · About</span><span class="sp-ot">Macrohistory &amp; Civilisational Mechanics</span><span class="sp-od"><em>Macrohistory</em> is the study of history at the largest scales – the long-run patterns, stages and trajectories of civilisations, and the forces that drive them. It asks whether history has a direction, how civilisations rise and fall, and where the present sits within the arc of human and planetary history.</span><span class="sp-od"><em>Civilisational mechanics</em> is the study of how a civilisation actually works – the dynamics, incentives, feedback loops and structures that generate its behaviour over time.</span><span class="sp-go">On the map <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener" style="--cv:#000000;--ink:#d9352b;--cvd:#262626">
 <span class="sp-n">07</span><span class="sp-t">The Capitalist Self-Destruction Hypothesis</span>
 <span class="sp-o"><span class="sp-k">07 · Macrohistory &amp; Civilisational Mechanics</span><span class="sp-ot">The Capitalist Self-Destruction Hypothesis</span><span class="sp-os">Existential AI Risk as Generated by Capitalist World-System Dynamics</span><span class="sp-od">A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.</span><span class="sp-go">world.<wbr>systems <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener" style="--cv:#0d1330;--ink:#8ab4f8">
@@ -201,7 +233,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <span class="sp-o"><span class="sp-k">08 · Macrohistory &amp; Civilisational Mechanics · Work in progress</span><span class="sp-ot">A Multi-Agent Model of Major Technological Transitions</span><span class="sp-os">Human Agency &amp; the Historical Process</span><span class="sp-od">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</span><span class="sp-go">technologicaltransitions.<wbr>agency <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener" style="--cv:#1d2a3a;--ink:#f2c14e">
 <span class="sp-n">09</span><span class="sp-t">Fundamental Conflict Theory</span><span class="sp-wip">WIP</span>
 <span class="sp-o"><span class="sp-k">09 · Macrohistory &amp; Civilisational Mechanics · Work in progress</span><span class="sp-ot">Fundamental Conflict Theory</span><span class="sp-os">Generative Conditions of Multi-Polar Dynamics</span><span class="sp-od">Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.</span><span class="sp-go">fundamentalconflict.<wbr>theory <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="design"><button type="button" class="dg-k" data-f="design" title="Show only Civilisation Design &amp; Transition"><span class="n">IV</span><span class="l">Civilisation Design &amp; Transition</span></button><div class="dg-s"><a class="sp about" href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisational-mechanics" target="_blank" rel="noopener">
-<span class="sp-n">IV</span><span class="sp-t">About</span>
+<span class="sp-n">IV</span><span class="sp-t">About</span><span class="sp-t sp-tn">Civilisation Design &amp; Transition</span>
 <span class="sp-o"><span class="sp-k">Domain IV · About</span><span class="sp-ot">Civilisation Design &amp; Transition</span><span class="sp-od"><em>Civilisation design</em> is the deliberate design of a civilisation’s basic structures – political economy, cultural psychology and technology – as one integrated system.</span><span class="sp-od"><em>Transition</em> is the path, rather than the destination: moving from the present civilisation to a designed one.</span><span class="sp-go">On the map <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener" style="--cv:#0e5a5a;--ink:#e9f6f1">
 <span class="sp-n">10</span><span class="sp-t">History Begins Again!</span><span class="sp-wip">WIP</span>
 <span class="sp-o"><span class="sp-k">10 · Civilisation Design &amp; Transition · Work in progress</span><span class="sp-ot">History Begins Again!</span><span class="sp-os">The End of ‘the End of History’ in the Age of AGI</span><span class="sp-od">Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</span><span class="sp-go">historybeginsagain.<wbr>ai <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener" style="--cv:#ee8058;--ink:#000000">
@@ -228,8 +260,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     var h=44;ks.forEach(function(k){probe.innerHTML=k.innerHTML;h=Math.max(h,Math.ceil(probe.getBoundingClientRect().height))});probe.remove();
     shelf.style.setProperty('--kh',h+'px');
   }
-  // the open spine takes what the closed ones leave, measured from the narrowest closed one (one that has just closed is still shrinking)
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px');if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;shelf.style.setProperty('--ob',Math.max(0,Math.floor(shelf.clientWidth-cw*(vis.length-1)-bw))+'px')}}
+  // the open spine is as wide on every page as on All's shelf of twelve: what eleven closed spines leave, measured from the narrowest closed one (one that has just closed is still shrinking)
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var ob=Math.max(0,Math.floor(shelf.clientWidth-cw*11-bw));shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
@@ -242,36 +274,42 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   // domains: a domain shows its about tab first, then its three papers
   var fbtn=[].slice.call(document.querySelectorAll('[data-f]')),groups=[].slice.call(shelf.querySelectorAll('.dg')),cvs=[].slice.call(covers.querySelectorAll('.cv'));
   function setF(f,push){
-    if(!groups.some(function(g){return g.dataset.d===f}))f='all';
+    if(f!=='domains'&&!groups.some(function(g){return g.dataset.d===f}))f='all';
+    var cat=f!=='all'&&f!=='domains',dm=f==='domains';
     fbtn.forEach(function(b){if(b.closest('.flt'))b.setAttribute('aria-pressed',String(b.dataset.f===f))});
     // a filter change relays the shelf at once (the load-in replays), so the width change is not animated
     shelf.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){shelf.classList.remove('nt')})});
-    shelf.classList.toggle('filtered',f!=='all');covers.classList.toggle('filtered',f!=='all');
-    groups.forEach(function(g){g.classList.toggle('on',f==='all'||g.dataset.d===f)});
-    cvs.forEach(function(c){c.classList.toggle('on',f==='all'||c.dataset.d===f)});
-    var first=f==='all'?sps.filter(function(x){return !x.classList.contains('about')})[0]:shelf.querySelector('.dg[data-d="'+f+'"] .sp.about');
+    shelf.classList.toggle('filtered',cat);shelf.classList.toggle('doms',dm);covers.classList.toggle('filtered',f!=='all');covers.classList.toggle('doms',dm);main.classList.toggle('cat',cat);
+    groups.forEach(function(g){g.classList.toggle('on',!cat||g.dataset.d===f)});
+    // a domain's covers are its three papers (its about text moves to the left column); the Domains page's are the four about cards
+    cvs.forEach(function(c){var ab=c.classList.contains('about');c.classList.toggle('on',dm?ab:f==='all'||c.dataset.d===f&&!ab)});
+    [].slice.call(document.querySelectorAll('.top-d')).forEach(function(t){t.classList.toggle('on',t.dataset.d===f)});
+    var first=f==='all'?sps.filter(function(x){return !x.classList.contains('about')})[0]:dm?sps.filter(function(x){return x.classList.contains('about')})[0]:shelf.querySelector('.dg[data-d="'+f+'"] .sp.about');
     sps.forEach(function(x){x.classList.toggle('open',x===first)});
-    fit();fitCovers();
+    fit();fitCovers();fitSide();
     if(push!==false)history.replaceState(null,'',f==='all'?location.pathname:'#'+f);
   }
-  fbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setF(b.dataset.f);if(!was)play()})});
+  fbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setF(b.dataset.f);if(!was){var t=play();cycle(t)}})});
   addEventListener('hashchange',function(){setF(location.hash.slice(1),false)});
   // the two views, remembered
   var vbtn=[].slice.call(document.querySelectorAll('[data-v]'));
-  function setV(v,keep){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(keep!==false)try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers()}
+  function setV(v,keep){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(keep!==false)try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers();fitSide()}
   vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was)play()})});
   // the intro (wide screens, no domain in the address, motion allowed): the spines load in, open one after another, then the shelf turns to its covers
-  var intro=!location.hash&&wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro=!location.hash&&wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;  // a fresh visit starts on the spines
   if(!intro)try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
     var n=cvs.filter(shown).length,W=covers.parentElement.clientWidth,H=covers.clientHeight,g=parseFloat(getComputedStyle(covers).columnGap)||0,best=0,cols=6;
-    for(var c=1;c<=n;c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
+    var dm=covers.classList.contains('doms');for(var c=dm?n:1;c<=n;c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*(dm?0.6:0.75)));if(w>=best){best=w;cols=c}}
     covers.style.setProperty('--cols',cols);covers.style.setProperty('--cw',best+'px');
     // an about card's definition steps down in size until it fits its cover
     cvs.filter(function(c){return c.classList.contains('about')&&shown(c)}).forEach(function(c){var d=c.querySelector('.cv-def');d.style.removeProperty('font-size');var f=parseFloat(getComputedStyle(d).fontSize);while(c.scrollHeight>c.clientHeight+1&&f>9){f-=.5;d.style.fontSize=f+'px'}});
   }
-  var fitAll=function(){fit();fitCovers()};
+  // the left column: its type and spacing step down together until it fits the window (a domain's definition can be long)
+  function fitSide(){var sd=document.querySelector('.side');sd.style.removeProperty('--sk');if(!matchMedia('(min-width:1200px)').matches)return;
+    var k=1;while(sd.scrollHeight>sd.clientHeight+1&&k>.7){k=Math.round((k-.03)*100)/100;sd.style.setProperty('--sk',k)}}
+  var fitAll=function(){fit();fitCovers();fitSide()};
   // load-in: the books dealt out like a deck, in turn; switching the view or the domain deals them again
   function play(){
     setTimeout(function(){[].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.style.willChange='auto'})},6000);
@@ -283,7 +321,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
       var top=null,k2=-1,rd=0,ri2=0;
       bks.forEach(function(e){var r=e.getBoundingClientRect();if(top===null||Math.abs(r.top-top)>2){if(top!==null)rd+=wide.matches?Math.round(k2*140+650*.85):90;top=r.top;k2=0}else k2++;
         e.classList.add('ls');e.style.setProperty('--sw',r.width+'px');e.style.setProperty('--d',rd+k2*140);e.style.setProperty('--t',700)});
-      void main.offsetWidth;main.classList.add('ld-run');return;
+      void main.offsetWidth;main.classList.add('ld-run');return rd+k2*140+700+60;
     }
     var edge=(cov?covers:shelf).getBoundingClientRect().left,n=bks.length,LT=cov?650:1000,T=cov?700:1400,E1=cov?130:250,S=cov?90:120;
     // time fraction at which the peel ease (.3,.1,.25,1) has covered y of its distance: a book shows once it has cleared the right edge of its row's first, so its peel is timed to clear it on the beat
@@ -299,21 +337,25 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
       e.style.setProperty('--dx',(k?lead.left-r.left:0)+'px');e.style.setProperty('--d',pd);e.style.setProperty('--t',k?T:1);
       e.style.setProperty('--z',n-i);end=Math.max(end,d0+LT,k?pd+T:0);
     });
-    void main.offsetWidth;main.classList.add('ld-run');
+    void main.offsetWidth;main.classList.add('ld-run');return end+60;
   }
   addEventListener('resize',fitAll);
-  if(location.hash)setF(location.hash.slice(1),false);fitAll();play();
-  if(intro){
-    // the spines open one after another, then the shelf turns to covers; hovering the shelf pauses it and moving off resumes from the next paper; a click, key, scroll or touch ends it
-    var timer=0,STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),done=false;
-    var step=function(){var i=lead.indexOf(shelf.querySelector('.sp.open'))+1;
-      if(i>=lead.length){setV('covers',false);play();stop();return}
-      open(lead[i]);fit();timer=setTimeout(step,i===lead.length-1?1200:STEP)};
-    var pause=function(){clearTimeout(timer)},resume=function(){if(done)return;clearTimeout(timer);timer=setTimeout(step,900)};
-    var stop=function(){done=true;clearTimeout(timer);['pointerdown','keydown','wheel','touchstart'].forEach(function(t){removeEventListener(t,stop,true)});shelf.removeEventListener('mouseenter',pause);shelf.removeEventListener('mouseleave',resume)};
-    timer=setTimeout(step,200+10*110+1400+400);
-    ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,stop,true)});shelf.addEventListener('mouseenter',pause);shelf.addEventListener('mouseleave',resume);
-  }document.fonts&&document.fonts.ready.then(fitAll);
+  // the cycle (wide screens, motion allowed): on entering a page in the spines view, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
+  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=1300,cy={on:false,hold:false,timer:0,left:0,t0:0};
+  var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tbar(ms){tmr.classList.remove('run');tmr.style.setProperty('--dur',ms);void ti.offsetWidth;tmr.classList.add('run')}
+  function go(){cy.t0=Date.now();cy.timer=setTimeout(step,cy.left)}
+  function next(ms){cy.left=ms;tbar(ms);if(!cy.hold)go()}
+  function step(){var vis=sps.filter(shown),i=vis.indexOf(shelf.querySelector('.sp.open'))+1;
+    if(i>=vis.length){cstop();setV('covers',false);play();return}
+    open(vis[i]);fit();next(i===vis.length-1?1200:STEP)}
+  function cycle(wait){cstop();if(!wide.matches||!motion||main.classList.contains('view-covers'))return;cy.on=true;cy.hold=shelf.matches(':hover');tmr.classList.toggle('hold',cy.hold);tmr.classList.add('on');next((wait||0)+400)}
+  function cstop(){cy.on=false;cy.hold=false;clearTimeout(cy.timer);tmr.classList.remove('on','run','hold')}
+  shelf.addEventListener('mouseenter',function(){if(!cy.on||cy.hold)return;cy.hold=true;clearTimeout(cy.timer);cy.left=Math.max(0,cy.left-(Date.now()-cy.t0));tmr.classList.add('hold')});
+  shelf.addEventListener('mouseleave',function(){if(!cy.on||!cy.hold)return;cy.hold=false;tmr.classList.remove('hold');go()});
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(){if(cy.on)cstop()},true)});
+  if(location.hash)setF(location.hash.slice(1),false);fitAll();cycle(play());
+  document.fonts&&document.fonts.ready.then(fitAll);
 })();
 </script>
 </body>
