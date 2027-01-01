@@ -214,18 +214,24 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 .navy .land-c{--bg:#fff;--fg:#002147}
 /* the load-in, in order, every element rising the same way on the same beat: the title's two lines, the subtitle, the box, what is in the box, then the header */
 .land h1 .l{display:inline-block}
-html.lj:not(.lin) :is(.land h1 .l,.land-d,.bar,.land-c,.ix-k,.ix){opacity:0}
-.lin :is(.land h1 .l,.land-d,.land-c,.ix-k,.ix){animation:li-up 1.4s cubic-bezier(.2,.7,.2,1) both}
+html.lj:not(.lin) :is(.land h1 .l,.land-d,.bar,.land-c,.ix-ks,.ix-g){opacity:0}
+.lin :is(.land h1 .l,.land-d,.land-c,.ix-ks,.ix-g){animation:li-up 1.4s cubic-bezier(.2,.7,.2,1) both}
 .lin .land h1 .l+br+.l{animation-delay:.2s}
 .lin .land-d{animation-delay:.45s}
 .lin .land-c{animation-delay:.7s}
-.lin .ix-k{animation-delay:.95s}
-.lin .ix{animation-delay:1.1s}
+.lin .ix-ks{animation-delay:.95s}
+.lin .ix-g{animation-delay:1.1s}
 .lin .bar{animation:li-fade 1.4s ease 1.3s both}
 @keyframes li-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes li-fade{from{opacity:0}to{opacity:1}}
 .land{overflow:hidden}
-.ix-k{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:.6;margin-bottom:clamp(16px,2.6vh,24px)}
+.ix-ks{display:flex;flex-wrap:wrap;gap:6px clamp(20px,2.2vw,36px);margin-bottom:clamp(16px,2.6vh,24px)}
+.ix-k{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;font:inherit;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);cursor:pointer;opacity:.38;transition:opacity .4s}
+.ix-k:hover,.ix-k.on{opacity:1}
+/* the two indexes share one place and cross-fade */
+.ix-g{display:grid}
+.ix-g>.ix{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.ix-g>.ix.on{opacity:1;visibility:visible}
 .ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .ix-c{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:clamp(14px,2vh,20px) 0 0;font:inherit;color:var(--fg);text-align:left;cursor:pointer;position:relative;display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent);opacity:.42;transition:opacity .4s}
 .ix-c:hover,.ix-c.on{opacity:1}
@@ -240,10 +246,10 @@ html.lj:not(.lin) :is(.land h1 .l,.land-d,.bar,.land-c,.ix-k,.ix){opacity:0}
 .serif :is(.ix-p,.ix-m){font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 .ix-m{display:none}
 .ix-m>span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}.ix-m>span.on{opacity:1;visibility:visible}
-@media (prefers-reduced-motion:reduce){.lin :is(.land h1 .l,.land-d,.bar,.land-c,.ix-k,.ix){animation:none!important}.land-c.run .ix-c.on i{animation:none}}
+@media (prefers-reduced-motion:reduce){.lin :is(.land h1 .l,.land-d,.bar,.land-c,.ix-ks,.ix-g){animation:none!important}.land-c.run .ix-c.on i{animation:none}}
 @media (max-width:1000px){.ix{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(18px,2.4vh,26px)}}
 /* phones: the four names in a row, the current description below them */
-@media (max-width:760px){.ix{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ix-c{padding-top:12px}.ix-n{font-size:11px}.ix-h{font-size:clamp(11.5px,3.5vw,14px);margin:3px 0 0}.ix-p{display:none}.ix-m{display:grid;margin-top:14px;font-size:14px}.serif .ix-m{font-size:15px}.ix-k{font-size:11.5px;margin-bottom:10px}.land-c{padding-top:22px;padding-bottom:26px}}
+@media (max-width:760px){.ix{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ix-c{padding-top:12px}.ix-n{display:none}.ix-h{font-size:clamp(11.5px,3.5vw,14px);margin:0}.ix-p{display:none}.ix-m{display:grid;margin-top:14px;font-size:14px}.serif .ix-m{font-size:15px}.ix-k{font-size:11.5px}.ix-k:not(.on){display:none}.ix-ks{margin-bottom:10px}.land-c{padding-top:22px;padding-bottom:26px}}
 @media (max-width:760px){.land-in{place-self:center start}}
 </style>
 <script>
@@ -283,7 +289,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 
 <header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="papers.html">The Civilisational Papers</a><a href="v4/#concepts">Concepts</a><a href="v4/#writings">Writings</a><a href="v4/#reading">Reading</a><a href="v4/#contact">Contact</a><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
-<section class="land"><div class="land-in"><h1><span class="l">Civilisation</span><br><span class="l">Theory</span></h1><p class="land-d">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p></div><div class="land-c"><p class="ix-k">Civilisational</p><div class="ix" role="tablist" aria-label="Civilisational research areas"><button class="ix-c on" role="tab" aria-selected="true"><i></i><span class="ix-n">01</span><span class="ix-h">Mechanics</span><span class="ix-p">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</span></button><button class="ix-c" role="tab" aria-selected="false"><i></i><span class="ix-n">02</span><span class="ix-h">Design</span><span class="ix-p">Blue skies social science to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</span></button><button class="ix-c" role="tab" aria-selected="false"><i></i><span class="ix-n">03</span><span class="ix-h">Transition</span><span class="ix-p">Theory of systems change (macrostrategy) to move from the current system to a viable life-world-system, factoring counter-reactions, co-optation and catastrophic risk.</span></button><button class="ix-c" role="tab" aria-selected="false"><i></i><span class="ix-n">04</span><span class="ix-h">Alignment</span><span class="ix-p">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</span></button></div><p class="ix-m" aria-live="polite">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</p></div></section>
+<section class="land"><div class="land-in"><h1><span class="l">Civilisation</span><br><span class="l">Theory</span></h1><p class="land-d">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p></div><div class="land-c"><div class="ix-ks" role="tablist" aria-label="Indexes"><button class="ix-k on" role="tab" aria-selected="true">The Civilisation Research Paradigm</button><button class="ix-k" role="tab" aria-selected="false">Unified Civilisation Theory</button></div><div class="ix-g"><div class="ix on" role="tabpanel" aria-label="The Civilisation Research Paradigm"><button class="ix-c on"><i></i><span class="ix-n">01</span><span class="ix-h">Mechanics</span><span class="ix-p">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</span></button><button class="ix-c"><i></i><span class="ix-n">02</span><span class="ix-h">Design</span><span class="ix-p">Blue skies social science to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</span></button><button class="ix-c"><i></i><span class="ix-n">03</span><span class="ix-h">Transition</span><span class="ix-p">Theory of systems change (macrostrategy) to move from the current system to a viable life-world-system, factoring counter-reactions, co-optation and catastrophic risk.</span></button><button class="ix-c"><i></i><span class="ix-n">04</span><span class="ix-h">Alignment</span><span class="ix-p">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</span></button></div><div class="ix" role="tabpanel" aria-label="Unified Civilisation Theory"><button class="ix-c"><i></i><span class="ix-n">01</span><span class="ix-h">Critical Theory</span><span class="ix-p">Diagnosing the dominant structures and ideologies of civilisation – how power, capital and technology shape what seems possible – in order to open emancipatory alternatives.</span></button><button class="ix-c"><i></i><span class="ix-n">02</span><span class="ix-h">Systems Theory</span><span class="ix-p">Civilisation as a complex adaptive system of feedback loops, stocks and flows across scales, searching for the leverage points where intervention changes its trajectory.</span></button><button class="ix-c"><i></i><span class="ix-n">03</span><span class="ix-h">Evolutionary Theory</span><span class="ix-p">The cultural, institutional and technological evolution of civilisation – the variation, selection and inheritance that produce its forms – and the selection pressures now acting on it.</span></button><button class="ix-c"><i></i><span class="ix-n">04</span><span class="ix-h">Game Theory</span><span class="ix-p">The strategic interactions of agents – individuals, firms, states and AIs – whose incentives produce races and multipolar traps, and the mechanisms that could turn them into coordination.</span></button></div></div><p class="ix-m" aria-live="polite"></p></div></section>
 </main>
 
 <script>
@@ -349,14 +355,16 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 })();
 </script>
 <script>
-// the four research areas, side by side: the current one is lit while the line along its top fills, then the next; hovering holds it, a click picks one (on phones its description shows below the four)
-(function(){var c=document.querySelector('.land-c');if(!c)return;var t=[].slice.call(c.querySelectorAll('.ix-c')),m=c.querySelector('.ix-m'),i=0,d=document.documentElement;
-  // (on phones all four descriptions are stacked in one place below the names, the current one shown, so the band keeps one height)
-  m.innerHTML=t.map(function(b,j){return '<span'+(j?'':' class="on"')+'>'+b.querySelector('.ix-p').innerHTML+'</span>'}).join('');var ms=[].slice.call(m.children);
-  function show(k){i=(k+t.length)%t.length;t.forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});ms.forEach(function(x,j){x.classList.toggle('on',j===i)});var b=t[i].querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''}
-  t.forEach(function(b,j){b.addEventListener('click',function(){show(j)});b.querySelector('i').addEventListener('animationend',function(){if(j===i)show(i+1)})});
-  function go(){setTimeout(function(){c.classList.add('run');show(i)},2300)}
-  if(!d.classList.contains('lin'))new MutationObserver(function(m,o){if(d.classList.contains('lin')){o.disconnect();go()}}).observe(d,{attributes:true,attributeFilter:['class']});else go();
+// two indexes take turns in the band: the Civilisation Research Paradigm, then Unified Civilisation Theory; within each the current column is lit while the line along its top fills, then the next, and after the fourth the other index comes in
+// hovering holds it; a click on a column or an index's name picks it. On phones the current description shows below the names (all eight stacked in one place, so the band keeps one height)
+(function(){var c=document.querySelector('.land-c');if(!c)return;var d=document.documentElement,K=[].slice.call(c.querySelectorAll('.ix-k')),G=[].slice.call(c.querySelectorAll('.ix')),T=G.map(function(g){return [].slice.call(g.querySelectorAll('.ix-c'))}),m=c.querySelector('.ix-m'),s=0,i=0;
+  m.innerHTML=[].concat.apply([],T).map(function(b,j){return '<span'+(j?'':' class="on"')+'>'+b.querySelector('.ix-p').innerHTML+'</span>'}).join('');var ms=[].slice.call(m.children);
+  function show(a,k){s=a;i=k;K.forEach(function(b,j){b.classList.toggle('on',j===s);b.setAttribute('aria-selected',j===s)});G.forEach(function(g,j){g.classList.toggle('on',j===s)});
+    T.forEach(function(r,x){r.forEach(function(b,j){b.classList.toggle('on',x===s&&j===i)})});ms.forEach(function(e,j){e.classList.toggle('on',j===s*4+i)});var b=T[s][i].querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''}
+  K.forEach(function(b,j){b.addEventListener('click',function(){show(j,0)})});
+  T.forEach(function(r,x){r.forEach(function(b,j){b.addEventListener('click',function(){show(x,j)});b.querySelector('i').addEventListener('animationend',function(){if(x===s&&j===i){if(i<r.length-1)show(s,i+1);else show((s+1)%T.length,0)}})})});
+  function go(){setTimeout(function(){c.classList.add('run');show(s,i)},2300)}
+  if(!d.classList.contains('lin'))new MutationObserver(function(o,ob){if(d.classList.contains('lin')){ob.disconnect();go()}}).observe(d,{attributes:true,attributeFilter:['class']});else go();
 })();
 </script>
 </body>
