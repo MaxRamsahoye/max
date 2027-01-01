@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var h=document.documentElement,t=localStorage.getItem('v4-theme');if(t==='dark'||t==='navy')h.classList.add('dark');if(t==='navy')h.classList.add('navy');if(localStorage.getItem('v4-font')==='serif')h.classList.add('serif')}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('v4-theme');if(t==='dark'||t==='navy')h.classList.add('dark');if(t==='navy')h.classList.add('navy');if(localStorage.getItem('v4-font')!=='sans')h.classList.add('serif')}catch(e){}</script>
 <script>(function(){var h=document.documentElement,l=document.querySelector('link[rel=icon]'),was=null;
   // the favicon follows the theme: black with white letters in light, white with black letters in dark, white with navy letters in navy
   function f(){var n=h.classList.contains('navy'),d=h.classList.contains('dark'),k=n?'n':d?'d':'l';if(k===was||!l)return;was=k;var bg=d?'#ffffff':'#0a0a0a',fg=n?'#002147':d?'#0a0a0a':'#ffffff';
@@ -111,10 +111,11 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .covers .cv{transition:opacity .3s,box-shadow .2s}
 
 /* spines: four domains of three; the spine under the pointer opens */
-.shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg)}
-@media (min-width:901px){.shelf:not(.filtered) .dg:last-of-type .dg-k,.shelf.filtered .dg.on .dg-k{border-right:1px solid var(--fg)}}
+.shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;position:relative;padding-left:1px}
+/* the labels above the spines stand free: the shelf's left rule runs beside the spines only */
+.shelf::before{content:'';position:absolute;left:0;top:var(--kh,44px);bottom:0;border-left:1px solid var(--fg)}.shelf.doms::before{top:0}
 .dg{display:flex;flex-direction:column;flex:0 0 auto;min-width:0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
-.dg-k{display:flex;gap:10px;align-items:baseline;height:44px;padding:12px 10px 0 12px;font:inherit;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap;overflow:hidden;background:none;border:0;border-top:1px solid var(--fg);cursor:pointer;text-align:left;width:100%}
+.dg-k{display:flex;gap:10px;align-items:baseline;height:44px;padding:12px 10px 0 12px;font:inherit;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap;overflow:hidden;background:none;border:0;cursor:pointer;text-align:left;width:100%}
 .dg-k .l{min-width:0;overflow-wrap:break-word;line-height:1.3}
 .dg-k{white-space:normal;height:var(--kh,44px);padding-bottom:10px}
 .dg-k:hover .l{text-decoration:underline;text-underline-offset:3px}
@@ -217,7 +218,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .tools{flex-direction:column}
   .flt{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 4px;scrollbar-width:none;max-width:calc(100% + var(--pad)*2)}.flt::-webkit-scrollbar{display:none}
   .flt button{white-space:nowrap;flex:none}
-  .shelf{flex-direction:column;min-height:0;border-left:0}
+  .shelf{flex-direction:column;min-height:0;padding-left:0}.shelf::before{display:none}
   .dg,.dg:has(.open){flex:none}.dg:not(:has(.open)) .dg-k{width:auto}
   .dg-k{padding-left:0;height:auto;padding-bottom:12px;margin-top:32px}
   .dg-s{flex-direction:column}
@@ -388,13 +389,13 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   }
   addEventListener('resize',fitAll);
   // the cycle (wide screens, motion allowed): on entering a page, or turning to the spines, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
-  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=2400,cy={on:false,hold:false,timer:0,left:0,t0:0};
+  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=3600,cy={on:false,hold:false,timer:0,left:0,t0:0};
   var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tbar(ms){tmr.classList.remove('run');tmr.style.setProperty('--dur',ms);void ti.offsetWidth;tmr.classList.add('run')}
   function go(){cy.t0=Date.now();cy.timer=setTimeout(step,cy.left)}
   function next(ms){cy.left=ms;tbar(ms);if(!cy.hold)go()}
   function step(){var vis=sps.filter(shown),i=vis.indexOf(shelf.querySelector('.sp.open'))+1;
-    if(i>=vis.length){cstop();return}
+    if(i>=vis.length)i=0;
     open(vis[i]);fit();next(STEP)}
   function cycle(wait){cstop();if(!wide.matches||!motion||main.classList.contains('view-covers'))return;cy.on=true;cy.hold=shelf.matches(':hover');tmr.classList.toggle('hold',cy.hold);tmr.classList.add('on');next((wait||0)+400)}
   function cstop(){cy.on=false;cy.hold=false;clearTimeout(cy.timer);tmr.classList.remove('on','run','hold')}
