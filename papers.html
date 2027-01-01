@@ -130,7 +130,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .stage{min-height:0;border-top:0}
 }
 /* load-in: the books are dealt out like a deck: all start stacked under the first, which slides in from the left, and glide out to their places in turn; no lift, no fade */
-.ld-run .ld{position:relative;z-index:var(--z,0);will-change:transform;animation:ld-in calc(var(--t,900) * 1ms) cubic-bezier(.45,.05,.25,1) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
+.ld-run .ld{position:relative;z-index:var(--z,0);will-change:transform;animation:ld-in calc(var(--t,900) * 1ms) var(--ease,cubic-bezier(.3,.1,.25,1)) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
 @keyframes ld-in{from{visibility:hidden;transform:translate3d(var(--dx,0px),var(--dy,0px),0)}to{visibility:visible;transform:none}}
 .ld-run .shelf{overflow:clip}.ld-run .covers{overflow:clip;overflow-clip-margin:2px}
 @media (min-width:901px){.covers{align-self:center}}
@@ -264,20 +264,20 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     main.classList.remove('ld-run');
     [].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.classList.remove('ld')});
     var cov=main.classList.contains('view-covers'),bks=(cov?cvs:sps).filter(shown);if(!bks.length)return;
-    var edge=(cov?covers:shelf).getBoundingClientRect().left,n=bks.length,lead=null,d=-900,k=0;
+    var edge=(cov?covers:shelf).getBoundingClientRect().left,n=bks.length,lead=null,d=0,k=0,end=0,LEAD=600,GO=560,STEP=110,T=cov?1300:1600;
     // the books are dealt a row at a time: each row's first slides in from the left edge, the rest of the row glide out from under it
     bks.forEach(function(e,i){
       var r=e.getBoundingClientRect();e.classList.add('ld');
-      var first=!lead||Math.abs(r.top-lead.top)>2;if(first){lead=r;k=0;d+=900}else k++;
+      var first=!lead||Math.abs(r.top-lead.top)>2;if(first){lead=r;k=0;d=end}else k++;
       e.style.setProperty('--dx',(first?-(r.right-edge)-2:lead.left-r.left)+'px');e.style.setProperty('--dy','0px');
-      e.style.setProperty('--z',n-i);e.style.setProperty('--d',first?d:d+650+(k-1)*110);e.style.setProperty('--t',first?700:1600);
+      e.style.setProperty('--z',n-i);var dl=first?d:d+GO+(k-1)*STEP,du=first?LEAD:T;e.style.setProperty('--d',dl);e.style.setProperty('--t',du);e.style.setProperty('--ease',first?'cubic-bezier(.2,.6,.3,1)':'cubic-bezier(.3,.1,.25,1)');end=Math.max(end,dl+du);
     });
     void main.offsetWidth;main.classList.add('ld-run');
   }
   addEventListener('resize',fitAll);
   if(location.hash)setF(location.hash.slice(1),false);fitAll();play();
   if(intro){
-    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=650+10*110+1600+400;
+    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=560+10*110+1600+400;
     lead.slice(1).forEach(function(sp,i){timers.push(setTimeout(function(){open(sp);fit()},start+i*STEP))});
     timers.push(setTimeout(function(){setV('covers',false);play();stop()},start+(lead.length-1)*STEP+1200));
     // any touch of the page ends the intro where it is
