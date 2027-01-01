@@ -47,7 +47,9 @@ em{font-style:italic}
 /* controls: hovering shows the body-text font */
 .ctl{position:relative;display:flex;align-items:center}
 .bar .ctl-b{padding:2px;color:var(--fg)}
-.ctl-b svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+/* the font toggle: an M initial, set in the body text's current font */
+.ctl-b span{display:block;width:20px;font-size:19px;font-weight:600;line-height:20px;text-align:center;letter-spacing:0}
+.serif .ctl-b span{font-family:'ET Bembo',Georgia,serif;font-size:22px;font-weight:600}
 .ctl-m{position:absolute;top:100%;right:-10px;margin-top:12px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--fg);white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:2}
 .ctl-m::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:14px}
 .ctl:hover .ctl-m,.ctl:focus-within .ctl-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
@@ -182,7 +184,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><button type="button" class="ctl-b" aria-label="Display controls"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></button><span class="ctl-m" role="group" aria-label="Body text"><span class="ctl-l">Text</span><button type="button" data-font="sans" aria-pressed="true">Sans</button><button type="button" data-font="serif" aria-pressed="false">Serif</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
+<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><button type="button" class="ctl-b" aria-label="Body text font" title="Body text font"><span aria-hidden="true">M</span></button><span class="ctl-m" role="group" aria-label="Body text"><span class="ctl-l">Text</span><button type="button" data-font="sans" aria-pressed="true">Sans</button><button type="button" data-font="serif" aria-pressed="false">Serif</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
 <section class="hero">
 <h1>Civilisation<br>Theory</h1>
