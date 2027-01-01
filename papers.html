@@ -6,7 +6,7 @@
 <title>The Civilisational Papers — Max Ramsahoye</title>
 <meta name="description" content="Interdisciplinary theorist oriented towards civilisation: its current condition, macro-history, and long-term future.">
 <link rel="canonical" href="https://maxramsahoye.github.io/max/papers.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Helvetica, Arial, sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>MR</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Helvetica, Arial, sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>MR</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <script>(function(){var h=document.documentElement,l=document.querySelector('link[rel=icon]'),was=null;
   // the favicon follows the theme: black with white letters in light, white with black letters in dark, white with navy letters in navy
   function f(){var n=h.classList.contains('navy'),d=h.classList.contains('dark'),k=n?'n':d?'d':'l';if(k===was||!l)return;was=k;var bg=d?'#ffffff':'#0a0a0a',fg=n?'#002147':d?'#0a0a0a':'#ffffff';
-    l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+bg+'"/><text x="50" y="68" font-size="52" font-family="Helvetica, Arial, sans-serif" font-weight="700" fill="'+fg+'" text-anchor="middle">MR</text></svg>')}
+    l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="'+bg+'"/><text x="50" y="68" font-size="52" font-family="Helvetica, Arial, sans-serif" font-weight="700" fill="'+fg+'" text-anchor="middle">MR</text></svg>')}
   f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']})})()</script>
 <style>
 :root{--barh:clamp(64px,5vw,84px);--bg:#fff;--fg:#0a0a0a;--mute:var(--fg);--faint:var(--fg);--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
@@ -129,7 +129,8 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .dark .sp,.dark .cv{background:var(--cvd,var(--cv))}
 .sp.open{flex-grow:1}
 .sp-n{position:absolute;top:16px;left:0;width:var(--spw);text-align:center;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;transition:opacity .3s}
-.sp-t{position:absolute;top:50%;left:0;width:var(--spw);writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap;font-size:clamp(14px,min(1.15vw,2.1vh),18px);font-weight:500;letter-spacing:-.01em;line-height:var(--spw);max-height:calc(100% - 128px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+/* the titles all start at one height, set so that together they sit as near the middle as they can */
+.sp-t{position:absolute;bottom:calc(50% - var(--tl,0px) / 2);left:0;width:var(--spw);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:clamp(14px,min(1.15vw,2.1vh),18px);font-weight:500;letter-spacing:-.01em;line-height:var(--spw);max-height:calc(100% - 128px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
 .sp-wip{position:absolute;top:40px;left:0;width:var(--spw);text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.08em;transition:opacity .3s}
 .sp.open .sp-n,.sp.open .sp-t,.sp.open .sp-wip{opacity:0}
 .sp-o{container-type:inline-size;position:absolute;inset:0 auto 0 0;width:var(--openw,420px);display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vh,44px) clamp(22px,2.4vw,40px);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -138,7 +139,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .sp-k{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .sp-ot{margin:clamp(12px,2vh,20px) 0 10px;font-size:clamp(24px,min(7.6cqw,5vh),52px);overflow-wrap:break-word;font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:12em}
 .sp-os{font-size:clamp(17px,min(1.6vw,8.6cqw),24px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em}
-.sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:14px;line-height:1.6;max-width:36em}
+.sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:clamp(15px,min(1.36vw,7.6cqw),20px);line-height:1.55;max-width:36em}
 .sp.about .sp-od{font-size:clamp(15px,min(1.36vw,7.6cqw),20px);max-width:40em}.sp.about .sp-od+.sp-od{margin-top:10px}
 .sp-go{margin-top:clamp(22px,4vh,40px);align-self:flex-start;max-width:100%;overflow-wrap:break-word;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid currentColor}
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -296,7 +297,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     shelf.style.setProperty('--kh',h+'px');
   }
   // the open spine: on All what eleven closed spines leave; on a domain or the Domains page a quarter of the way from that to all the room the closed spines leave (the shelf then stands centred); measured from the narrowest closed one (one that has just closed is still shrinking)
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis)}
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis);alignT()}
+  function alignT(){var m=0;shelf.querySelectorAll('.sp-t').forEach(function(t){if(t.offsetParent)m=Math.max(m,t.offsetHeight)});shelf.style.setProperty('--tl',m+'px')}
   // an open spine's contents step down together until they fit its height (a long description in a narrow window)
   function fitOpen(vis){vis.forEach(function(sp){var o=sp.querySelector('.sp-o');if(!o)return;o.style.removeProperty('--oz');if(!wide.matches)return;var cs=getComputedStyle(o),av=o.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=1,h=function(){var a=o.firstElementChild,b=o.lastElementChild;return b.getBoundingClientRect().bottom-a.getBoundingClientRect().top+parseFloat(getComputedStyle(a).marginTop)*k};while(h()>av+1&&k>.6){k=Math.round((k-.04)*100)/100;o.style.setProperty('--oz',k)}})}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
@@ -386,14 +388,14 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   }
   addEventListener('resize',fitAll);
   // the cycle (wide screens, motion allowed): on entering a page, or turning to the spines, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
-  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=1300,cy={on:false,hold:false,timer:0,left:0,t0:0};
+  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=2400,cy={on:false,hold:false,timer:0,left:0,t0:0};
   var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tbar(ms){tmr.classList.remove('run');tmr.style.setProperty('--dur',ms);void ti.offsetWidth;tmr.classList.add('run')}
   function go(){cy.t0=Date.now();cy.timer=setTimeout(step,cy.left)}
   function next(ms){cy.left=ms;tbar(ms);if(!cy.hold)go()}
   function step(){var vis=sps.filter(shown),i=vis.indexOf(shelf.querySelector('.sp.open'))+1;
-    if(i>=vis.length){cstop();setV('covers',false);play();return}
-    open(vis[i]);fit();next(i===vis.length-1?1200:STEP)}
+    if(i>=vis.length){cstop();return}
+    open(vis[i]);fit();next(STEP)}
   function cycle(wait){cstop();if(!wide.matches||!motion||main.classList.contains('view-covers'))return;cy.on=true;cy.hold=shelf.matches(':hover');tmr.classList.toggle('hold',cy.hold);tmr.classList.add('on');next((wait||0)+400)}
   function cstop(){cy.on=false;cy.hold=false;clearTimeout(cy.timer);tmr.classList.remove('on','run','hold')}
   shelf.addEventListener('mouseenter',function(){if(!cy.on||cy.hold)return;cy.hold=true;clearTimeout(cy.timer);cy.left=Math.max(0,cy.left-(Date.now()-cy.t0));tmr.classList.add('hold')});
