@@ -228,7 +228,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     var h=44;ks.forEach(function(k){probe.innerHTML=k.innerHTML;h=Math.max(h,Math.ceil(probe.getBoundingClientRect().height))});probe.remove();
     shelf.style.setProperty('--kh',h+'px');
   }
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px');if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=parseFloat(cs.flexBasis)+bw;shelf.style.setProperty('--ob',Math.max(0,Math.floor(shelf.clientWidth-cw*(vis.length-1)-bw))+'px')}}
+  // the open spine takes what the closed ones leave, measured from the narrowest closed one (one that has just closed is still shrinking)
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px');if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;shelf.style.setProperty('--ob',Math.max(0,Math.floor(shelf.clientWidth-cw*(vis.length-1)-bw))+'px')}}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
@@ -303,12 +304,15 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   addEventListener('resize',fitAll);
   if(location.hash)setF(location.hash.slice(1),false);fitAll();play();
   if(intro){
-    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=200+10*110+1400+400;
-    lead.slice(1).forEach(function(sp,i){timers.push(setTimeout(function(){open(sp);fit()},start+i*STEP))});
-    timers.push(setTimeout(function(){setV('covers',false);play();stop()},start+(lead.length-1)*STEP+1200));
-    // any touch of the page ends the intro where it is
-    var stop=function(){timers.forEach(clearTimeout);timers=[];['pointerdown','keydown','wheel','touchstart'].forEach(function(t){removeEventListener(t,stop,true)});shelf.removeEventListener('mouseenter',stop);covers.removeEventListener('mouseenter',stop)};
-    ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,stop,true)});shelf.addEventListener('mouseenter',stop);covers.addEventListener('mouseenter',stop);
+    // the spines open one after another, then the shelf turns to covers; hovering the shelf pauses it and moving off resumes from the next paper; a click, key, scroll or touch ends it
+    var timer=0,STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),done=false;
+    var step=function(){var i=lead.indexOf(shelf.querySelector('.sp.open'))+1;
+      if(i>=lead.length){setV('covers',false);play();stop();return}
+      open(lead[i]);fit();timer=setTimeout(step,i===lead.length-1?1200:STEP)};
+    var pause=function(){clearTimeout(timer)},resume=function(){if(done)return;clearTimeout(timer);timer=setTimeout(step,900)};
+    var stop=function(){done=true;clearTimeout(timer);['pointerdown','keydown','wheel','touchstart'].forEach(function(t){removeEventListener(t,stop,true)});shelf.removeEventListener('mouseenter',pause);shelf.removeEventListener('mouseleave',resume)};
+    timer=setTimeout(step,200+10*110+1400+400);
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,stop,true)});shelf.addEventListener('mouseenter',pause);shelf.addEventListener('mouseleave',resume);
   }document.fonts&&document.fonts.ready.then(fitAll);
 })();
 </script>
