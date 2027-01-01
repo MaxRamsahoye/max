@@ -151,9 +151,8 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .shelf.filtered .dg-k{cursor:default}.shelf.filtered .dg-k:hover .l{text-decoration:none}
 
 /* covers: the twelve as a grid, or a domain's about card and its three papers */
-.covers{display:none;flex:1 1 0;min-height:0;--cg:clamp(8px,1vw,14px);gap:var(--cg);grid-template-columns:repeat(var(--cols,6),var(--cw,minmax(0,1fr)));grid-auto-rows:calc(var(--cw,160px) * 4 / 3);align-content:start;justify-content:center}
+.covers{display:none;flex:1 1 0;min-height:0;--cg:clamp(8px,1vw,14px);gap:var(--cg);grid-template-columns:repeat(var(--cols,6),var(--cw,minmax(0,1fr)));grid-auto-rows:calc(var(--cw,160px) * 4 / 3);align-content:center;justify-content:center}
 /* the Domains page's four cards stand in one row, taller than the covers so their definitions fit */
-.covers.doms{grid-auto-rows:calc(var(--cw,160px) * 5 / 3)}
 .view-covers .shelf{display:none}.view-covers .covers{display:grid}
 .covers.filtered .cv:not(.on){display:none}
 .cv{container-type:inline-size;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:9%;background:var(--cv);color:var(--ink);outline:none}
@@ -336,7 +335,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
     var n=cvs.filter(shown).length,W=covers.parentElement.clientWidth,H=covers.clientHeight,g=parseFloat(getComputedStyle(covers).columnGap)||0,best=0,cols=6;
-    var dm=covers.classList.contains('doms');for(var c=dm?n:1;c<=n;c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*(dm?0.6:0.75)));if(w>=best){best=w;cols=c}}
+    var dm=covers.classList.contains('doms');for(var c=dm?2:1;c<=(dm?2:n);c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
     covers.style.setProperty('--cols',cols);covers.style.setProperty('--cw',best+'px');
     // an about card's definition steps down in size until it fits its cover
     cvs.filter(function(c){return c.classList.contains('about')&&shown(c)}).forEach(function(c){var d=c.querySelector('.cv-def');d.style.removeProperty('font-size');var f=parseFloat(getComputedStyle(d).fontSize);while(c.scrollHeight>c.clientHeight+1&&f>9){f-=.5;d.style.fontSize=f+'px'}});
