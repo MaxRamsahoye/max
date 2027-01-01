@@ -235,9 +235,11 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   addEventListener('hashchange',function(){setF(location.hash.slice(1),false)});
   // the two views, remembered
   var vbtn=[].slice.call(document.querySelectorAll('[data-v]'));
-  function setV(v){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers()}
+  function setV(v,keep){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(keep!==false)try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers()}
   vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was)play()})});
-  try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
+  // the intro (wide screens, no domain in the address, motion allowed): the spines load in, open one after another, then the shelf turns to its covers
+  var intro=!location.hash&&wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!intro)try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
     var n=cvs.filter(shown).length,W=covers.clientWidth,H=covers.clientHeight,g=parseFloat(getComputedStyle(covers).columnGap)||0,best=0,cols=6;
@@ -259,7 +261,15 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     main.classList.remove('ld-run');void main.offsetWidth;main.classList.add('ld-run');
   }
   addEventListener('resize',fitAll);
-  if(location.hash)setF(location.hash.slice(1),false);fitAll();play(true);document.fonts&&document.fonts.ready.then(fitAll);
+  if(location.hash)setF(location.hash.slice(1),false);fitAll();play(true);
+  if(intro){
+    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=11*180+1600+400;
+    lead.slice(1).forEach(function(sp,i){timers.push(setTimeout(function(){open(sp);fit()},start+i*STEP))});
+    timers.push(setTimeout(function(){setV('covers',false);play();stop()},start+(lead.length-1)*STEP+1200));
+    // any touch of the page ends the intro where it is
+    var stop=function(){timers.forEach(clearTimeout);timers=[];['pointerdown','keydown','wheel','touchstart'].forEach(function(t){removeEventListener(t,stop,true)});shelf.removeEventListener('mouseenter',stop);covers.removeEventListener('mouseenter',stop)};
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,stop,true)});shelf.addEventListener('mouseenter',stop);covers.addEventListener('mouseenter',stop);
+  }document.fonts&&document.fonts.ready.then(fitAll);
 })();
 </script>
 </body>
