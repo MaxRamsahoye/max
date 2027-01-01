@@ -102,7 +102,12 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 @media (min-width:1200px){
   main{display:grid;grid-template-columns:clamp(280px,22vw,420px) minmax(0,1fr);column-gap:clamp(28px,3vw,48px);height:100vh;height:100svh;min-height:640px}
   /* the left column in the opposite theme, bleeding to the window's edge */
-  .side{--fg:#fff;--bg:#0a0a0a;display:flex;flex-direction:column;min-height:0;margin:0 0 clamp(24px,4vh,48px) calc(-1 * var(--pad));padding:clamp(4px,1vh,12px) clamp(24px,2.4vw,36px) clamp(24px,3.4vh,40px) var(--pad);background:var(--bg);color:var(--fg)}
+  .side{--fg:#fff;--bg:#0a0a0a;display:flex;flex-direction:column;min-height:0;margin:0 0 clamp(24px,4vh,48px) calc(-1 * var(--pad));padding:clamp(4px,1vh,12px) clamp(24px,2.4vw,36px) clamp(24px,3.4vh,40px) var(--pad);color:var(--fg)}
+  /* the column's panel runs the page's full height, through the header and footer */
+  body{--colx:calc(var(--pad) + clamp(280px,22vw,420px));background:linear-gradient(90deg,var(--fg) 0 var(--colx),var(--bg) var(--colx))}
+  .bar,.bar.on{border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(90deg,transparent var(--colx),var(--line) var(--colx)) 0 100%/100% 1px no-repeat,linear-gradient(90deg,var(--fg) 0 var(--colx),var(--bg) var(--colx))}
+  .bar:not(.on){background-size:0 0,auto}
+  .bar>a:first-child,footer>span:first-child{color:var(--bg)}
   .dark .side{--fg:#0a0a0a;--bg:#f2f2f2}
   .top h1{font-size:clamp(38px,min(3.3vw,6vh),60px);line-height:.95}
   .tools{flex:1 1 auto;flex-direction:column;justify-content:space-between;gap:24px;margin:0}
