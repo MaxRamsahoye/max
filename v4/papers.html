@@ -294,7 +294,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   // the two views, remembered
   var vbtn=[].slice.call(document.querySelectorAll('[data-v]'));
   function setV(v,keep){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(keep!==false)try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers();fitSide()}
-  vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was)play()})});
+  vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was){var t=play();if(b.dataset.v==='spines')cycle(t)}})});
   // the intro (wide screens, no domain in the address, motion allowed): the spines load in, open one after another, then the shelf turns to its covers
   var intro=!location.hash&&wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;  // a fresh visit starts on the spines
   if(!intro)try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
@@ -340,7 +340,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     void main.offsetWidth;main.classList.add('ld-run');return end+60;
   }
   addEventListener('resize',fitAll);
-  // the cycle (wide screens, motion allowed): on entering a page in the spines view, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
+  // the cycle (wide screens, motion allowed): on entering a page, or turning to the spines, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
   var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=1300,cy={on:false,hold:false,timer:0,left:0,t0:0};
   var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tbar(ms){tmr.classList.remove('run');tmr.style.setProperty('--dur',ms);void ti.offsetWidth;tmr.classList.add('run')}
