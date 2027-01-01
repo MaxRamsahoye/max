@@ -60,11 +60,12 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .flt .c{font-variant-numeric:tabular-nums;font-size:11px}
 
 /* spines: four domains of three; the spine under the pointer opens */
-.shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg)}
+.shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg);border-right:1px solid var(--fg)}
 .dg{display:flex;flex-direction:column;flex:0 0 auto;min-width:0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
 .dg:has(.open){flex:1 1 auto}
 .dg-k{display:flex;gap:10px;align-items:baseline;height:44px;padding:12px 10px 0 12px;font:inherit;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap;overflow:hidden;background:none;border:0;border-top:1px solid var(--fg);cursor:pointer;text-align:left;width:100%}
-.dg-k .l{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dg-k .l{min-width:0;overflow-wrap:break-word;line-height:1.3}
+.dg-k{white-space:normal;height:var(--kh,44px);padding-bottom:10px}
 .dg-k:hover .l{text-decoration:underline;text-underline-offset:3px}
 .dg-k:focus-visible{outline-offset:-2px}
 .dg:not(:has(.open)) .dg-k{width:calc(var(--spw)*3)}
@@ -130,7 +131,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 }
 /* load-in: the books are dealt out like a deck: all start stacked under the first, which slides in from the left, and glide out to their places in turn; no lift, no fade */
 .ld-run .ld{position:relative;z-index:var(--z,0);will-change:transform;animation:ld-in calc(var(--t,900) * 1ms) cubic-bezier(.45,.05,.25,1) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
-@keyframes ld-in{from{transform:translate3d(var(--dx,0px),var(--dy,0px),0)}to{transform:none}}
+@keyframes ld-in{from{visibility:hidden;transform:translate3d(var(--dx,0px),var(--dy,0px),0)}to{visibility:visible;transform:none}}
 .ld-run .shelf{overflow:clip}.ld-run .covers{overflow:clip;overflow-clip-margin:2px}
 @media (min-width:901px){.covers{align-self:center}}
 @media (prefers-reduced-motion:reduce){.ld-run .ld{animation:none}}
@@ -209,7 +210,14 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   var shelf=document.getElementById('shelf'),covers=document.getElementById('covers'),sps=[].slice.call(shelf.querySelectorAll('.sp'));
   var shown=function(x){return x.offsetParent!==null};
   // the open panel is laid out at its final width, so its text does not reflow as the spine opens
-  function fit(){var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px')}
+  function fitK(){
+    if(!wide.matches){shelf.style.removeProperty('--kh');return}
+    var ks=[].slice.call(shelf.querySelectorAll('.dg-k')).filter(shown);if(!ks.length)return;
+    var probe=ks[0].cloneNode(true);probe.style.cssText='position:absolute;left:0;top:0;visibility:hidden;height:auto;width:calc(var(--spw) * 3)';shelf.appendChild(probe);
+    var h=44;ks.forEach(function(k){probe.innerHTML=k.innerHTML;h=Math.max(h,Math.ceil(probe.getBoundingClientRect().height))});probe.remove();
+    shelf.style.setProperty('--kh',h+'px');
+  }
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px')}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
@@ -256,20 +264,20 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     main.classList.remove('ld-run');
     [].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.classList.remove('ld')});
     var cov=main.classList.contains('view-covers'),bks=(cov?cvs:sps).filter(shown);if(!bks.length)return;
-    var r0=bks[0].getBoundingClientRect(),n=bks.length;
+    var edge=(cov?covers:shelf).getBoundingClientRect().left,n=bks.length,lead=null,d=-900,k=0;
+    // the books are dealt a row at a time: each row's first slides in from the left edge, the rest of the row glide out from under it
     bks.forEach(function(e,i){
       var r=e.getBoundingClientRect();e.classList.add('ld');
-      // the first comes in from the shelf's left edge; each other starts hidden under it
-      e.style.setProperty('--dx',(i?r0.left-r.left:-(r.right-(cov?covers:shelf).getBoundingClientRect().left)-2)+'px');
-      e.style.setProperty('--dy',(i?r0.top-r.top:0)+'px');
-      e.style.setProperty('--z',n-i);e.style.setProperty('--d',i?200+i*110:0);e.style.setProperty('--t',i?1600:800);
+      var first=!lead||Math.abs(r.top-lead.top)>2;if(first){lead=r;k=0;d+=900}else k++;
+      e.style.setProperty('--dx',(first?-(r.right-edge)-2:lead.left-r.left)+'px');e.style.setProperty('--dy','0px');
+      e.style.setProperty('--z',n-i);e.style.setProperty('--d',first?d:d+650+(k-1)*110);e.style.setProperty('--t',first?700:1600);
     });
     void main.offsetWidth;main.classList.add('ld-run');
   }
   addEventListener('resize',fitAll);
   if(location.hash)setF(location.hash.slice(1),false);fitAll();play();
   if(intro){
-    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=200+11*110+1600+400;
+    var timers=[],STEP=1300,lead=sps.filter(function(x){return !x.classList.contains('about')}),start=650+10*110+1600+400;
     lead.slice(1).forEach(function(sp,i){timers.push(setTimeout(function(){open(sp);fit()},start+i*STEP))});
     timers.push(setTimeout(function(){setV('covers',false);play();stop()},start+(lead.length-1)*STEP+1200));
     // any touch of the page ends the intro where it is
