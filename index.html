@@ -200,7 +200,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 /* the landing: the title and its description, one block in the middle of the screen, set flush left with each other */
 .land{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:calc(var(--barh) + 24px) var(--pad) var(--pad)}
 .land-in{display:flex;flex-direction:column;gap:clamp(20px,3.2vh,36px);max-width:100%}
-.land h1{font-size:clamp(56px,9.6vw,168px);font-weight:600;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
+.land h1{font-size:clamp(48px,7.4vw,128px);font-weight:600;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
 .land-d{font-size:clamp(18px,1.55vw,24px);line-height:1.4;max-width:24em}
 .serif .land-d{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 @media (max-width:760px){.land{place-items:center start}}
@@ -235,7 +235,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 </script>
 <style>
 /* phones: the menu's links sit behind a Menu button and open as a full-screen list */
-.mnu{display:none}
+.bar .mnu{display:none}
 .mpan{display:none}
 @media (max-width:760px){
   .bar .mnu{display:flex;font-size:14px;font-weight:500;color:var(--fg);padding:6px 0;margin-left:6px;min-width:3.2em;justify-content:flex-end}
@@ -264,9 +264,13 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 })();
 </script>
 <script>
-(function(){var h=document.querySelector('.land h1'),p=document.querySelector('.land-d');if(!h||!p)return;var cx=document.createElement('canvas').getContext('2d');
-  function ink(el,ch){var cs=getComputedStyle(el);cx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;return -cx.measureText(ch).actualBoundingBoxLeft}
-  function fit(){p.style.marginLeft='0px';var a=h.getBoundingClientRect().left+ink(h,h.textContent.trim()[0]),b=p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0]);p.style.marginLeft=(a-b+parseFloat(getComputedStyle(h).fontSize)*.035).toFixed(1)+'px'}
+// the description's first letter lines up with the left edge of the stem of the title's T
+(function(){var h=document.querySelector('.land h1'),p=document.querySelector('.land-d');if(!h||!p)return;var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  function font(el){var cs=getComputedStyle(el);return [cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily,parseFloat(cs.fontSize)]}
+  // the T is drawn, then read across a row below its crossbar: the first inked pixel is the stem's left edge
+  function stem(){var f=font(h),z=Math.ceil(f[1]);cv.width=z*2;cv.height=z*2;cx.font=f[0];cx.textBaseline='alphabetic';cx.fillStyle='#000';cx.fillText('T',z/2,z*1.5);var y=Math.round(z*1.5-f[1]*.25),row=cx.getImageData(0,y,cv.width,1).data;for(var x=0;x<cv.width;x++)if(row[x*4+3]>128)return x-z/2;return 0}
+  function ink(el,ch){cx.font=font(el)[0];return -cx.measureText(ch).actualBoundingBoxLeft}
+  function fit(){p.style.marginLeft='0px';var a=h.getBoundingClientRect().left+stem(),b=p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0]);p.style.marginLeft=(a-b).toFixed(1)+'px'}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
