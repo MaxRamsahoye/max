@@ -106,8 +106,13 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .ps{margin-top:clamp(8px,1.4vh,14px);font-size:clamp(17px,1.35vw,21px);font-weight:500;letter-spacing:-.01em;line-height:1.35}
 .view-covers.sel .top-all,.view-covers.sel .top-d{display:none!important}.view-covers.sel .top-p.on{display:block}
 .view-covers.seld .top-all,.view-covers.seld .top-d:not(.on){display:none!important}.view-covers.seld .top-d.on{display:block}
-.cv.picked{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
-.covers:has(.picked) .cv:not(.picked){opacity:.55;transition:opacity .3s}.covers .cv{transition:opacity .3s,box-shadow .2s}
+/* focus: hovering a spine or a cover quietens the rest */
+@media (hover:hover) and (min-width:901px){.shelf:not(.solo):has(.sp:hover) .sp:not(:hover),.covers:not(.solo):has(.cv:hover) .cv:not(:hover){opacity:.45}}
+/* a selection leaves its paper the only one in view; selecting it again opens its site */
+.shelf.solo .dg:not(:has(.sel)),.shelf.solo .sp:not(.sel){display:none!important}
+.covers.solo .cv:not(.picked){display:none!important}
+.shelf.solo .sp.sel,.covers.solo .cv.picked{cursor:alias}
+.covers .cv{transition:opacity .3s,box-shadow .2s}
 
 /* spines: four domains of three; the spine under the pointer opens */
 .shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg)}
@@ -122,7 +127,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 /* groups are always exactly as wide as their spines: the open spine is given its width directly, so moving it into another group slides smoothly with no gap */
 @media (min-width:901px){.dg .dg-k,.dg:not(:has(.open)) .dg-k{width:0;min-width:100%}.sp.open{flex-basis:var(--ob,var(--openw));flex-grow:0}}
 .dg-s{flex:1 1 auto;display:flex;min-height:0}
-.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border:1px solid var(--fg);border-left:0;background:var(--cv);color:var(--ink);outline:none;transition:flex-basis .6s cubic-bezier(.2,.7,.2,1)}
+.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border:1px solid var(--fg);border-left:0;background:var(--cv);color:var(--ink);outline:none;transition:flex-basis .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .shelf.nt .sp,.shelf.nt .dg{transition:none}
 .sp.about{--cv:var(--fg);--ink:var(--bg);display:none}
 .dark .sp,.dark .cv{background:var(--cvd,var(--cv))}
@@ -295,7 +300,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     shelf.style.setProperty('--kh',h+'px');
   }
   // the open spine: on All what eleven closed spines leave; on a domain or the Domains page a quarter of the way from that to all the room the closed spines leave (the shelf then stands centred); measured from the narrowest closed one (one that has just closed is still shrinking)
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis)}
+  function fit(){fitK();var sel=shelf.classList.contains('solo')&&shelf.querySelector('.sp.sel');if(sel&&wide.matches){var W0=shelf.parentElement.clientWidth-1,b0=parseFloat(getComputedStyle(sel).borderRightWidth)||0,o0=Math.floor(W0-b0);shelf.style.setProperty('--ob',o0+'px');shelf.style.setProperty('--openw',o0+'px');fitOpen([sel]);return}var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}fitOpen(vis)}
   // an open spine's contents step down together until they fit its height (a long description in a narrow window)
   function fitOpen(vis){vis.forEach(function(sp){var o=sp.querySelector('.sp-o');if(!o)return;o.style.removeProperty('--oz');if(!wide.matches)return;var cs=getComputedStyle(o),av=o.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=1,h=function(){var a=o.firstElementChild,b=o.lastElementChild;return b.getBoundingClientRect().bottom-a.getBoundingClientRect().top+parseFloat(getComputedStyle(a).marginTop)*k};while(h()>av+1&&k>.6){k=Math.round((k-.04)*100)/100;o.style.setProperty('--oz',k)}})}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
@@ -304,7 +309,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     sp.addEventListener('mouseenter',function(){if(wide.matches)open(sp)});
     sp.addEventListener('focus',function(){open(sp)});
     // touch on the shelf: the first tap opens a spine, the second follows its link
-    sp.addEventListener('click',function(e){if(wide.matches&&!sp.classList.contains('open')){e.preventDefault();open(sp)}});
+    sp.addEventListener('click',function(e){if(!wide.matches||sp.classList.contains('sel'))return;e.preventDefault();if(!sp.classList.contains('open'))open(sp);solo(sp)});
   });
   shelf.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();var vis=sps.filter(shown),k=vis.findIndex(function(x){return x.classList.contains('open')});vis[(k+(e.key==='ArrowRight'?1:vis.length-1))%vis.length].focus()});
   // domains: a domain shows its about tab first, then its three papers
@@ -338,7 +343,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
     var n=cvs.filter(shown).length,W=covers.parentElement.clientWidth,H=covers.clientHeight,g=parseFloat(getComputedStyle(covers).columnGap)||0,best=0,cols=6;
-    var dm=covers.classList.contains('doms');for(var c=dm?2:1;c<=(dm?2:n);c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
+    var dm=covers.classList.contains('doms')&&!covers.classList.contains('solo');for(var c=dm?2:1;c<=(dm?2:n);c++){if(n%c)continue;var r=n/c,w=Math.floor(Math.min((W-(c-1)*g)/c,(H-(r-1)*g)/r*0.75));if(w>=best){best=w;cols=c}}
     covers.style.setProperty('--cols',cols);covers.style.setProperty('--cw',best+'px');
     // an about card's definition steps down in size until it fits its cover
     cvs.filter(function(c){return c.classList.contains('about')&&shown(c)}).forEach(function(c){var d=c.querySelector('.cv-def');d.style.removeProperty('font-size');var f=parseFloat(getComputedStyle(d).fontSize);while(c.scrollHeight>c.clientHeight+1&&f>9){f-=.5;d.style.fontSize=f+'px'}});
@@ -347,13 +352,17 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function fitSide(){var sd=document.querySelector('.side');sd.style.removeProperty('--sk');if(!matchMedia('(min-width:1200px)').matches)return;
     var k=1;while(sd.scrollHeight>sd.clientHeight+1&&k>.6){k=Math.round((k-.03)*100)/100;sd.style.setProperty('--sk',k)}}
   var fitAll=function(){fit();fitCovers();fitSide()};
+  // a spine selected: the shelf shows it alone, across the whole width
+  function nt(){shelf.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){shelf.classList.remove('nt')})})}
+  function solo(sp){if(typeof cstop==='function')cstop();sps.forEach(function(x){x.classList.toggle('sel',x===sp)});shelf.classList.add('solo');fit()}
+  function unsolo(){if(!shelf.classList.contains('solo'))return;nt();shelf.classList.remove('solo');sps.forEach(function(x){x.classList.remove('sel')});fit()}
   // covers can be selected (wide windows, where the left column stands beside them): the first click picks a cover and shows its details in the left column, a second opens it; Escape or a click elsewhere lets go
   var tops=[].slice.call(document.querySelectorAll('.top-d')),topp=[].slice.call(document.querySelectorAll('.top-p')),curF='all',side=matchMedia('(min-width:1200px)');
-  function unpick(){if(!main.classList.contains('sel')&&!main.classList.contains('seld'))return;main.classList.remove('sel','seld');cvs.forEach(function(c){c.classList.remove('picked')});topp.forEach(function(t){t.classList.remove('on')});tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===curF)});fitSide()}
-  function pick(c){unpick();c.classList.add('picked');if(c.classList.contains('about')){main.classList.add('seld');tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===c.dataset.d)})}else{main.classList.add('sel');topp.forEach(function(t){t.classList.toggle('on',t.dataset.n===c.dataset.n)})}fitSide()}
-  cvs.forEach(function(c){c.addEventListener('click',function(e){if(side.matches&&!c.classList.contains('picked')){e.preventDefault();pick(c)}});c.addEventListener('focus',function(){if(side.matches)pick(c)})});
+  function unpick(){unsolo();if(!main.classList.contains('sel')&&!main.classList.contains('seld'))return;main.classList.remove('sel','seld');covers.classList.remove('solo');cvs.forEach(function(c){c.classList.remove('picked')});fitCovers();topp.forEach(function(t){t.classList.remove('on')});tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===curF)});fitSide()}
+  function pick(c){if(typeof cstop==='function')cstop();unpick();c.classList.add('picked');covers.classList.add('solo');fitCovers();if(c.classList.contains('about')){main.classList.add('seld');tops.forEach(function(t){t.classList.toggle('on',t.dataset.d===c.dataset.d)})}else{main.classList.add('sel');topp.forEach(function(t){t.classList.toggle('on',t.dataset.n===c.dataset.n)})}fitSide()}
+  cvs.forEach(function(c){c.addEventListener('click',function(e){if(wide.matches&&!c.classList.contains('picked')){e.preventDefault();pick(c)}})});
   addEventListener('keydown',function(e){if(e.key==='Escape')unpick()});
-  document.addEventListener('click',function(e){if(!e.target.closest('.cv,.side'))unpick()});
+  document.addEventListener('click',function(e){if(!e.target.closest('.cv,.sp,.side'))unpick()});
   // load-in: the books dealt out like a deck, in turn; switching the view or the domain deals them again
   function play(){
     setTimeout(function(){[].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.style.willChange='auto'})},6000);
