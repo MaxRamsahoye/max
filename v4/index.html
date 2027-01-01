@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('v4-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-:root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--faint:#a3a3a3;--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
-.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mute:#9a9a9a;--faint:#5f5f5f;--line:#242424;--accent:#e0455e}
+:root{--bg:#fff;--fg:#0a0a0a;--mute:var(--fg);--faint:var(--fg);--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
+.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mute:var(--fg);--faint:var(--fg);--line:#242424;--accent:#e0455e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -28,6 +28,7 @@ em{font-style:italic}
 .bar nav{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center}
 .bar nav a,.bar button{color:var(--mute);transition:color .2s}
 .bar nav a:hover,.bar nav a.cur,.bar button:hover{color:var(--fg)}
+.bar nav a.cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bar button{font:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px}
 .bar button i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 

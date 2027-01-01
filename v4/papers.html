@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('v4-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-:root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--faint:#a3a3a3;--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
-.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mute:#9a9a9a;--faint:#5f5f5f;--line:#242424;--accent:#e0455e}
+:root{--bg:#fff;--fg:#0a0a0a;--mute:var(--fg);--faint:var(--fg);--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
+.dark{--bg:#0a0a0a;--fg:#f2f2f2;--mute:var(--fg);--faint:var(--fg);--line:#242424;--accent:#e0455e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -28,6 +28,7 @@ em{font-style:italic}
 .bar nav{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center}
 .bar nav a,.bar button{color:var(--mute);transition:color .2s}
 .bar nav a:hover,.bar nav a.cur,.bar button:hover{color:var(--fg)}
+.bar nav a.cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bar button{font:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px}
 .bar button i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 
@@ -59,12 +60,12 @@ main{padding:80px var(--pad) 0;height:100vh;height:100svh;min-height:680px;displ
 .sp.open .sp-n,.sp.open .sp-t,.sp.open .sp-wip{opacity:0}
 .sp-o{position:absolute;inset:0 auto 0 0;width:var(--openw,420px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vh,44px) clamp(22px,2.4vw,40px);opacity:0;transition:opacity .25s;pointer-events:none}
 .sp.open .sp-o{opacity:1;transition-delay:.22s}
-.sp-k{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.sp-k{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .sp-k .acc{color:var(--accent);opacity:1}
 .sp.open .sp-k .acc{color:#e0455e}.dark .sp.open .sp-k .acc{color:#a3112d}
 .sp-ot{margin:clamp(12px,2vh,20px) 0 10px;font-size:clamp(28px,min(2.9vw,5vh),52px);font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:12em}
-.sp-os{font-size:clamp(15px,1.2vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em;opacity:.85}
-.sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:14px;line-height:1.6;max-width:36em;opacity:.65}
+.sp-os{font-size:clamp(15px,1.2vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em}
+.sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:14px;line-height:1.6;max-width:36em}
 .sp-go{margin-top:clamp(22px,4vh,40px);align-self:flex-start;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid currentColor}
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
