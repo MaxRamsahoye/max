@@ -45,14 +45,14 @@ em{font-style:italic}
 .bar #theme i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:var(--bg);transition:transform .3s ease,background-color .4s ease}
 .bar #theme:hover i{transform:scale(1.15)}
 /* controls: the icon slides open on hover to show the M, the body text's font toggle (the M set in the current font) */
-.ctl{position:relative;display:flex;flex-direction:row-reverse;align-items:center;height:30px;padding:0 5px;border:1px solid transparent;border-radius:999px;background:var(--bg);transition:border-color .3s;margin-left:calc(28px - var(--cx,0px))}
-/* room is kept on the left for the pill, so it opens leftwards into it and nothing in the bar moves */
-.ctl:hover,.ctl:focus-within{--cx:28px}
-.ctl{transition:border-color .3s,margin-left .35s cubic-bezier(.2,.7,.2,1)}
-.ctl:hover,.ctl:focus-within{border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+.ctl{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:28px}
+/* the pill is drawn out of the flow, growing leftwards into the room kept for it, so nothing in the bar moves while it opens */
+.ctl::before{content:'';position:absolute;top:0;bottom:0;right:0;width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--bg);transition:width .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.ctl:hover::before,.ctl:focus-within::before{width:calc(100% + 28px);border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+.ctl-i{position:relative}
 .ctl-i svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.ctl-s{display:flex;max-width:0;overflow:hidden;opacity:0;margin-left:0;transition:max-width .35s cubic-bezier(.2,.7,.2,1),opacity .25s,margin-right .35s cubic-bezier(.2,.7,.2,1)}
-.ctl-s{margin-right:0}.ctl:hover .ctl-s,.ctl:focus-within .ctl-s{max-width:40px;opacity:1;margin-right:6px}
+.ctl-s{position:absolute;right:100%;top:50%;display:flex;transform:translate(8px,-50%);opacity:0;clip-path:inset(0 0 0 100%);transition:transform .35s cubic-bezier(.2,.7,.2,1),clip-path .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.ctl:hover .ctl-s,.ctl:focus-within .ctl-s{transform:translate(0,-50%);opacity:1;clip-path:inset(0)}
 .bar .ctl-f{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;font-size:15px;font-weight:600;line-height:1;color:var(--fg);transition:background-color .25s,color .25s}
 .bar .ctl-f:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
 .serif .bar .ctl-f{font-family:'ET Bembo',Georgia,serif;font-size:18px}
