@@ -35,10 +35,10 @@ em{font-style:italic}
 
 main{padding:80px var(--pad) 0;height:100vh;height:100svh;min-height:680px;display:flex;flex-direction:column}
 .top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);border-top:1px solid var(--fg);padding:clamp(20px,3.2vh,36px) 0 clamp(24px,4vh,44px)}
-.top .num{grid-column:1/4;font-size:13px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
-.top h1{grid-column:4/10;font-size:clamp(36px,min(4.2vw,7.4vh),76px);font-weight:600;letter-spacing:-.05em;line-height:.92}
-.top .lede{grid-column:4/10;margin-top:clamp(10px,2vh,20px);font-size:15px;line-height:1.55;color:var(--mute);max-width:36em}
-.top .x{grid-column:10/13;align-self:end;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;font-weight:500}
+.top .num{grid-column:1/10;margin-bottom:clamp(10px,1.8vh,18px);font-size:13px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.top h1{grid-column:1/10;font-size:clamp(36px,min(4.2vw,7.4vh),76px);font-weight:600;letter-spacing:-.05em;line-height:.92}
+.top .lede{grid-column:1/10;margin-top:clamp(10px,2vh,20px);font-size:15px;line-height:1.55;color:var(--mute);max-width:36em}
+.top .x{grid-column:10/13;grid-row:1/4;align-self:end;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;font-weight:500}
 .top .x a{border-bottom:1px solid var(--line);transition:border-color .2s}.top .x a:hover{border-color:var(--fg)}
 .top .x span{color:var(--faint);font-weight:400}
 
@@ -51,24 +51,33 @@ main{padding:80px var(--pad) 0;height:100vh;height:100svh;min-height:680px;displ
 .dg-k .n{color:var(--faint)}
 .dg:not(:has(.open)) .dg-k{width:calc(var(--spw)*3)}
 .dg-s{flex:1 1 auto;display:flex;min-height:0}
-.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border-right:1px solid var(--fg);border-bottom:1px solid var(--fg);border-top:1px solid var(--fg);background:var(--bg);color:var(--fg);outline:none;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),background-color .35s,color .35s}
-.sp.open{flex-grow:1;background:var(--fg);color:var(--bg)}
-.sp:not(.open):hover{background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
-.sp-n{position:absolute;top:16px;left:0;width:var(--spw);text-align:center;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--faint);transition:opacity .3s}
+.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border-right:1px solid var(--fg);border-bottom:1px solid var(--fg);border-top:1px solid var(--fg);background:var(--cv);color:var(--ink);outline:none;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),filter .3s}
+.sp.open{flex-grow:1}
+.sp:not(.open):hover{filter:brightness(1.12) saturate(1.05)}
+.sp-n{position:absolute;top:16px;left:0;width:var(--spw);text-align:center;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .3s}
 .sp-t{position:absolute;bottom:20px;left:0;width:var(--spw);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:clamp(14px,min(1.15vw,2.1vh),18px);font-weight:500;letter-spacing:-.01em;line-height:var(--spw);max-height:calc(100% - 64px);overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-.sp-wip{position:absolute;top:40px;left:0;width:var(--spw);text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.08em;color:var(--accent);transition:opacity .3s}
+.sp-wip{position:absolute;top:40px;left:0;width:var(--spw);text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.08em;transition:opacity .3s}
 .sp.open .sp-n,.sp.open .sp-t,.sp.open .sp-wip{opacity:0}
 .sp-o{position:absolute;inset:0 auto 0 0;width:var(--openw,420px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vh,44px) clamp(22px,2.4vw,40px);opacity:0;transition:opacity .25s;pointer-events:none}
 .sp.open .sp-o{opacity:1;transition-delay:.22s}
 .sp-k{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.sp-k .acc{color:var(--accent);opacity:1}
-.sp.open .sp-k .acc{color:#e0455e}.dark .sp.open .sp-k .acc{color:#a3112d}
 .sp-ot{margin:clamp(12px,2vh,20px) 0 10px;font-size:clamp(28px,min(2.9vw,5vh),52px);font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:12em}
 .sp-os{font-size:clamp(15px,1.2vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.35;max-width:30em}
 .sp-od{margin-top:clamp(14px,2.2vh,22px);font-size:14px;line-height:1.6;max-width:36em}
 .sp-go{margin-top:clamp(22px,4vh,40px);align-self:flex-start;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid currentColor}
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
+.flt{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:16px}
+.flt button{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:baseline;transition:background-color .2s,color .2s}
+.flt button:hover{background:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.flt button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.flt .c{font-variant-numeric:tabular-nums;font-size:11px}
+button.dg-k{font:inherit;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);background:none;border:0;border-top:1px solid var(--fg);cursor:pointer;text-align:left;width:100%}
+button.dg-k:focus-visible{outline-offset:-2px}
+button.dg-k:hover .l{text-decoration:underline;text-underline-offset:3px}
+.shelf.filtered .dg:not(.on){display:none}
+.shelf.filtered .dg-k{cursor:default}.shelf.filtered button.dg-k:hover .l{text-decoration:none}
+.shelf.swap .sp{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--j,0) * 90ms)}
 /* load-in: the spines rise onto the shelf one after another */
 @keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 .js .sp{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(200ms + var(--i) * 110ms)}
@@ -81,18 +90,19 @@ footer{display:flex;justify-content:space-between;padding:24px var(--pad) 32px;f
 /* narrow windows: the shelf stands up as a list; each paper's details under its title */
 @media (max-width:900px){
   .top{grid-template-columns:1fr;row-gap:0}.top>*{grid-column:1!important}.top .x{justify-self:start;align-items:flex-start;margin-top:24px}
+  .flt{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1) 4px;padding:0 var(--pad) 4px;scrollbar-width:none}.flt::-webkit-scrollbar{display:none}
+  .flt button{white-space:nowrap;flex:none}
   .shelf{flex-direction:column;min-height:0;border-left:0}
   main{height:auto;min-height:0}
   .dg,.dg:has(.open){flex:none}.dg:not(:has(.open)) .dg-k{width:auto}
   .dg-k{padding-left:0;height:auto;padding-bottom:12px;margin-top:32px}
   .dg-s{flex-direction:column}
-  .sp,.sp.open{flex:none;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);padding:18px 0 20px;animation-name:none!important}
+  .sp,.sp.open{flex:none;border:0;margin-top:8px;padding:22px 20px 24px;animation-name:none!important}
   .sp-n,.sp-t,.sp-wip{display:none}
   .sp-o,.sp.open .sp-o{position:static;width:auto;opacity:1;padding:0;pointer-events:auto}
   .sp-ot{font-size:24px;margin:8px 0 6px}
   .sp-od{font-size:13.5px}
   .sp-go{margin-top:14px}
-  .sp-k .acc{color:var(--accent)!important}
 }
 .bar nav a.cur{color:var(--fg)}
 @media (max-width:760px){.bar nav a{display:none}}
@@ -104,29 +114,29 @@ footer{display:flex;justify-content:space-between;padding:24px var(--pad) 32px;f
 <div class="top"><p class="num">04 — The Shelf</p><h1>The Civilisational Papers</h1>
 <p class="lede">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory &amp; civilisational mechanics, and civilisation design &amp; transition.</p>
 <div class="x"><a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">The library ↗</a><a href="./#papers">The papers by domain ↑</a></div></div>
-<div class="shelf" id="shelf"><div class="dg"><p class="dg-k"><span class="n">I</span><span class="l">Metatheory</span></p><div class="dg-s"><a class="sp open" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--i:0">
+<div class="flt" role="group" aria-label="Show papers by domain"><button type="button" data-f="all" aria-pressed="true">All <span class="c">12</span></button><button type="button" data-f="metatheory" aria-pressed="false"><span class="n">I</span>Metatheory <span class="c">3</span></button><button type="button" data-f="metacrisis" aria-pressed="false"><span class="n">II</span>The Metacrisis <span class="c">3</span></button><button type="button" data-f="macrohistory" aria-pressed="false"><span class="n">III</span>Macrohistory &amp; Civilisational Mechanics <span class="c">3</span></button><button type="button" data-f="design" aria-pressed="false"><span class="n">IV</span>Civilisation Design &amp; Transition <span class="c">3</span></button></div><div class="shelf" id="shelf"><div class="dg" data-d="metatheory"><button type="button" class="dg-k" data-f="metatheory" title="Show only Metatheory"><span class="n">I</span><span class="l">Metatheory</span></button><div class="dg-s"><a class="sp open" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--i:0;--cv:#0a2d1b;--ink:#8dd9aa">
 <span class="sp-n">01</span><span class="sp-t">The Civilisation Research Paradigm</span>
-<span class="sp-o"><span class="sp-k">01 · Metatheory</span><span class="sp-ot">The Civilisation Research Paradigm</span><span class="sp-os">From Mechanics to Design to Transition</span><span class="sp-od">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</span><span class="sp-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener" style="--i:1">
+<span class="sp-o"><span class="sp-k">01 · Metatheory</span><span class="sp-ot">The Civilisation Research Paradigm</span><span class="sp-os">From Mechanics to Design to Transition</span><span class="sp-od">Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.</span><span class="sp-go">civilisationresearch.paradigm <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/multiscale.ethics/" target="_blank" rel="noopener" style="--i:1;--cv:#e8b10e;--ink:#1a1400">
 <span class="sp-n">02</span><span class="sp-t">Multi-Scale Ethics</span>
-<span class="sp-o"><span class="sp-k">02 · Metatheory</span><span class="sp-ot">Multi-Scale Ethics</span><span class="sp-os">The Cultural Evolution of Major Ethical Theories</span><span class="sp-od">Reconciling theories of normative action across scales, systems and societies.</span><span class="sp-go">multiscale.ethics <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener" style="--i:2">
+<span class="sp-o"><span class="sp-k">02 · Metatheory</span><span class="sp-ot">Multi-Scale Ethics</span><span class="sp-os">The Cultural Evolution of Major Ethical Theories</span><span class="sp-od">Reconciling theories of normative action across scales, systems and societies.</span><span class="sp-go">multiscale.ethics <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/complexemergence.systems/" target="_blank" rel="noopener" style="--i:2;--cv:#1d1135;--ink:#c4b5fd">
 <span class="sp-n">03</span><span class="sp-t">The Complex Emergence Model</span>
-<span class="sp-o"><span class="sp-k">03 · Metatheory</span><span class="sp-ot">The Complex Emergence Model</span><span class="sp-os">Decomposing the Generative Dynamics of Existential Risk</span><span class="sp-od">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</span><span class="sp-go">complexemergence.systems <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg"><p class="dg-k"><span class="n">II</span><span class="l">The Metacrisis</span></p><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener" style="--i:3">
+<span class="sp-o"><span class="sp-k">03 · Metatheory</span><span class="sp-ot">The Complex Emergence Model</span><span class="sp-os">Decomposing the Generative Dynamics of Existential Risk</span><span class="sp-od">An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.</span><span class="sp-go">complexemergence.systems <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="metacrisis"><button type="button" class="dg-k" data-f="metacrisis" title="Show only The Metacrisis"><span class="n">II</span><span class="l">The Metacrisis</span></button><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/themetacrisis.global/" target="_blank" rel="noopener" style="--i:3;--cv:#a50e2d;--ink:#fbf1ea">
 <span class="sp-n">04</span><span class="sp-t">The Metacrisis</span>
-<span class="sp-o"><span class="sp-k">04 · The Metacrisis</span><span class="sp-ot">The Metacrisis</span><span class="sp-os">as Problem Complex, Generative Dynamics and Attractor States</span><span class="sp-od">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</span><span class="sp-go">themetacrisis.global <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener" style="--i:4">
+<span class="sp-o"><span class="sp-k">04 · The Metacrisis</span><span class="sp-ot">The Metacrisis</span><span class="sp-os">as Problem Complex, Generative Dynamics and Attractor States</span><span class="sp-od">Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.</span><span class="sp-go">themetacrisis.global <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener" style="--i:4;--cv:#d9352b;--ink:#fff3ea">
 <span class="sp-n">05</span><span class="sp-t">Still <em>In Search of the Third Attractor?</em></span>
-<span class="sp-o"><span class="sp-k">05 · The Metacrisis</span><span class="sp-ot">Still <em>In Search of the Third Attractor?</em></span><span class="sp-os">Human Capability Control &amp; Value Alignment</span><span class="sp-od">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</span><span class="sp-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener" style="--i:5">
+<span class="sp-o"><span class="sp-k">05 · The Metacrisis</span><span class="sp-ot">Still <em>In Search of the Third Attractor?</em></span><span class="sp-os">Human Capability Control &amp; Value Alignment</span><span class="sp-od">Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.</span><span class="sp-go">globalmaximum.substack.com <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/capital.ai/" target="_blank" rel="noopener" style="--i:5;--cv:#03130a;--ink:#7df59a">
 <span class="sp-n">06</span><span class="sp-t">The Capital-AI</span>
-<span class="sp-o"><span class="sp-k">06 · The Metacrisis</span><span class="sp-ot">The Capital-AI</span><span class="sp-os">Capitalism as an Unaligned Artificial Superintelligence</span><span class="sp-od">A critical cybernetic theory-fiction of techno-capital acceleration.</span><span class="sp-go">capital.ai <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg"><p class="dg-k"><span class="n">III</span><span class="l">Macrohistory &amp; Civilisational Mechanics</span></p><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener" style="--i:6">
+<span class="sp-o"><span class="sp-k">06 · The Metacrisis</span><span class="sp-ot">The Capital-AI</span><span class="sp-os">Capitalism as an Unaligned Artificial Superintelligence</span><span class="sp-od">A critical cybernetic theory-fiction of techno-capital acceleration.</span><span class="sp-go">capital.ai <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="macrohistory"><button type="button" class="dg-k" data-f="macrohistory" title="Show only Macrohistory &amp; Civilisational Mechanics"><span class="n">III</span><span class="l">Macrohistory &amp; Civilisational Mechanics</span></button><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/world.systems/" target="_blank" rel="noopener" style="--i:6;--cv:#000000;--ink:#d9352b">
 <span class="sp-n">07</span><span class="sp-t">The Capitalist Self-Destruction Hypothesis</span>
-<span class="sp-o"><span class="sp-k">07 · Macrohistory &amp; Civilisational Mechanics</span><span class="sp-ot">The Capitalist Self-Destruction Hypothesis</span><span class="sp-os">Existential AI Risk as Generated by Capitalist World-System Dynamics</span><span class="sp-od">A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.</span><span class="sp-go">world.systems <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener" style="--i:7">
+<span class="sp-o"><span class="sp-k">07 · Macrohistory &amp; Civilisational Mechanics</span><span class="sp-ot">The Capitalist Self-Destruction Hypothesis</span><span class="sp-os">Existential AI Risk as Generated by Capitalist World-System Dynamics</span><span class="sp-od">A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.</span><span class="sp-go">world.systems <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/technologicaltransitions.agency/" target="_blank" rel="noopener" style="--i:7;--cv:#0d1330;--ink:#8ab4f8">
 <span class="sp-n">08</span><span class="sp-t">A Multi-Agent Model of Major Technological Transitions</span><span class="sp-wip">WIP</span>
-<span class="sp-o"><span class="sp-k">08 · Macrohistory &amp; Civilisational Mechanics · <span class="acc">Work in progress</span></span><span class="sp-ot">A Multi-Agent Model of Major Technological Transitions</span><span class="sp-os">Human Agency &amp; the Historical Process</span><span class="sp-od">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</span><span class="sp-go">technologicaltransitions.agency <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener" style="--i:8">
+<span class="sp-o"><span class="sp-k">08 · Macrohistory &amp; Civilisational Mechanics · <span class="acc">Work in progress</span></span><span class="sp-ot">A Multi-Agent Model of Major Technological Transitions</span><span class="sp-os">Human Agency &amp; the Historical Process</span><span class="sp-od">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.</span><span class="sp-go">technologicaltransitions.agency <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/fundamentalconflict.theory/" target="_blank" rel="noopener" style="--i:8;--cv:#1d2a3a;--ink:#f2c14e">
 <span class="sp-n">09</span><span class="sp-t">Fundamental Conflict Theory</span><span class="sp-wip">WIP</span>
-<span class="sp-o"><span class="sp-k">09 · Macrohistory &amp; Civilisational Mechanics · <span class="acc">Work in progress</span></span><span class="sp-ot">Fundamental Conflict Theory</span><span class="sp-os">Generative Conditions of Multi-Polar Dynamics</span><span class="sp-od">Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.</span><span class="sp-go">fundamentalconflict.theory <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg"><p class="dg-k"><span class="n">IV</span><span class="l">Civilisation Design &amp; Transition</span></p><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener" style="--i:9">
+<span class="sp-o"><span class="sp-k">09 · Macrohistory &amp; Civilisational Mechanics · <span class="acc">Work in progress</span></span><span class="sp-ot">Fundamental Conflict Theory</span><span class="sp-os">Generative Conditions of Multi-Polar Dynamics</span><span class="sp-od">Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.</span><span class="sp-go">fundamentalconflict.theory <span aria-hidden="true">↗</span></span></span></a></div></div><div class="dg" data-d="design"><button type="button" class="dg-k" data-f="design" title="Show only Civilisation Design &amp; Transition"><span class="n">IV</span><span class="l">Civilisation Design &amp; Transition</span></button><div class="dg-s"><a class="sp" href="https://maxramsahoye.github.io/historybeginsagain.ai/" target="_blank" rel="noopener" style="--i:9;--cv:#0e5a5a;--ink:#e9f6f1">
 <span class="sp-n">10</span><span class="sp-t">History Begins Again!</span><span class="sp-wip">WIP</span>
-<span class="sp-o"><span class="sp-k">10 · Civilisation Design &amp; Transition · <span class="acc">Work in progress</span></span><span class="sp-ot">History Begins Again!</span><span class="sp-os">The End of ‘the End of History’ in the Age of AGI</span><span class="sp-od">Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</span><span class="sp-go">historybeginsagain.ai <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener" style="--i:10">
+<span class="sp-o"><span class="sp-k">10 · Civilisation Design &amp; Transition · <span class="acc">Work in progress</span></span><span class="sp-ot">History Begins Again!</span><span class="sp-os">The End of ‘the End of History’ in the Age of AGI</span><span class="sp-od">Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</span><span class="sp-go">historybeginsagain.ai <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/" target="_blank" rel="noopener" style="--i:10;--cv:#ee8058;--ink:#000000">
 <span class="sp-n">11</span><span class="sp-t">The Mechanics of Meta-Utopia?</span>
-<span class="sp-o"><span class="sp-k">11 · Civilisation Design &amp; Transition</span><span class="sp-ot">The Mechanics of Meta-Utopia?</span><span class="sp-os">Civilisation Design for Desirable Multi-Cultural Equilibria</span><span class="sp-od">Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.</span><span class="sp-go">mechanicsofmetautopia.ai <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener" style="--i:11">
+<span class="sp-o"><span class="sp-k">11 · Civilisation Design &amp; Transition</span><span class="sp-ot">The Mechanics of Meta-Utopia?</span><span class="sp-os">Civilisation Design for Desirable Multi-Cultural Equilibria</span><span class="sp-od">Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.</span><span class="sp-go">mechanicsofmetautopia.ai <span aria-hidden="true">↗</span></span></span></a><a class="sp" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/" target="_blank" rel="noopener" style="--i:11;--cv:#15803d;--ink:#ffffff">
 <span class="sp-n">12</span><span class="sp-t">Infrastructural Gaianism &amp; Decentralised Civilisation Design</span>
 <span class="sp-o"><span class="sp-k">12 · Civilisation Design &amp; Transition</span><span class="sp-ot">Infrastructural Gaianism &amp; Decentralised Civilisation Design</span><span class="sp-os">From Fresco’s City-Systems to Hall’s Civium</span><span class="sp-od">A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.</span><span class="sp-go">infrastructuralgaianism.design <span aria-hidden="true">↗</span></span></span></a></div></div></div>
 </main>
@@ -140,7 +150,7 @@ footer{display:flex;justify-content:space-between;padding:24px var(--pad) 32px;f
   var bar=document.getElementById('bar');var onS=function(){bar.classList.toggle('on',scrollY>8)};addEventListener('scroll',onS,{passive:true});onS();
   var shelf=document.getElementById('shelf'),sps=[].slice.call(shelf.querySelectorAll('.sp'));
   // the open panel is laid out at its final width, so its text does not reflow as the spine opens
-  function fit(){var w=shelf.clientWidth,s=sps[0].getBoundingClientRect().width;if(sps[0].classList.contains('open')){s=sps[1].getBoundingClientRect().width}shelf.style.setProperty('--openw',Math.max(280,w-s*11-12)+'px')}
+  function fit(){var vis=sps.filter(function(x){return x.offsetParent!==null}),w=shelf.clientWidth,c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,w-s*(vis.length-1)-12)+'px')}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
@@ -149,8 +159,25 @@ footer{display:flex;justify-content:space-between;padding:24px var(--pad) 32px;f
     // touch on the shelf: the first tap opens a spine, the second follows its link
     sp.addEventListener('click',function(e){if(wide.matches&&!sp.classList.contains('open')){e.preventDefault();open(sp)}});
   });
-  shelf.addEventListener('keydown',function(e){var i=sps.findIndex(function(x){return x.classList.contains('open')});if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=sps[(i+(e.key==='ArrowRight'?1:11))%12];n.focus()}});
-  addEventListener('resize',fit);fit();
+  shelf.addEventListener('keydown',function(e){var i=sps.findIndex(function(x){return x.classList.contains('open')});if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var vis=sps.filter(function(x){return x.offsetParent!==null});var k=vis.indexOf(sps[i]);var n=vis[(k+(e.key==='ArrowRight'?1:vis.length-1))%vis.length];n.focus()}});
+  // domains: the buttons above the shelf, or a domain's own label, show only that domain's three papers
+  var fbtn=[].slice.call(document.querySelectorAll('[data-f]')),groups=[].slice.call(shelf.querySelectorAll('.dg'));
+  function setF(f,push){
+    if(!groups.some(function(g){return g.dataset.d===f}))f='all';
+    fbtn.forEach(function(b){if(b.closest('.flt'))b.setAttribute('aria-pressed',String(b.dataset.f===f))});
+    shelf.classList.toggle('filtered',f!=='all');
+    groups.forEach(function(g){g.classList.toggle('on',f==='all'||g.dataset.d===f)});
+    var vis=sps.filter(function(x){return f==='all'||x.closest('.dg').dataset.d===f});
+    sps.forEach(function(x){x.classList.remove('open');x.style.removeProperty('--j')});vis[0].classList.add('open');
+    vis.forEach(function(x,j){x.style.setProperty('--j',j)});
+    shelf.classList.remove('swap');void shelf.offsetWidth;if(push!==false)shelf.classList.add('swap');
+    fit();
+    if(push!==false)history.replaceState(null,'',f==='all'?location.pathname:'#'+f);
+  }
+  fbtn.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
+  addEventListener('hashchange',function(){setF(location.hash.slice(1),false)});
+  addEventListener('resize',fit);
+  if(location.hash)setF(location.hash.slice(1),false);fit();
 })();
 </script>
 </body>
