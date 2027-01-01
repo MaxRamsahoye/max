@@ -208,12 +208,13 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 .land-x:hover{opacity:1}
 .land-x svg{display:block;width:clamp(16px,1.2vw,20px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6;animation:lx-bob 2s ease-in-out infinite}
 @keyframes lx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-.land-in{place-self:center;padding:calc(var(--barh) + 24px) var(--pad) clamp(28px,5vh,56px)}
+.land-in{place-self:center;padding:calc(var(--barh) + 24px) var(--pad) max(60px,7.5vh)}
 .land-in{display:flex;flex-direction:column;gap:clamp(20px,3.2vh,36px);max-width:100%}
 .land h1{font-size:clamp(42px,6.2vw,108px);font-weight:600;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
-/* a superlabel above the title, in the same small capitals as the band's index names */
-.land-k{font-size:clamp(12px,.95vw,15px);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:calc(-1 * clamp(6px,1.4vh,18px))}
-.land-d{font-size:clamp(17px,1.6vw,25px);line-height:1.35;max-width:31em}
+/* a superlabel above the title */
+.land-k{font-size:clamp(18px,1.7vw,26px);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin-bottom:clamp(2px,.8vh,10px)}
+.land-d{font-size:clamp(24px,2.5vw,38px);line-height:1.18;max-width:31em}
+/* (the same size as the line it repeats at the head of About) */
 .serif .land-d{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 /* the four research areas: a band across the foot of the screen in the opposite theme, all four side by side as an index, the current one lit */
 .land-c{--bg:#0a0a0a;--fg:#fff;background:var(--bg);color:var(--fg);padding:clamp(30px,5vh,56px) var(--pad) clamp(36px,6vh,68px)}
