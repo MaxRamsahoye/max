@@ -237,6 +237,9 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .cv.about{grid-column:1/-1;aspect-ratio:auto;padding:22px}.cv.about .cv-t{font-size:22px}.cv.about .cv-def{font-size:15px;margin:14px 0 20px}.cv.about .cv-top,.cv.about .cv-d{font-size:11px}
 }
 @media (max-width:760px){.bar nav a{display:none}}
+
+/* a theme change is instant everywhere at once: were colours to fade at different speeds, the header's box would show for a moment */
+.thm-now,.thm-now *,.thm-now *::before,.thm-now *::after{transition:none!important}
 </style>
 </head>
 <body>
@@ -285,7 +288,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 (function(){
   var d=document.documentElement,main=document.getElementById('main');d.classList.add('js');
   // three themes in turn: light, dark, navy
-  document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');try{localStorage.setItem('v4-theme',n)}catch(e){}});
+  document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.add('thm-now');c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){c.remove('thm-now')})});try{localStorage.setItem('v4-theme',n)}catch(e){}});
   // the body text's font, from the controls
   var ff=document.querySelector('.ctl-f');function setFont(f){d.classList.toggle('serif',f==='serif');ff.setAttribute('aria-pressed',String(f==='serif'));try{localStorage.setItem('v4-font',f)}catch(e){}dispatchEvent(new Event('resize'))}
   ff.addEventListener('click',function(){setFont(d.classList.contains('serif')?'sans':'serif')});ff.setAttribute('aria-pressed',String(d.classList.contains('serif')));

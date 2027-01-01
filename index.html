@@ -196,19 +196,24 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .cat-d,.rl .g>.k{min-height:0}
   .mail{flex-direction:column;gap:10px}
 }
+
+/* a theme change is instant everywhere at once: were colours to fade at different speeds, the header's box would show for a moment */
+.thm-now,.thm-now *,.thm-now *::before,.thm-now *::after{transition:none!important}
 </style>
 <style>
 /* the landing: the title and its description, one block in the middle of the screen, set flush left with each other */
 .land{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:calc(var(--barh) + 24px) var(--pad) var(--pad)}
 .land-in{display:flex;flex-direction:column;gap:clamp(20px,3.2vh,36px);max-width:100%}
 .land h1{font-size:clamp(48px,7.4vw,128px);font-weight:600;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
-.land-d{font-size:clamp(18px,1.55vw,24px);line-height:1.4;max-width:31em}
+.land-d{font-size:clamp(18px,1.95vw,30px);line-height:1.35;max-width:31em}
 .serif .land-d{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 @media (max-width:760px){.land{place-items:center start}}
 </style>
 <script>
-// the loading screen plays once a visit (not again on coming back to the landing), and not where motion is turned down
-try{if(!sessionStorage.getItem('v4-ldr')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ldg');sessionStorage.setItem('v4-ldr','1')}}catch(e){}
+// the loading screen plays on arriving from outside the site and on a refresh, not on coming from the site's own pages or going back, and not where motion is turned down
+try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',r='';try{r=new URL(document.referrer).origin}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(t==='reload'||(t==='navigate'&&r!==location.origin))document.documentElement.classList.add('ldg')})()}catch(e){}
 </script>
 <style>
 /* loading: four books stand on the shelf; the middle two fall apart, against the outer two, into an M */
@@ -250,7 +255,7 @@ try{if(!sessionStorage.getItem('v4-ldr')&&!matchMedia('(prefers-reduced-motion: 
 (function(){
   var d=document.documentElement;d.classList.add('js');
   // three themes in turn: light, dark, navy
-  document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');try{localStorage.setItem('v4-theme',n)}catch(e){}});
+  document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.add('thm-now');c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){c.remove('thm-now')})});try{localStorage.setItem('v4-theme',n)}catch(e){}});
   // the body text's font, from the controls
   var ff=document.querySelector('.ctl-f');function setFont(f){d.classList.toggle('serif',f==='serif');ff.setAttribute('aria-pressed',String(f==='serif'));try{localStorage.setItem('v4-font',f)}catch(e){}dispatchEvent(new Event('resize'))}
   ff.addEventListener('click',function(){setFont(d.classList.contains('serif')?'sans':'serif')});ff.setAttribute('aria-pressed',String(d.classList.contains('serif')));
