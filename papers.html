@@ -129,8 +129,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .stage{min-height:0;border-top:0}
 }
 /* load-in: the heading, then the spines or covers appear whole, one after another from left to right, each sliding in a little from the left; no lift, no fade */
-.ld-run .ld{animation:ld-in calc(var(--t,900) * 1ms) cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
-@keyframes ld-in{from{visibility:hidden;transform:translateX(-28px)}to{visibility:visible;transform:none}}
+.ld-run .ld{will-change:transform;animation:ld-in calc(var(--t,900) * 1ms) cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
+@keyframes ld-in{from{visibility:hidden;transform:translate3d(-40px,0,0)}to{visibility:visible;transform:none}}
 .ld-run .dg-s{overflow:clip}.ld-run .covers{overflow:clip;overflow-clip-margin:2px}
 @media (prefers-reduced-motion:reduce){.ld-run .ld{animation:none}}
 /* narrow windows: the shelf stands up as a list; the covers two to a row */
@@ -251,10 +251,11 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   var side=[].slice.call(document.querySelectorAll('.top > *')),tools=[].slice.call(document.querySelectorAll('.tools > *'));
   function mark(el,d,o){el.classList.add('ld');el.classList.toggle('ld-f',!!o.f);el.style.setProperty('--d',d);el.style.setProperty('--y',o.y==null?16:o.y);el.style.setProperty('--t',o.t||900);el.style.setProperty('--s',o.s||1)}
   function play(first){
+    setTimeout(function(){[].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.style.willChange='auto'})},3000);
     [].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.classList.remove('ld','ld-f')});
     var off=0,cov=main.classList.contains('view-covers');
     if(!cov)[].slice.call(shelf.querySelectorAll('.dg-k')).filter(shown).forEach(function(e){mark(e,off,{f:1})});
-    (cov?cvs:sps).filter(shown).forEach(function(e,i){mark(e,off+i*140,{t:cov?700:600})});
+    (cov?cvs:sps).filter(shown).forEach(function(e,i){mark(e,off+i*100,{t:cov?1100:1000})});
     main.classList.remove('ld-run');void main.offsetWidth;main.classList.add('ld-run');
   }
   addEventListener('resize',fitAll);
