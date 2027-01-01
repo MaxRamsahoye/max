@@ -205,8 +205,41 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 .serif .land-d{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 @media (max-width:760px){.land{place-items:center start}}
 </style>
+<script>
+// the loading screen plays once a visit (not again on coming back to the landing), and not where motion is turned down
+try{if(!sessionStorage.getItem('v4-ldr')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ldg');sessionStorage.setItem('v4-ldr','1')}}catch(e){}
+</script>
+<style>
+/* loading: four books stand on the shelf; the middle two fall apart, against the outer two, into an M */
+#ldr{display:none}
+.ldg #ldr{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .6s ease,visibility .6s}
+.ldg-out #ldr{opacity:0;visibility:hidden}
+.ldr-m{position:relative;width:60px;height:50px;transform:scale(1.6);clip-path:inset(-60% -60% 0 -60%)}
+.ldr-m i{position:absolute;bottom:0;width:10px;height:50px;background:var(--fg);transform-origin:bottom center;opacity:0;animation:ldr-up .35s cubic-bezier(.2,.7,.2,1) forwards}
+.ldr-m .b1{left:0}.ldr-m .b2{left:20px;transform-origin:100% 100%}.ldr-m .b3{left:30px;transform-origin:0 100%}.ldr-m .b4{left:50px;animation-delay:.18s}
+/* the middle two turn on the corner they share, so they meet in the M's point; what dips below the shelf is cut off */
+.ldr-m .b2{animation:ldr-up .35s .06s cubic-bezier(.2,.7,.2,1) forwards,ldr-l .55s .55s cubic-bezier(.5,0,.75,0) forwards}
+.ldr-m .b3{animation:ldr-up .35s .12s cubic-bezier(.2,.7,.2,1) forwards,ldr-r .55s .7s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes ldr-up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes ldr-l{0%{transform:rotate(0)}82%{transform:rotate(-23.5deg)}100%{transform:rotate(-22.5deg)}}
+@keyframes ldr-r{0%{transform:rotate(0)}82%{transform:rotate(23.5deg)}100%{transform:rotate(22.5deg)}}
+.ldg body{overflow:hidden}
+/* the landing comes in as the loading screen leaves */
+.ldg .land-in,.ldg .bar{opacity:0}
+.land-in{transition:opacity .8s ease .15s}.bar{transition:border-color .3s,opacity .8s ease .15s}
+.ldg-out .land-in,.ldg-out .bar{opacity:1}
+</style>
 </head>
 <body>
+<div id="ldr" aria-hidden="true"><div class="ldr-m"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div>
+<script>
+// the loading screen leaves once the books have fallen and the page has loaded, or after 3 seconds at most
+(function(){var d=document.documentElement;if(!d.classList.contains('ldg'))return;var done=false,t0=Date.now();
+  function go(){if(done)return;done=true;d.classList.add('ldg-out');setTimeout(function(){d.classList.remove('ldg','ldg-out');var l=document.getElementById('ldr');if(l)l.remove()},700)}
+  addEventListener('load',function(){setTimeout(go,Math.max(0,1500-(Date.now()-t0)))});setTimeout(go,3000);
+})();
+</script>
+
 <header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="papers.html">The Civilisational Papers</a><a href="v4/#concepts">Concepts</a><a href="v4/#writings">Writings</a><a href="v4/#reading">Reading</a><a href="v4/#contact">Contact</a><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
 <section class="land"><div class="land-in"><h1>Civilisation<br>Theory</h1><p class="land-d">An interdisciplinary theorist oriented towards civilisation: its current condition, macro-history, and long-term future.</p></div></section>
