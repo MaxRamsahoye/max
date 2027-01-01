@@ -209,25 +209,26 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 .land-d{font-size:clamp(18px,1.95vw,30px);line-height:1.35;max-width:31em}
 .serif .land-d{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 /* the four research areas, in turn */
-/* a box along the bottom of the screen in the opposite theme, rising into place; its text starts where the subtitle's does */
-.land-c{--bg:#0a0a0a;--fg:#fff;background:var(--bg);color:var(--fg);padding:clamp(22px,3.6vh,40px) var(--pad) clamp(26px,4.4vh,48px) var(--lx,var(--pad));font-size:clamp(15px,1.15vw,18px);}
+/* a box on the bottom edge of the screen in the opposite theme, rising into place: as wide as the subtitle's column (and a margin either side), its text starting where the subtitle's does */
+.land-c{--bg:#0a0a0a;--fg:#fff;background:var(--bg);color:var(--fg);--bp:clamp(18px,2.6vw,44px);box-sizing:border-box;justify-self:start;margin-left:calc(var(--lx,var(--pad)) - var(--bp));width:calc(var(--rx,100vw) - var(--lx,0px) + var(--bp)*2);max-width:calc(100vw - var(--lx,var(--pad)) + var(--bp));padding:clamp(34px,6vh,68px) var(--bp) clamp(44px,8.5vh,92px);min-height:clamp(200px,32vh,330px);font-size:clamp(15px,1.15vw,18px);}
 .dark .land-c{--bg:#fff;--fg:#0a0a0a}
 .navy .land-c{--bg:#fff;--fg:#002147}
-/* the load-in, in order: the title's two lines rise, then the subtitle, the header, the box from the bottom edge, and what is in the box */
+/* the load-in, in order, over about three seconds: the title's two lines rise, then the subtitle, the header, the box drawn up from the bottom edge, and what is in the box */
 .land h1 .l{display:inline-block}
 html.lj:not(.lin) :is(.land h1 .l,.land-d,.bar,.lc-t,.lc-p){opacity:0}
-html.lj:not(.lin) .land-c{translate:0 100%}
-.lin .land h1 .l{animation:li-up 1s cubic-bezier(.2,.7,.2,1) both}
-.lin .land h1 .l+br+.l{animation-delay:.12s}
-.lin .land-d{animation:li-up2 1s cubic-bezier(.2,.7,.2,1) .34s both}
-.lin .bar{animation:li-fade .8s ease .5s both}
-.lin .land-c{animation:lc-up 1s cubic-bezier(.2,.7,.2,1) .6s both}
-.lin :is(.lc-t,.lc-p){animation:li-up2 .8s cubic-bezier(.2,.7,.2,1) 1.05s both}
-.lin .lc-p{animation-delay:1.15s}
+html.lj:not(.lin) .land-c{clip-path:inset(100% 0 0 0)}
+.lin .land h1 .l{animation:li-up 1.5s cubic-bezier(.2,.7,.2,1) both}
+.lin .land h1 .l+br+.l{animation-delay:.22s}
+.lin .land-d{animation:li-up2 1.4s cubic-bezier(.2,.7,.2,1) .6s both}
+.lin .bar{animation:li-fade 1.2s ease .9s both}
+.lin .land-c{animation:lc-up 1.4s cubic-bezier(.65,0,.25,1) 1.1s both}
+.lin :is(.lc-t,.lc-p){animation:li-up2 1.2s cubic-bezier(.2,.7,.2,1) 2s both}
+.lin .lc-p{animation-delay:2.2s}
 @keyframes li-up{from{opacity:0;translate:0 .32em}to{opacity:1;translate:0 0}}
 @keyframes li-up2{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes li-fade{from{opacity:0}to{opacity:1}}
-@keyframes lc-up{from{translate:0 100%}to{translate:0 0}}
+@keyframes lc-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* (the box is drawn upward from the bottom edge, a wipe rather than a slide) */
 .land{overflow:hidden}
 .lc-t{display:flex;flex-wrap:wrap;gap:6px 1.7em}
 .lc-t button{appearance:none;background:none;border:0;border-radius:0;margin:0;cursor:pointer;position:relative;font:inherit;font-weight:500;color:var(--fg);opacity:.38;padding:0 0 9px;transition:opacity .3s}
@@ -244,7 +245,7 @@ html.lj:not(.lin) .land-c{translate:0 100%}
 .lc-p p.on{opacity:1;translate:0 0;visibility:visible}
 .serif .lc-p p{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;font-size:1.08em}
 @media (prefers-reduced-motion:reduce){.lin :is(.land h1 .l,.land-d,.bar,.land-c,.lc-t,.lc-p){animation:none!important}.land-c.run .lc-t button.on i{animation:none}.lc-p p{transition:none}}
-@media (max-width:760px){.land-c{font-size:clamp(12px,3.9vw,14px)}.lc-k{flex-basis:100%;padding-bottom:0;margin:0}.lc-t{gap:6px clamp(8px,3vw,13px)}.serif .lc-p p{font-size:1.1em}}
+@media (max-width:760px){.land-c{font-size:clamp(12px,3.9vw,14px);min-height:0;padding-top:26px;padding-bottom:30px}.lc-k{flex-basis:100%;padding-bottom:0;margin:0}.lc-t{gap:6px clamp(8px,3vw,13px)}.serif .lc-p p{font-size:1.1em}}
 @media (max-width:760px){.land-in{place-self:center start}}
 </style>
 <script>
@@ -345,7 +346,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   // the T is drawn, then read across a row below its crossbar: the first inked pixel is the stem's left edge
   function stem(){var f=font(h),z=Math.ceil(f[1]);cv.width=z*2;cv.height=z*2;cx.font=f[0];cx.textBaseline='alphabetic';cx.fillStyle='#000';cx.fillText('T',z/2,z*1.5);var y=Math.round(z*1.5-f[1]*.25),row=cx.getImageData(0,y,cv.width,1).data;for(var x=0;x<cv.width;x++)if(row[x*4+3]>128)return x-z/2;return 0}
   function ink(el,ch){cx.font=font(el)[0];return -cx.measureText(ch).actualBoundingBoxLeft}
-  function fit(){p.style.marginLeft='0px';var a=h.getBoundingClientRect().left+stem(),b=p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0]);p.style.marginLeft=(a-b).toFixed(1)+'px';var c=document.querySelector('.land-c');if(c)c.style.setProperty('--lx',(p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0])).toFixed(1)+'px')}
+  function fit(){p.style.marginLeft='0px';var a=h.getBoundingClientRect().left+stem(),b=p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0]);p.style.marginLeft=(a-b).toFixed(1)+'px';var c=document.querySelector('.land-c');if(c){var r=p.getBoundingClientRect();c.style.setProperty('--lx',(r.left+ink(p,p.textContent.trim()[0])).toFixed(1)+'px');c.style.setProperty('--rx',r.right.toFixed(1)+'px')}}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
@@ -354,7 +355,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 (function(){var c=document.querySelector('.land-c');if(!c)return;var t=[].slice.call(c.querySelectorAll('.lc-t button')),p=[].slice.call(c.querySelectorAll('.lc-p p')),i=0,d=document.documentElement;
   function show(k){i=(k+t.length)%t.length;t.forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});p.forEach(function(x,j){x.classList.toggle('on',j===i)});var b=t[i].querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''}
   t.forEach(function(b,j){b.addEventListener('click',function(){show(j)});b.querySelector('i').addEventListener('animationend',function(){if(j===i)show(i+1)})});
-  function go(){setTimeout(function(){c.classList.add('run');show(i)},1300)}
+  function go(){setTimeout(function(){c.classList.add('run');show(i)},2800)}
   if(!d.classList.contains('lin'))new MutationObserver(function(m,o){if(d.classList.contains('lin')){o.disconnect();go()}}).observe(d,{attributes:true,attributeFilter:['class']});else go();
 })();
 </script>
