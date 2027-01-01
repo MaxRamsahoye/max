@@ -10,15 +10,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('v4-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('v4-theme');if(t==='dark'||t==='navy')h.classList.add('dark');if(t==='navy')h.classList.add('navy');if(localStorage.getItem('v4-font')==='serif')h.classList.add('serif')}catch(e){}</script>
 <script>(function(){var h=document.documentElement,l=document.querySelector('link[rel=icon]'),was=null;
-  // the favicon follows the theme: black with white letters in light, white with black letters in dark
-  function f(){var d=h.classList.contains('dark');if(d===was||!l)return;was=d;var bg=d?'#ffffff':'#0a0a0a',fg=d?'#0a0a0a':'#ffffff';
+  // the favicon follows the theme: black with white letters in light, white with black letters in dark, white with navy letters in navy
+  function f(){var n=h.classList.contains('navy'),d=h.classList.contains('dark'),k=n?'n':d?'d':'l';if(k===was||!l)return;was=k;var bg=d?'#ffffff':'#0a0a0a',fg=n?'#002147':d?'#0a0a0a':'#ffffff';
     l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+bg+'"/><text x="50" y="68" font-size="52" font-family="Helvetica, Arial, sans-serif" font-weight="700" fill="'+fg+'" text-anchor="middle">MR</text></svg>')}
   f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']})})()</script>
 <style>
 :root{--barh:clamp(64px,5vw,84px);--bg:#fff;--fg:#0a0a0a;--mute:var(--fg);--faint:var(--fg);--line:#e6e6e6;--accent:#a3112d;--pad:clamp(20px,3.9vw,56px);--gap:clamp(16px,1.7vw,24px)}
 .dark{--bg:#0a0a0a;--fg:#f2f2f2;--mute:var(--fg);--faint:var(--fg);--line:#242424;--accent:#e0455e}
+.navy{--bg:#002147;--fg:#ffffff;--line:#1d3d63;--accent:#ff7a8e}
+/* body text in the serif, when chosen in the controls */
+@font-face{font-family:'ET Bembo';src:url('../fonts/et-book/et-book-roman-line-figures.woff') format('woff');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'ET Bembo';src:url('../fonts/et-book/et-book-display-italic-old-style-figures.woff') format('woff');font-weight:300 900;font-style:italic;font-display:swap}
+@font-face{font-family:'ET Bembo';src:url('../fonts/et-book/et-book-semi-bold-old-style-figures.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+.serif :is(.lede,.intro,.big,.hero .row .d,.cols4 p:not(.k),.r-s,.def,.def p,.epi,.prose,.cat-d,.dd p,.sp-od,.sp-os,.cv-def,.ps){font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barh) + 8px)}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -35,7 +41,20 @@ em{font-style:italic}
 .bar nav a:hover,.bar nav a.cur,.bar button:hover{color:var(--fg)}
 .bar nav a.cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bar button{font:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px}
-.bar button i{width:.72em;height:.72em;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+/* the theme button as in v3: a disc of the current theme's colour */
+.bar #theme i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:var(--bg);transition:transform .3s ease,background-color .4s ease}
+.bar #theme:hover i{transform:scale(1.15)}
+/* controls: hovering shows the body-text font */
+.ctl{position:relative;display:flex;align-items:center}
+.bar .ctl-b{padding:2px;color:var(--fg)}
+.ctl-b svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.ctl-m{position:absolute;top:100%;right:-10px;margin-top:12px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--fg);white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:2}
+.ctl-m::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:14px}
+.ctl:hover .ctl-m,.ctl:focus-within .ctl-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.ctl-l{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:8px}
+.bar .ctl-m button{font-size:13px;padding:6px 10px;color:var(--fg);border:1px solid transparent}
+.bar .ctl-m button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bar .ctl-m button[data-font="serif"]{font-family:'ET Bembo',Georgia,serif;font-size:15px;line-height:1}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:calc(var(--barh) + 32px) var(--pad) var(--pad)}
@@ -163,7 +182,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><button type="button" id="theme" aria-label="Toggle dark mode"><i></i></button></nav></header>
+<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="#papers">Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><button type="button" class="ctl-b" aria-label="Display controls"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></button><span class="ctl-m" role="group" aria-label="Body text"><span class="ctl-l">Text</span><button type="button" data-font="sans" aria-pressed="true">Sans</button><button type="button" data-font="serif" aria-pressed="false">Serif</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
 <section class="hero">
 <h1>Civilisation<br>Theory</h1>
@@ -199,7 +218,11 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <script>
 (function(){
   var d=document.documentElement;d.classList.add('js');
-  document.getElementById('theme').addEventListener('click',function(){var on=d.classList.toggle('dark');try{localStorage.setItem('v4-theme',on?'dark':'light')}catch(e){}});
+  // three themes in turn: light, dark, navy
+  document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');try{localStorage.setItem('v4-theme',n)}catch(e){}});
+  // the body text's font, from the controls
+  var fb=[].slice.call(document.querySelectorAll('[data-font]'));function setFont(f){d.classList.toggle('serif',f==='serif');fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.font===f))});try{localStorage.setItem('v4-font',f)}catch(e){}dispatchEvent(new Event('resize'))}
+  fb.forEach(function(b){b.addEventListener('click',function(){setFont(b.dataset.font)})});fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.font===(d.classList.contains('serif')?'serif':'sans')))});
   addEventListener('keydown',function(e){if(e.key==='t'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||'')))document.getElementById('theme').click()});
   var bar=document.getElementById('bar');var onS=function(){bar.classList.toggle('on',scrollY>8)};addEventListener('scroll',onS,{passive:true});onS();
   // reveal
