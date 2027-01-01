@@ -270,10 +270,11 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     // time fraction at which the peel ease (.3,.1,.25,1) has covered y of its distance: a book shows once it has cleared the right edge of its row's first, so its peel is timed to clear it on the beat
     function frac(y){var lo=0,hi=1,u=0,bz=function(a,b,t){var m=1-t;return 3*m*m*t*a+3*m*t*t*b+t*t*t};for(var j=0;j<30;j++){u=(lo+hi)/2;if(bz(.1,1,u)<y)lo=u;else hi=u}return bz(.3,.25,u)}
     // a row at a time: its first book slides in from the left edge carrying the rest of the row beneath it; they peel out from under it one after another while it is still travelling, so there is no wait; each row is in place before the next begins
-    var lead=null,lx=0,d0=0,end=0,k=0;
+    var lead=null,lx=0,d0=0,end=0,k=0,ri=0;
+    // on phones every book is its own row: a short stagger down the list instead of waiting for each row
     bks.forEach(function(e,i){
       var r=e.getBoundingClientRect();
-      if(!lead||Math.abs(r.top-lead.top)>2){lead=r;d0=end;k=0;lx=edge-r.right-2}else k++;
+      if(!lead||Math.abs(r.top-lead.top)>2){lead=r;d0=wide.matches?end:(ri++)*90;k=0;lx=edge-r.right-2}else k++;
       var D=lead.left-r.left,pd=k?Math.round(d0+E1+(k-1)*S-frac(Math.max(0,lead.width-r.width)/-D)*T):d0;e.classList.add('ld');
       e.style.setProperty('--lx',lx+'px');e.style.setProperty('--ld',d0);e.style.setProperty('--lt',LT);
       e.style.setProperty('--dx',(k?lead.left-r.left:0)+'px');e.style.setProperty('--d',pd);e.style.setProperty('--t',k?T:1);
