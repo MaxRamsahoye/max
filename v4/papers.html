@@ -45,6 +45,13 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .vw{flex:none}
 .tools button{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
 .tools button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+/* the filters: square, unframed, each led by its papers' colours; the view toggle square and framed */
+.tools button{border-radius:0}
+.flt button{border:0;padding:10px 12px 10px 10px;align-items:center;gap:10px}
+.flt{gap:4px}
+.sw{display:inline-flex;gap:2px;flex:none}
+.sw i{display:block;width:9px;height:18px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)}
+.sw.all i{width:3px}
 .flt .c{font-variant-numeric:tabular-nums;font-size:11px}
 
 /* spines: four domains of three; the spine under the pointer opens */
@@ -112,7 +119,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .top h1{font-size:clamp(38px,min(3.3vw,6vh),60px);line-height:.95}
   .tools{flex:1 1 auto;flex-direction:column;justify-content:space-between;gap:24px;margin:0}
   .flt{flex-direction:column;align-items:flex-start}
-  .flt button{text-align:left;line-height:1.25;max-width:100%}
+  .flt button{text-align:left;line-height:1.25;width:100%}
+  .flt{width:100%}
   .stage{min-height:0;border-top:0}
 }
 /* load-in, as in v3: the heading rises, then the spines or covers rise onto the shelf one after another */
@@ -151,7 +159,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
 <main id="main">
 <aside class="side"><div class="top"><h1>The Civilisational Papers</h1>
 <p class="lede">A collection of twelve papers situated across four interrelated domains of research – metatheory, the metacrisis, macrohistory &amp; civilisational mechanics, and civilisation design &amp; transition.</p></div>
-<div class="tools"><div class="flt" role="group" aria-label="Show papers by domain"><button type="button" data-f="all" aria-pressed="true">All <span class="c">12</span></button><button type="button" data-f="metatheory" aria-pressed="false"><span class="n">I</span>Metatheory</button><button type="button" data-f="metacrisis" aria-pressed="false"><span class="n">II</span>The Metacrisis</button><button type="button" data-f="macrohistory" aria-pressed="false"><span class="n">III</span>Macrohistory &amp; Civilisational Mechanics</button><button type="button" data-f="design" aria-pressed="false"><span class="n">IV</span>Civilisation Design &amp; Transition</button></div><div class="vw" role="group" aria-label="View the papers as"><button type="button" data-v="spines" aria-pressed="true">Spines</button><button type="button" data-v="covers" aria-pressed="false">Covers</button></div></div></aside>
+<div class="tools"><div class="flt" role="group" aria-label="Show papers by domain"><button type="button" data-f="all" aria-pressed="true"><span class="sw all" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>All <span class="c">12</span></button><button type="button" data-f="metatheory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0a2d1b"></i><i style="background:#e8b10e"></i><i style="background:#1d1135"></i></span>Metatheory</button><button type="button" data-f="metacrisis" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#a50e2d"></i><i style="background:#d9352b"></i><i style="background:#03130a"></i></span>The Metacrisis</button><button type="button" data-f="macrohistory" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#000000"></i><i style="background:#0d1330"></i><i style="background:#1d2a3a"></i></span>Macrohistory &amp; Civilisational Mechanics</button><button type="button" data-f="design" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:#0e5a5a"></i><i style="background:#ee8058"></i><i style="background:#15803d"></i></span>Civilisation Design &amp; Transition</button></div><div class="vw" role="group" aria-label="View the papers as"><button type="button" data-v="spines" aria-pressed="true">Spines</button><button type="button" data-v="covers" aria-pressed="false">Covers</button></div></div></aside>
 <div class="stage" id="stage"><div class="shelf" id="shelf"><div class="dg" data-d="metatheory"><button type="button" class="dg-k" data-f="metatheory" title="Show only Metatheory"><span class="n">I</span><span class="l">Metatheory</span></button><div class="dg-s"><a class="sp about" href="https://maxramsahoye.github.io/civilisationtheory.map/#metatheory" target="_blank" rel="noopener">
 <span class="sp-n">I</span><span class="sp-t">About</span>
 <span class="sp-o"><span class="sp-k">Domain I · About</span><span class="sp-ot">Metatheory</span><span class="sp-od"><em>Metatheory</em> is theory about theories: the study of the frameworks, assumptions and methods through which the world is understood, and of how different theories relate, conflict and might be integrated. It gathers the sciences of systems, evolution and strategy, the critical tradition, theories of technology and the study of replicators.</span><span class="sp-go">On the map <span aria-hidden="true">↗</span></span></span></a><a class="sp open" href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" style="--cv:#0a2d1b;--ink:#8dd9aa">
