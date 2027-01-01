@@ -410,5 +410,35 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   document.fonts&&document.fonts.ready.then(fitAll);
 })();
 </script>
+<style>
+/* phones: the menu's links sit behind a Menu button and open as a full-screen list */
+.mnu{display:none}
+.mpan{display:none}
+@media (max-width:760px){
+  .bar .mnu{display:flex;font-size:14px;font-weight:500;color:var(--fg);padding:6px 0;margin-left:6px;min-width:3.2em;justify-content:flex-end}
+  .mpan{position:fixed;inset:var(--barh) 0 0 0;z-index:9;display:flex;flex-direction:column;padding:16px var(--pad) var(--pad);background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .nav-open .mpan{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+  .mpan a{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid var(--fg);font-size:clamp(24px,7vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--fg);text-decoration:none}
+  .mpan a:last-child{border-bottom:1px solid var(--fg)}
+  .mpan a span{font-size:11px;font-weight:500;letter-spacing:.08em;min-width:1.8em}
+  .mpan a.cur{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .nav-open,.nav-open body{overflow:hidden}
+  .nav-open .bar{background:var(--bg)}
+}
+</style>
+<script>
+(function(){var d=document.documentElement,nav=document.querySelector('.bar nav');if(!nav)return;
+  var links=[].slice.call(nav.querySelectorAll(':scope > a'));if(!links.length)return;
+  var b=document.createElement('button');b.type='button';b.className='mnu';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mpan');b.textContent='Menu';nav.appendChild(b);
+  var p=document.createElement('nav');p.className='mpan';p.id='mpan';p.setAttribute('aria-label','Menu');
+  links.forEach(function(a,i){var c=document.createElement('a');c.href=a.getAttribute('href');if(a.classList.contains('cur'))c.className='cur';c.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+a.textContent;p.appendChild(c)});
+  document.body.appendChild(p);
+  function set(o){d.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'Close':'Menu'}
+  b.addEventListener('click',function(){set(!d.classList.contains('nav-open'))});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  matchMedia('(max-width:760px)').addEventListener('change',function(m){if(!m.matches)set(false)});
+})();
+</script>
 </body>
 </html>
