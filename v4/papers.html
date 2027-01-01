@@ -294,7 +294,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   // the two views, remembered
   var vbtn=[].slice.call(document.querySelectorAll('[data-v]'));
   function setV(v,keep){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(keep!==false)try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers();fitSide()}
-  vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was){var t=play();if(b.dataset.v==='spines')cycle(t)}})});
+  vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was){var t=play();if(b.dataset.v==='spines'&&wide.matches&&motion){var f0=sps.filter(shown)[0];if(f0){shelf.classList.add('nt');open(f0);fit();requestAnimationFrame(function(){requestAnimationFrame(function(){shelf.classList.remove('nt')})});t=play()}cycle(t)}}})});
   // the intro (wide screens, no domain in the address, motion allowed): the spines load in, open one after another, then the shelf turns to its covers
   var intro=!location.hash&&wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;  // a fresh visit starts on the spines
   if(!intro)try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
