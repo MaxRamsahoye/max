@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{var h=document.documentElement,t=localStorage.getItem('v4-theme');if(t==='dark'||t==='navy')h.classList.add('dark');if(t==='navy')h.classList.add('navy');if(localStorage.getItem('v4-font')!=='sans')h.classList.add('serif')}catch(e){}</script>
 <script>(function(){var h=document.documentElement,l=document.querySelector('link[rel=icon]'),was=null;
-  // the favicon follows the theme: black with white letters in light, white with black letters in dark, white with navy letters in navy
-  function f(){var n=h.classList.contains('navy'),d=h.classList.contains('dark'),k=n?'n':d?'d':'l';if(k===was||!l)return;was=k;var bg=d?'#ffffff':'#0a0a0a',fg=n?'#002147':d?'#0a0a0a':'#ffffff';
+  // the favicon follows the theme: black with white letters in light, white with black letters in dark, navy with white letters in navy
+  function f(){var n=h.classList.contains('navy'),d=h.classList.contains('dark'),k=n?'n':d?'d':'l';if(k===was||!l)return;was=k;var bg=n?'#002147':d?'#ffffff':'#0a0a0a',fg=n?'#ffffff':d?'#0a0a0a':'#ffffff';
     l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="'+bg+'"/><text x="50" y="74" font-size="70" font-family="Helvetica, Arial, sans-serif" font-weight="700" fill="'+fg+'" text-anchor="middle">M</text></svg>')}
   f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']})})()</script>
 <style>
