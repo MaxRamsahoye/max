@@ -141,6 +141,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .sp.about .sp-od{font-size:clamp(14px,1.05vw,16px);max-width:40em}.sp.about .sp-od+.sp-od{margin-top:10px}
 .sp-go{margin-top:clamp(22px,4vh,40px);align-self:flex-start;max-width:100%;overflow-wrap:break-word;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid currentColor}
 .sp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (min-width:901px){.shelf.filtered,.shelf.doms{align-self:center}}
 .shelf.filtered .dg:not(.on){display:none}
 .shelf.filtered .sp.about{display:block}
 .sp-tn{display:none}
@@ -294,8 +295,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     var h=44;ks.forEach(function(k){probe.innerHTML=k.innerHTML;h=Math.max(h,Math.ceil(probe.getBoundingClientRect().height))});probe.remove();
     shelf.style.setProperty('--kh',h+'px');
   }
-  // the open spine: on All what eleven closed spines leave; on a domain or the Domains page halfway between that and all the room the closed spines leave; measured from the narrowest closed one (one that has just closed is still shrinking)
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var ob=Math.max(0,Math.floor(shelf.clientWidth-cw*11-bw));if(vis.length<12)ob=Math.floor((ob+Math.max(0,shelf.clientWidth-cw*(vis.length-1)-bw))/2);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}}
+  // the open spine: on All what eleven closed spines leave; on a domain or the Domains page a quarter of the way from that to all the room the closed spines leave (the shelf then stands centred); measured from the narrowest closed one (one that has just closed is still shrinking)
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=Math.min.apply(null,vis.filter(function(x){return !x.classList.contains('open')}).map(function(x){return parseFloat(getComputedStyle(x).flexBasis)}))+bw;var W=wide.matches?shelf.parentElement.clientWidth-1:shelf.clientWidth,ob=Math.max(0,Math.floor(W-cw*11-bw));if(vis.length<12)ob=Math.floor(ob*.75+Math.max(0,W-cw*(vis.length-1)-bw)*.25);shelf.style.setProperty('--ob',ob+'px');shelf.style.setProperty('--openw',ob+'px')}}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
