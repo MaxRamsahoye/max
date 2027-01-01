@@ -389,14 +389,15 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   }
   addEventListener('resize',fitAll);
   // the cycle (wide screens, motion allowed): on entering a page, or turning to the spines, its spines open one after another, then it turns to its covers; the timer beside the view toggle fills over each step; the pointer on the shelf holds it, moving off carries on; a click, key, scroll or touch ends it
-  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=3600,cy={on:false,hold:false,timer:0,left:0,t0:0};
+  // each spine's turn: 3s on a domain or the Domains page, 2s on All, which has twelve to go through
+  var tmr=document.getElementById('tmr'),ti=tmr.firstChild,STEP=function(n){return n>=12?2000:3000},cy={on:false,hold:false,timer:0,left:0,t0:0};
   var motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tbar(ms){tmr.classList.remove('run');tmr.style.setProperty('--dur',ms);void ti.offsetWidth;tmr.classList.add('run')}
   function go(){cy.t0=Date.now();cy.timer=setTimeout(step,cy.left)}
   function next(ms){cy.left=ms;tbar(ms);if(!cy.hold)go()}
   function step(){var vis=sps.filter(shown),i=vis.indexOf(shelf.querySelector('.sp.open'))+1;
     if(i>=vis.length)i=0;
-    open(vis[i]);fit();next(STEP)}
+    open(vis[i]);fit();next(STEP(vis.length))}
   function cycle(wait){cstop();if(!wide.matches||!motion||main.classList.contains('view-covers'))return;cy.on=true;cy.hold=shelf.matches(':hover');tmr.classList.toggle('hold',cy.hold);tmr.classList.add('on');next((wait||0)+400)}
   function cstop(){cy.on=false;cy.hold=false;clearTimeout(cy.timer);tmr.classList.remove('on','run','hold')}
   shelf.addEventListener('mouseenter',function(){if(!cy.on||cy.hold)return;cy.hold=true;clearTimeout(cy.timer);cy.left=Math.max(0,cy.left-(Date.now()-cy.t0));tmr.classList.add('hold')});
