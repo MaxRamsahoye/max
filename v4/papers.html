@@ -23,7 +23,7 @@ em{font-style:italic}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* bar */
-.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;height:var(--barh);padding:0 var(--pad);font-size:clamp(13px,1.05vw,17px);font-weight:500;letter-spacing:.005em;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;height:var(--barh);padding:0 var(--pad);font-size:clamp(13px,calc(6.5px + .525vw),15px);font-weight:500;letter-spacing:.005em;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .bar.on{border-bottom-color:var(--line)}
 .bar nav{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center}
 .bar nav a,.bar button{color:var(--mute);transition:color .2s}
@@ -97,7 +97,7 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .cv:hover .cv-t,.cv:focus-visible .cv-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .cv:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px) var(--pad) clamp(28px,2.8vw,44px);font-size:clamp(13px,1.05vw,17px);font-weight:500;color:var(--fg);border-top:1px solid var(--fg)}
+footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px) var(--pad) clamp(28px,2.8vw,44px);font-size:clamp(12.5px,calc(6px + .525vw),14.5px);font-weight:500;color:var(--fg);border-top:1px solid var(--fg)}
 
 @media (min-width:1200px){
   main{display:grid;grid-template-columns:clamp(280px,22vw,420px) minmax(0,1fr);column-gap:clamp(28px,3vw,48px);height:100vh;height:100svh;min-height:640px}
@@ -108,6 +108,13 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   .flt button{text-align:left;line-height:1.25;max-width:100%}
   .stage{min-height:0;border-top:0}
 }
+/* load-in, as in v3: the heading rises, then the spines or covers rise onto the shelf one after another */
+.ld-run .ld{animation:ld-in calc(var(--t,900) * 1ms) cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 1ms + 60ms)}
+.ld-run .ld.ld-f{animation-name:ld-fade;animation-duration:1.1s}
+@keyframes ld-in{from{opacity:0;transform:translateY(calc(var(--y,16) * 1px)) scale(var(--s,1))}}
+@keyframes ld-fade{from{opacity:0}}
+.ld-run .dg-s{overflow:clip}.ld-run .covers{overflow:clip;overflow-clip-margin:2px}
+@media (prefers-reduced-motion:reduce){.ld-run .ld{animation:none}}
 /* narrow windows: the shelf stands up as a list; the covers two to a row */
 @media (max-width:900px){
   main{min-height:0}
@@ -206,12 +213,12 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     fit();fitCovers();
     if(push!==false)history.replaceState(null,'',f==='all'?location.pathname:'#'+f);
   }
-  fbtn.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
+  fbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setF(b.dataset.f);if(!was)play()})});
   addEventListener('hashchange',function(){setF(location.hash.slice(1),false)});
   // the two views, remembered
   var vbtn=[].slice.call(document.querySelectorAll('[data-v]'));
   function setV(v){main.classList.toggle('view-covers',v==='covers');vbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});try{localStorage.setItem('shelf-view',v)}catch(e){}fit();fitCovers()}
-  vbtn.forEach(function(b){b.addEventListener('click',function(){setV(b.dataset.v)})});
+  vbtn.forEach(function(b){b.addEventListener('click',function(){var was=b.getAttribute('aria-pressed')==='true';setV(b.dataset.v);if(!was)play()})});
   try{if(localStorage.getItem('shelf-view')==='covers')setV('covers')}catch(e){}
   function fitCovers(){
     if(matchMedia('(max-width:900px)').matches||!main.classList.contains('view-covers')){covers.style.removeProperty('--cw');covers.style.removeProperty('--cols');return}
@@ -222,8 +229,19 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     cvs.filter(function(c){return c.classList.contains('about')&&shown(c)}).forEach(function(c){var d=c.querySelector('.cv-def');d.style.removeProperty('font-size');var f=parseFloat(getComputedStyle(d).fontSize);while(c.scrollHeight>c.clientHeight+1&&f>9){f-=.5;d.style.fontSize=f+'px'}});
   }
   var fitAll=function(){fit();fitCovers()};
+  // load-in (v3's timings): the heading's parts 90ms apart, the buttons fading in, then each spine or cover 140ms after the last, rising 90px over 1.6s; switching the view or the domain plays it again
+  var side=[].slice.call(document.querySelectorAll('.top > *')),tools=[].slice.call(document.querySelectorAll('.tools > *'));
+  function mark(el,d,o){el.classList.add('ld');el.classList.toggle('ld-f',!!o.f);el.style.setProperty('--d',d);el.style.setProperty('--y',o.y==null?16:o.y);el.style.setProperty('--t',o.t||900);el.style.setProperty('--s',o.s||1)}
+  function play(first){
+    [].slice.call(main.querySelectorAll('.ld')).forEach(function(e){e.classList.remove('ld','ld-f')});
+    if(first){side.forEach(function(e,i){mark(e,i*90,{})});tools.forEach(function(e){mark(e,200,{f:1})})}
+    var off=first?220:0,cov=main.classList.contains('view-covers');
+    if(!cov)[].slice.call(shelf.querySelectorAll('.dg-k')).filter(shown).forEach(function(e){mark(e,off,{f:1})});
+    (cov?cvs:sps).filter(shown).forEach(function(e,i){mark(e,off+i*140,cov?{y:90,s:.97,t:1600}:{y:90,t:1600})});
+    main.classList.remove('ld-run');void main.offsetWidth;main.classList.add('ld-run');
+  }
   addEventListener('resize',fitAll);
-  if(location.hash)setF(location.hash.slice(1),false);fitAll();document.fonts&&document.fonts.ready.then(fitAll);
+  if(location.hash)setF(location.hash.slice(1),false);fitAll();play(true);document.fonts&&document.fonts.ready.then(fitAll);
 })();
 </script>
 </body>

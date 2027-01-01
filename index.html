@@ -38,7 +38,7 @@ em{font-style:italic}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* bar */
-.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;height:var(--barh);padding:0 var(--pad);font-size:clamp(13px,1.05vw,17px);font-weight:500;letter-spacing:.005em;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;height:var(--barh);padding:0 var(--pad);font-size:clamp(13px,calc(6.5px + .525vw),15px);font-weight:500;letter-spacing:.005em;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .bar.on{border-bottom-color:var(--line)}
 .bar nav{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center}
 .bar nav a,.bar button{color:var(--mute);transition:color .2s}
@@ -141,7 +141,7 @@ a.r:hover .r-a{color:var(--accent);transform:translate(2px,-2px)}
 .mail{display:flex;align-items:baseline;justify-content:space-between;gap:24px;width:100%;background:none;border:0;color:inherit;cursor:pointer;text-align:left;font:600 clamp(26px,3.9vw,60px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.045em;padding:0 0 clamp(32px,5vh,48px);overflow-wrap:anywhere}
 .mail .copy{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);flex:none;transition:color .2s}
 .mail:hover .copy{color:var(--accent)}
-footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px) var(--pad) clamp(28px,2.8vw,44px);font-size:clamp(13px,1.05vw,17px);font-weight:500;color:var(--fg);border-top:1px solid var(--fg);margin-top:clamp(48px,8vh,96px)}
+footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px) var(--pad) clamp(28px,2.8vw,44px);font-size:clamp(12.5px,calc(6px + .525vw),14.5px);font-weight:500;color:var(--fg);border-top:1px solid var(--fg);margin-top:clamp(48px,8vh,96px)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
