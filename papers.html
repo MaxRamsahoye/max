@@ -63,15 +63,17 @@ main{padding:calc(var(--barh) + 16px) var(--pad) 0;min-height:max(680px,100vh);m
 .shelf{--spw:clamp(44px,4.4vw,68px);--spw:round(clamp(44px,4.4vw,68px),1px);flex:1 1 0;display:flex;min-height:0;border-left:1px solid var(--fg)}
 @media (min-width:901px){.shelf:not(.filtered) .dg:last-of-type .dg-k,.shelf.filtered .dg.on .dg-k{border-right:1px solid var(--fg)}}
 .dg{display:flex;flex-direction:column;flex:0 0 auto;min-width:0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
-.dg:has(.open){flex:1 1 auto}
 .dg-k{display:flex;gap:10px;align-items:baseline;height:44px;padding:12px 10px 0 12px;font:inherit;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);white-space:nowrap;overflow:hidden;background:none;border:0;border-top:1px solid var(--fg);cursor:pointer;text-align:left;width:100%}
 .dg-k .l{min-width:0;overflow-wrap:break-word;line-height:1.3}
 .dg-k{white-space:normal;height:var(--kh,44px);padding-bottom:10px}
 .dg-k:hover .l{text-decoration:underline;text-underline-offset:3px}
 .dg-k:focus-visible{outline-offset:-2px}
 .dg:not(:has(.open)) .dg-k{width:calc(var(--spw)*3)}
+/* groups are always exactly as wide as their spines: the open spine is given its width directly, so moving it into another group slides smoothly with no gap */
+@media (min-width:901px){.dg .dg-k,.dg:not(:has(.open)) .dg-k{width:0;min-width:100%}.sp.open{flex-basis:var(--ob,var(--openw));flex-grow:0}.shelf.filtered .dg.on{flex:1 1 auto}.shelf.filtered .sp.open{flex-grow:1}}
 .dg-s{flex:1 1 auto;display:flex;min-height:0}
-.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border:1px solid var(--fg);border-left:0;background:var(--cv);color:var(--ink);outline:none;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.sp{position:relative;flex:0 0 var(--spw);min-width:0;overflow:hidden;border:1px solid var(--fg);border-left:0;background:var(--cv);color:var(--ink);outline:none;transition:flex-basis .6s cubic-bezier(.2,.7,.2,1)}
+.shelf.nt .sp,.shelf.nt .dg{transition:none}
 .sp.about{--cv:var(--fg);--ink:var(--bg);display:none}
 .dark .sp,.dark .cv{background:var(--cvd,var(--cv))}
 .sp.open{flex-grow:1}
@@ -221,7 +223,7 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
     var h=44;ks.forEach(function(k){probe.innerHTML=k.innerHTML;h=Math.max(h,Math.ceil(probe.getBoundingClientRect().height))});probe.remove();
     shelf.style.setProperty('--kh',h+'px');
   }
-  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px')}
+  function fit(){fitK();var vis=sps.filter(shown);if(!vis.length)return;var c=vis.filter(function(x){return !x.classList.contains('open')})[0];var s=c?c.getBoundingClientRect().width:0;shelf.style.setProperty('--openw',Math.max(280,shelf.clientWidth-s*(vis.length-1)-12)+'px');if(c){var cs=getComputedStyle(c),bw=cs.boxSizing==='border-box'?0:parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth),cw=parseFloat(cs.flexBasis)+bw;shelf.style.setProperty('--ob',Math.max(0,Math.floor(shelf.clientWidth-cw*(vis.length-1)-bw))+'px')}}
   function open(sp){if(sp.classList.contains('open'))return;sps.forEach(function(x){x.classList.toggle('open',x===sp)})}
   var wide=matchMedia('(min-width:901px)');
   sps.forEach(function(sp){
@@ -236,6 +238,8 @@ footer{display:flex;justify-content:space-between;padding:clamp(24px,2.4vw,36px)
   function setF(f,push){
     if(!groups.some(function(g){return g.dataset.d===f}))f='all';
     fbtn.forEach(function(b){if(b.closest('.flt'))b.setAttribute('aria-pressed',String(b.dataset.f===f))});
+    // a filter change relays the shelf at once (the load-in replays), so the width change is not animated
+    shelf.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){shelf.classList.remove('nt')})});
     shelf.classList.toggle('filtered',f!=='all');covers.classList.toggle('filtered',f!=='all');
     groups.forEach(function(g){g.classList.toggle('on',f==='all'||g.dataset.d===f)});
     cvs.forEach(function(c){c.classList.toggle('on',f==='all'||c.dataset.d===f)});
