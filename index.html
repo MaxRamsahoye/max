@@ -257,6 +257,62 @@ html.lj .land-c:not(.seen) :is(.ix-ks,.ix-g){opacity:0}
 /* phones: the four names in a row, the current description below them */
 @media (max-width:760px){.ix{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ix-c{padding-top:12px}.ix-n{display:none}.ix-h{font-size:clamp(11.5px,3.5vw,14px);margin:0}.ix-p{display:none}.ix-m{display:grid;margin-top:22px;font-size:17px}.serif .ix-m{font-size:19px}.ix-k{font-size:13px}.ix-k:not(.on){display:none}.ix-ks{margin-bottom:14px}}
 @media (max-width:760px){.land-in{place-self:center start;padding-bottom:64px}}
+/* ---- landing 2.0: a tab on the left in the opposite theme – name, photo, heading and subtitle, an overview, the menu – and the index beside it ---- */
+:root{--tb:#0a0a0a;--tf:#fff;--pg:#fff;--tg:clamp(10px,1vw,16px);--tabw:clamp(330px,29vw,440px);--tp:clamp(22px,2vw,32px)}
+.dark{--tb:#fff;--tf:#0a0a0a;--pg:#0a0a0a}
+.navy{--tb:#fff;--tf:#002147;--pg:#002147}
+.side{background:var(--tb);color:var(--tf);border-radius:18px;--fg:var(--tf);--bg:var(--tb)}
+.side-in{display:flex;flex-direction:column;gap:clamp(12px,1.75vh,18px);padding:var(--tp)}
+.side-n{font-size:15px;font-weight:500;line-height:30px;letter-spacing:.005em;align-self:flex-start}
+.side-p{margin:0;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--tf) 8%,transparent)}
+.side-p img{display:block;width:100%;height:clamp(140px,22vh,300px);object-fit:cover;object-position:50% 40%}
+.side .land-k{font-size:clamp(14px,1vw,16px);margin:0 0 clamp(6px,1vh,12px);opacity:.75}
+.side h1{font-size:clamp(36px,3.3vw,56px);font-weight:600;letter-spacing:-.05em;line-height:.9;margin:0 0 0 -.03em}
+.side h1 .l{display:inline-block}
+.side .land-d{font-size:clamp(17px,1.32vw,22px);line-height:1.22;max-width:none;margin:0}
+.side-o{font-size:clamp(13.5px,.93vw,15px);line-height:1.48;color:color-mix(in srgb,var(--tf) 66%,transparent);margin:0}
+.serif .side-o{font-family:'ET Bembo',Georgia,'Times New Roman',serif;font-size-adjust:.5;letter-spacing:0;font-size:clamp(14.5px,1.02vw,16px);line-height:1.4}
+.side-nav{margin-top:auto;display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--tf) 22%,transparent)}
+.side-nav a{display:flex;gap:14px;align-items:baseline;padding:clamp(6px,.85vh,10px) 0;font-size:14.5px;font-weight:500;border-bottom:1px solid color-mix(in srgb,var(--tf) 22%,transparent);opacity:.8;transition:opacity .2s,padding .3s cubic-bezier(.2,.7,.2,1)}
+.side-nav a span{font-size:12px;opacity:.55;min-width:1.4em}
+.side-nav a:hover,.side-nav a.cur{opacity:1;padding-left:6px}
+.side-nav a.cur::after{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:auto;align-self:center}
+/* the index beside the tab, in the page's own theme */
+.land{display:block}
+.land-c,.dark .land-c,.navy .land-c{--bg:var(--pg);--fg:inherit;background:none;color:inherit}
+.land-c.seen .ix-ks{animation-delay:.55s}.land-c.seen .ix-g{animation-delay:.7s}
+/* desktop: the tab is fixed down the left edge, the page scrolls beside it; the controls sit in the tab's top corner */
+@media (min-width:1001px){
+  :root{--barh:0px}
+  body{padding-left:calc(var(--tabw) + var(--tg))}
+  .side{position:fixed;z-index:11;top:var(--tg);left:var(--tg);bottom:var(--tg);width:var(--tabw);overflow-y:auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side-in{min-height:100%}
+  .bar{inset:auto;top:var(--tg);left:var(--tg);width:var(--tabw);height:auto;z-index:12;padding:var(--tp) var(--tp) 0;justify-content:flex-end;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;pointer-events:none;--fg:var(--tf);--mute:var(--tf)}
+  .bar>a,.bar nav>a,.bar .mnu{display:none!important}
+  .bar nav{pointer-events:auto;height:30px;gap:16px}
+  .bar #theme i{background:var(--pg);border-color:color-mix(in srgb,var(--tf) 45%,transparent)}
+  .land-c{padding:clamp(48px,8vh,96px) var(--pad)}
+  .sh{top:32px}
+}
+/* the index's four columns two by two when the room beside the tab is narrow */
+@media (min-width:1001px) and (max-width:1320px){.ix{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(18px,2.4vh,26px)}}
+/* tablets and phones: the tab is the first thing under the header, the menu stays in the header */
+@media (max-width:1000px){
+  .side{margin:calc(var(--barh) + 6px) var(--tg) 0}
+  .side-n,.side-nav{display:none}
+  .side-p img{height:auto;aspect-ratio:1000/796}
+  .side h1{font-size:clamp(40px,11vw,64px)}
+  .land-c{min-height:auto;padding-top:clamp(48px,9vh,80px);padding-bottom:clamp(48px,9vh,80px)}
+}
+/* the load-in: the tab, then what is in it, one after another, then the controls and the index */
+html.lj:not(.lin) :is(.side,.side-in>*,.bar){opacity:0}
+.lin .side{animation:li-fade 1s ease both}
+.lin .side-in>*{animation:li-up 1.2s cubic-bezier(.2,.7,.2,1) both}
+.lin .side-in>:nth-child(1){animation-delay:.15s}.lin .side-in>:nth-child(2){animation-delay:.25s}.lin .side-in>:nth-child(3){animation-delay:.38s}.lin .side-in>:nth-child(4){animation-delay:.5s}.lin .side-in>:nth-child(5){animation-delay:.62s}.lin .side-in>:nth-child(6){animation-delay:.74s}
+.lin .side :is(.land-k,h1 .l,.land-d){animation:none}
+.lin .bar{animation:li-fade 1s ease .8s both}
+@media (prefers-reduced-motion:reduce){.lin :is(.side,.side-in>*,.bar){animation:none!important;opacity:1!important}}
 </style>
 <script>
 // 'lj': the page's load-in will run (until it begins, its elements wait unseen)
@@ -295,7 +351,15 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 
 <header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="papers.html">The Civilisational Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
 <main id="top">
-<section class="land"><div class="land-in"><p class="land-k">Advancing</p><h1><span class="l">Civilisation</span><br><span class="l">Theory</span></h1><p class="land-d">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p></div><a class="land-x" href="#index" aria-label="Scroll down"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v25M2 18l8 8 8-8"/></svg></a><div class="land-c" id="index"><div class="ix-ks" role="tablist" aria-label="Indexes"><button class="ix-k on" role="tab" aria-selected="true">The Civilisation Research Paradigm</button><button class="ix-k" role="tab" aria-selected="false">Unified Civilisation Theory</button></div><div class="ix-g"><div class="ix on" role="tabpanel" aria-label="The Civilisation Research Paradigm"><button class="ix-c on"><span class="ix-n">01</span><span class="ix-h">Mechanics</span><span class="ix-p">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Design</span><span class="ix-p">Blue skies social science to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Transition</span><span class="ix-p">Theory of systems change (macrostrategy) to move from the current system to a viable life-world-system, factoring counter-reactions, co-optation and catastrophic risk.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Alignment</span><span class="ix-p">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</span></button></div><div class="ix" role="tabpanel" aria-label="Unified Civilisation Theory"><button class="ix-c"><span class="ix-n">01</span><span class="ix-h">Critical Theory</span><span class="ix-p">Diagnosing the dominant structures and ideologies of civilisation – how power, capital and technology shape what seems possible – in order to open emancipatory alternatives.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Systems Theory</span><span class="ix-p">Civilisation as a complex adaptive system – nested, interdependent and self-organising – whose feedbacks, thresholds and emergent behaviour decide where intervention can change its course.</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Evolutionary Theory</span><span class="ix-p">The cultural, institutional and technological evolution of civilisation – the variation, selection and inheritance that produce its forms – and the selection pressures now acting on it.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Game Theory</span><span class="ix-p">The strategic interactions of agents – individuals, firms, states and AIs – the incentive structures that produce race dynamics, and the new mechanism design required for civilisation-scale coordination.</span></button></div></div><p class="ix-m" aria-live="polite"></p></div></section>
+<aside class="side" aria-label="Introduction"><div class="side-in">
+<a class="side-n" href="#top">Max Ramsahoye</a>
+<figure class="side-p"><img src="images/max.jpg" width="1000" height="796" alt="Max Ramsahoye, seen from behind and in a mirror"></figure>
+<div class="side-h"><p class="land-k">Advancing</p><h1><span class="l">Civilisation</span><br><span class="l">Theory</span></h1></div>
+<p class="land-d">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p>
+<p class="side-o">A research paradigm for civilisation as a whole – its mechanics, design, transition and alignment – drawing critical, systems, evolutionary and game theory together into a unified civilisation theory.</p>
+<nav class="side-nav" aria-label="Sections"><a href="papers.html"><span>01</span>The Civilisational Papers</a><a href="#concepts"><span>02</span>Concepts</a><a href="#writings"><span>03</span>Writings</a><a href="#reading"><span>04</span>Reading</a><a href="#contact"><span>05</span>Contact</a></nav>
+</div></aside>
+<section class="land"><div class="land-c" id="index"><div class="ix-ks" role="tablist" aria-label="Indexes"><button class="ix-k on" role="tab" aria-selected="true">The Civilisation Research Paradigm</button><button class="ix-k" role="tab" aria-selected="false">Unified Civilisation Theory</button></div><div class="ix-g"><div class="ix on" role="tabpanel" aria-label="The Civilisation Research Paradigm"><button class="ix-c on"><span class="ix-n">01</span><span class="ix-h">Mechanics</span><span class="ix-p">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Design</span><span class="ix-p">Blue skies social science to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Transition</span><span class="ix-p">Theory of systems change (macrostrategy) to move from the current system to a viable life-world-system, factoring counter-reactions, co-optation and catastrophic risk.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Alignment</span><span class="ix-p">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</span></button></div><div class="ix" role="tabpanel" aria-label="Unified Civilisation Theory"><button class="ix-c"><span class="ix-n">01</span><span class="ix-h">Critical Theory</span><span class="ix-p">Diagnosing the dominant structures and ideologies of civilisation – how power, capital and technology shape what seems possible – in order to open emancipatory alternatives.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Systems Theory</span><span class="ix-p">Civilisation as a complex adaptive system – nested, interdependent and self-organising – whose feedbacks, thresholds and emergent behaviour decide where intervention can change its course.</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Evolutionary Theory</span><span class="ix-p">The cultural, institutional and technological evolution of civilisation – the variation, selection and inheritance that produce its forms – and the selection pressures now acting on it.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Game Theory</span><span class="ix-p">The strategic interactions of agents – individuals, firms, states and AIs – the incentive structures that produce race dynamics, and the new mechanism design required for civilisation-scale coordination.</span></button></div></div><p class="ix-m" aria-live="polite"></p></div></section>
 
 <section class="sec" id="about"><header class="sh"><p class="num">01</p><h2>About</h2></header>
 <div class="body"><p class="big">I am an interdisciplinary theorist oriented towards Civilisation: its current condition, macro-history, and long-term future.</p>
@@ -376,18 +440,6 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 })();
 </script>
 <script>
-// the description's first letter lines up with the left edge of the stem of the title's T, and so does the text in the box below
-(function(){var h=document.querySelector('.land h1'),p=document.querySelector('.land-d');if(!h||!p)return;var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-  function font(el){var cs=getComputedStyle(el);return [cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily,parseFloat(cs.fontSize)]}
-  // the T is drawn, then read across a row below its crossbar: the first inked pixel is the stem's left edge
-  function stem(){var f=font(h),z=Math.ceil(f[1]);cv.width=z*2;cv.height=z*2;cx.font=f[0];cx.textBaseline='alphabetic';cx.fillStyle='#000';cx.fillText('T',z/2,z*1.5);var y=Math.round(z*1.5-f[1]*.25),row=cx.getImageData(0,y,cv.width,1).data;for(var x=0;x<cv.width;x++)if(row[x*4+3]>128)return x-z/2;return 0}
-  function ink(el,ch){cx.font=font(el)[0];return -cx.measureText(ch).actualBoundingBoxLeft}
-  function fit(){p.style.marginLeft='0px';var a=h.getBoundingClientRect().left+stem(),b=p.getBoundingClientRect().left+ink(p,p.textContent.trim()[0]);p.style.marginLeft=(a-b).toFixed(1)+'px';var c=document.querySelector('.land-c');if(c){var r=p.getBoundingClientRect();c.style.setProperty('--lx',(r.left+ink(p,p.textContent.trim()[0])).toFixed(1)+'px');c.style.setProperty('--rx',r.right.toFixed(1)+'px')}
-    var x=document.querySelector('.land-x'),L=document.querySelector('.land');if(x&&L&&c){var lr=L.getBoundingClientRect();L.style.setProperty('--lx',(r.left+ink(p,p.textContent.trim()[0])-lr.left).toFixed(1)+'px');var ct=c.getBoundingClientRect().top;if(getComputedStyle(c).translate!=='none')ct-=parseFloat(getComputedStyle(c).translate.split(' ')[1]||0);L.style.setProperty('--xy',((r.bottom+ct)/2-lr.top-x.offsetHeight/2).toFixed(1)+'px')}}
-  fit();addEventListener('resize',fit);var LL=document.querySelector('.land');if(LL)LL.addEventListener('animationend',fit);if(document.fonts)document.fonts.ready.then(fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-})();
-</script>
-<script>
 // two indexes take turns in the band: the Civilisation Research Paradigm, then Unified Civilisation Theory; within each the columns are lit in turn, and after the fourth the other index comes in
 // hovering a column or an index's name brings it into focus and holds it; leaving, the turns go on from there. On phones (no hover) a tap picks one, and the current description shows below the names (all eight stacked in one place, so the band keeps one height)
 (function(){var c=document.querySelector('.land-c');if(!c)return;var d=document.documentElement,K=[].slice.call(c.querySelectorAll('.ix-k')),G=[].slice.call(c.querySelectorAll('.ix')),T=G.map(function(g){return [].slice.call(g.querySelectorAll('.ix-c'))}),m=c.querySelector('.ix-m'),s=0,i=0,STEP=2600,tm=null,held=false,on=false;
@@ -401,9 +453,15 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   T.forEach(function(r,x){r.forEach(function(b,j){b.addEventListener('mouseenter',function(){hold(x,j)});b.addEventListener('click',function(){show(x,j);tick()})})});
   c.addEventListener('mouseleave',function(){held=false;tick()});
   // the index is the second screen: it rises in and starts turning when it first comes into view
-  function go(){c.classList.add('seen');setTimeout(function(){on=true;tick()},1400)}
+  function go(){if(!d.classList.contains('lin')){new MutationObserver(function(o,ob){if(d.classList.contains('lin')){ob.disconnect();go()}}).observe(d,{attributes:true,attributeFilter:['class']});return}c.classList.add('seen');setTimeout(function(){on=true;tick()},1900)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e,ob){if(e.some(function(x){return x.isIntersecting})){ob.disconnect();go()}},{threshold:.35}).observe(c);else go();
 })();
+</script>
+<script>
+// the tab's menu marks the current section, following the header's own marks
+(function(){var s=document.querySelectorAll('.side-nav a'),b=document.querySelector('.bar nav');if(!s.length||!b)return;
+  function sync(){s.forEach(function(a){var h=a.getAttribute('href'),m=b.querySelector(':scope > a[href="'+h+'"]');a.classList.toggle('cur',!!(m&&m.classList.contains('cur')))})}
+  new MutationObserver(sync).observe(b,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script>
 </body>
 </html>
