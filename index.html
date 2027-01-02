@@ -134,6 +134,18 @@ html.lj:not(.lin) :is(.ft,.tc,.so){opacity:0}
 html.lin :is(.ft,.tc,.so){animation:li-fade .9s ease 1.85s both}
 @media (prefers-reduced-motion:reduce){html.lin :is(.ft,.tc,.so){animation:none!important}}
 
+/* the topography (as on the earlier homepages): full strength in the margins, softer behind the page; b switches it off and on */
+body{--text-main:var(--fg)}
+#topo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8;transition:opacity .6s ease;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 50rem),rgba(0,0,0,.42) calc(50% - 38rem),rgba(0,0,0,.42) calc(50% + 38rem),#000 calc(50% + 50rem));
+  mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 50rem),rgba(0,0,0,.42) calc(50% - 38rem),rgba(0,0,0,.42) calc(50% + 38rem),#000 calc(50% + 50rem))}
+#topo canvas{display:block;width:100%;height:100%}
+main.w{position:relative;z-index:1}
+body.no-topo #topo{opacity:0}
+html.lj:not(.lin) #topo{opacity:0}
+html.lin #topo{transition:opacity 1.4s ease .2s}
+@media (max-width:900px){#topo{-webkit-mask-image:none;mask-image:none;opacity:.18}}
+
 /* the site menu: hamburger and drop-down */
 .hm{position:relative;display:flex}
 .hm .hm-b{display:grid;place-items:center;width:30px;height:30px;padding:0;margin:0;background:none;border:0;cursor:pointer;color:var(--fg)}
@@ -186,6 +198,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   addEventListener('load',function(){setTimeout(go,Math.max(0,1500-(Date.now()-t0)))});setTimeout(go,3000);
 })();
 </script>
+<div id="topo" aria-hidden="true"><canvas></canvas></div>
 <div class="tc"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></div>
 <nav class="ft" aria-label="Site"><div class="hm"><button type="button" class="hm-b" aria-expanded="false" aria-controls="hm-l" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button><ul class="hm-l" id="hm-l"><li><a href="./" aria-current="page">Profile</a></li><li><a href="papers.html">Research</a></li><li><a href="archive.html#writings">Writing</a></li><li><a href="archive.html#concepts">Concepts</a></li><li><a href="archive.html#reading">Readings</a></li><li><a href="#contact">Contact</a></li><li class="hm-sep" role="separator"></li><li><a href="nav.html">Menu</a></li><li><a class="hm-ar" href="archive.html">Archive</a></li></ul></div></nav>
 <main class="w" id="top">
@@ -204,6 +217,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 </div>
 </main>
 <nav class="so" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2.5"/><path d="M6.6 8.9v4.6M6.6 6.4v.1M9.6 13.5V8.9M9.6 10.9c0-1.2.9-2.1 2-2.1s1.9.8 1.9 2v2.7"/></svg></a><a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener" aria-label="Global Maxima on Substack" title="Global Maxima (Substack)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3.5h11M4.5 6.5h11M4.5 9.5h11v7.5L10 14l-5.5 3z"/></svg></a><a href="mailto:maxjosephholly@outlook.com" aria-label="Email" title="maxjosephholly@outlook.com"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="1.8"/><path d="M3.5 5.6L10 10.6l6.5-5"/></svg></a></nav>
+<script src="topo.js"></script>
 
 <script>
 (function(){var d=document.documentElement;
@@ -223,6 +237,17 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   // the address copies on click, as on v.3
   document.querySelectorAll('.ct-e').forEach(function(bt){var tip=bt.querySelector('.ct-tip');bt.addEventListener('click',function(){var e=bt.dataset.email;(navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(function(){tip.textContent='copied';bt.classList.add('copied');setTimeout(function(){bt.classList.remove('copied');tip.textContent='click to copy'},1600)},function(){location.href='mailto:'+e})})});
   addEventListener('keydown',function(e){if(e.key==='t'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||'')))document.getElementById('theme').click()});
+})();
+</script>
+<script>
+// the topography: on unless this visitor switched it off with b (remembered on this device); its ink follows the theme
+(function(){var d=document.documentElement,bd=document.body;
+  function setTopo(on){bd.classList.toggle('no-topo',!on);try{localStorage.setItem('v4-topo',on?'on':'off')}catch(e){}}
+  try{if(localStorage.getItem('v4-topo')==='off')bd.classList.add('no-topo')}catch(e){}
+  addEventListener('keydown',function(e){if((e.key==='b'||e.key==='B')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test(e.target.tagName||''))setTopo(bd.classList.contains('no-topo'))});
+  // topo.js redraws when the body's classes change: mirror the theme there
+  function mirror(){bd.classList.toggle('th-dark',d.classList.contains('dark'));bd.classList.toggle('th-navy',d.classList.contains('navy'))}
+  mirror();new MutationObserver(mirror).observe(d,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
