@@ -282,6 +282,25 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 @keyframes ldr-l{0%{transform:rotate(0)}82%{transform:rotate(-23.5deg)}100%{transform:rotate(-22.5deg)}}
 @keyframes ldr-r{0%{transform:rotate(0)}82%{transform:rotate(23.5deg)}100%{transform:rotate(22.5deg)}}
 .ldg body{overflow:hidden}
+
+/* the site menu: hamburger and drop-down */
+.hm{position:relative;display:flex}
+.hm .hm-b{display:grid;place-items:center;width:30px;height:30px;padding:0;margin:0;background:none;border:0;cursor:pointer;color:var(--fg)}
+.hm .hm-b svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.hm .hm-b path{transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .2s;transform-origin:10px 10px}
+.hm.open .hm-b .l1{transform:translateY(4px) rotate(45deg)}.hm.open .hm-b .l2{opacity:0}.hm.open .hm-b .l3{transform:translateY(-4px) rotate(-45deg)}
+.hm .hm-l{position:absolute;top:calc(100% + 10px);left:-6px;z-index:60;min-width:172px;margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 16%,transparent);border-radius:8px;box-shadow:0 14px 34px -14px rgba(0,0,0,.28);font-family:Inter,system-ui,sans-serif;font-size:14.5px;font-weight:400;letter-spacing:0;line-height:1.2;text-transform:none;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.hm.hm-r .hm-l{left:auto;right:-6px}
+.hm.open .hm-l{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.hm .hm-l li{margin:0;padding:0}
+.hm .hm-l a{display:block;padding:8px 12px;border-radius:5px;color:color-mix(in srgb,var(--fg) 72%,transparent);text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s}
+.hm .hm-l a:hover,.hm .hm-l a:focus-visible{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg);outline:none}
+.hm .hm-l a[aria-current]{color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hm .hm-l a.hm-ar{color:color-mix(in srgb,var(--fg) 48%,transparent)}
+.hm .hm-l a.hm-ar:hover,.hm .hm-l a.hm-ar:focus-visible{color:var(--fg)}
+.hm .hm-l .hm-sep{height:1px;margin:6px 8px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.bar .ctl-f{width:30px;height:30px}
+.bar nav .hm-l a{display:block}
 </style>
 </head>
 <body>
@@ -294,7 +313,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 })();
 </script>
 
-<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav><a href="papers.html">The Civilisational Papers</a><a href="#concepts">Concepts</a><a href="#writings">Writings</a><a href="#reading">Reading</a><a href="#contact">Contact</a><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></nav></header>
+<header class="bar" id="bar"><a href="#top">Max Ramsahoye</a><nav aria-label="Site"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button><div class="hm hm-r"><button type="button" class="hm-b" aria-expanded="false" aria-controls="hm-l" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button><ul class="hm-l" id="hm-l"><li><a href="./">Profile</a></li><li><a href="papers.html">Research</a></li><li><a href="archive.html#writings">Writing</a></li><li><a href="archive.html#concepts">Concepts</a></li><li><a href="archive.html#reading">Readings</a></li><li><a href="./#contact">Contact</a></li><li class="hm-sep" role="separator"></li><li><a href="nav.html">Menu</a></li><li><a class="hm-ar" href="archive.html" aria-current="page">Archive</a></li></ul></div></nav></header>
 <main id="top">
 <section class="land"><div class="land-in"><p class="land-k">Advancing</p><h1><span class="l">Civilisation</span><br><span class="l">Theory</span></h1><p class="land-d">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p></div><a class="land-x" href="#index" aria-label="Scroll down"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v25M2 18l8 8 8-8"/></svg></a><div class="land-c" id="index"><div class="ix-ks" role="tablist" aria-label="Indexes"><button class="ix-k on" role="tab" aria-selected="true">The Civilisation Research Paradigm</button><button class="ix-k" role="tab" aria-selected="false">Unified Civilisation Theory</button></div><div class="ix-g"><div class="ix on" role="tabpanel" aria-label="The Civilisation Research Paradigm"><button class="ix-c on"><span class="ix-n">01</span><span class="ix-h">Mechanics</span><span class="ix-p">A diagnostic account (etiology) of how the generative dynamics of existential risk emerge from the developmental process, initial conditions and dominant paradigm of civilisation itself.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Design</span><span class="ix-p">Blue skies social science to model a new form of political economy (structure) and cultural psychology (superstructure) compatible with 21st century technology (infrastructure).</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Transition</span><span class="ix-p">Theory of systems change (macrostrategy) to move from the current system to a viable life-world-system, factoring counter-reactions, co-optation and catastrophic risk.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Alignment</span><span class="ix-p">Aligning the goals of all agents at all scales across all interactions – between individuals and institutions, humans and AIs – to ultimately steer the future of civilisation as an emergent whole.</span></button></div><div class="ix" role="tabpanel" aria-label="Unified Civilisation Theory"><button class="ix-c"><span class="ix-n">01</span><span class="ix-h">Critical Theory</span><span class="ix-p">Diagnosing the dominant structures and ideologies of civilisation – how power, capital and technology shape what seems possible – in order to open emancipatory alternatives.</span></button><button class="ix-c"><span class="ix-n">02</span><span class="ix-h">Systems Theory</span><span class="ix-p">Civilisation as a complex adaptive system – nested, interdependent and self-organising – whose feedbacks, thresholds and emergent behaviour decide where intervention can change its course.</span></button><button class="ix-c"><span class="ix-n">03</span><span class="ix-h">Evolutionary Theory</span><span class="ix-p">The cultural, institutional and technological evolution of civilisation – the variation, selection and inheritance that produce its forms – and the selection pressures now acting on it.</span></button><button class="ix-c"><span class="ix-n">04</span><span class="ix-h">Game Theory</span><span class="ix-p">The strategic interactions of agents – individuals, firms, states and AIs – the incentive structures that produce race dynamics, and the new mechanism design required for civilisation-scale coordination.</span></button></div></div><p class="ix-m" aria-live="polite"></p></div></section>
 
@@ -405,6 +424,21 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   function go(){c.classList.add('seen');setTimeout(function(){on=true;tick()},1400)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e,ob){if(e.some(function(x){return x.isIntersecting})){ob.disconnect();go()}},{threshold:.35}).observe(c);else go();
 })();
+</script>
+<script>
+// the site menu: open and close the drop-down; a click outside, Escape or choosing an entry closes it; arrow keys move through it
+(function(){document.querySelectorAll('.hm').forEach(function(m){var b=m.querySelector('.hm-b'),l=m.querySelector('.hm-l');if(!b||!l)return;
+  function items(){return [].slice.call(l.querySelectorAll('a'))}
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Menu')}
+  b.addEventListener('click',function(e){e.stopPropagation();var o=!m.classList.contains('open');set(o);if(o&&e.detail===0)items()[0].focus()});
+  document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+  l.addEventListener('keydown',function(e){var a=items(),i=a.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a[(i+(e.key==='ArrowDown'?1:-1)+a.length)%a.length].focus()}});
+  b.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();set(true);items()[0].focus()}});
+  l.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))set(false)});
+})})();
 </script>
 </body>
 </html>
