@@ -145,6 +145,9 @@ body.no-topo #topo{opacity:0}
 html.lj:not(.lin) #topo{opacity:0}
 html.lin #topo{transition:opacity 1.4s ease .2s}
 @media (max-width:900px){#topo{-webkit-mask-image:none;mask-image:none;opacity:.18}}
+/* the loading screen shows the topography too: its own background steps aside (the page beneath is still unseen), and the land carries on into the page */
+html.ldg #ldr{background:transparent}
+html.ldg.lj body:not(.no-topo) #topo{opacity:.8;transition:none}
 
 /* the site menu: hamburger and drop-down */
 .hm{position:relative;display:flex}
