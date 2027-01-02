@@ -129,6 +129,10 @@ html.lj:not(.lin) .so{opacity:0}.lin .so{animation:li-fade 1s ease .9s both}
 @media (prefers-reduced-motion:reduce){.lin .so{animation:none!important}}
 /* on phones the menu and the controls stay at the top of the page rather than float over the text */
 @media (max-width:860px){.ft,.tc{position:absolute}}
+/* the corner UI (menu, controls, social bar) arrives together, once the page content has come in */
+html.lj:not(.lin) :is(.ft,.tc,.so){opacity:0}
+html.lin :is(.ft,.tc,.so){animation:li-fade .9s ease 1.85s both}
+@media (prefers-reduced-motion:reduce){html.lin :is(.ft,.tc,.so){animation:none!important}}
 
 /* the site menu: hamburger and drop-down */
 .hm{position:relative;display:flex}
