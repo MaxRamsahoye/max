@@ -166,7 +166,7 @@ html.lin .pf{animation:li-fade 1.8s ease .1s both}
 html.lin :is(.txt h1,.sub,.p p){animation-name:li-up;animation-duration:1.8s}
 html.lin .txt h1{animation-delay:.25s}html.lin .sub{animation-delay:.45s}html.lin .p p:nth-child(1){animation-delay:.65s}html.lin .p p:nth-child(2){animation-delay:.8s}
 html.lin .p p:nth-child(3){animation-delay:.95s}html.lin .p p:nth-child(4){animation-delay:1.05s}html.lin .p p:nth-child(5){animation-delay:1.15s}html.lin .p p:nth-child(6){animation-delay:1.25s}
-html.lin :is(.ft,.tc,.so){animation:li-fade 1.3s ease 2.8s both}
+html.lin :is(.ft,.tc,.so){animation:li-fade 1.1s ease 1.5s both}
 html.lin #topo{transition:opacity 2s ease .3s}
 @media (prefers-reduced-motion:reduce){html.lin :is(.pf,.txt h1,.sub,.p p,.ft,.tc,.so){animation:none!important}}
 
@@ -202,11 +202,11 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 .ldg #ldr{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity 0.96s ease,visibility 0.96s}
 .ldg-out #ldr{opacity:0;visibility:hidden}
 .ldr-m{position:relative;width:60px;height:50px;transform:scale(1.6);clip-path:inset(-60% -60% 0 -60%)}
-.ldr-m i{position:absolute;bottom:0;width:10px;height:50px;background:var(--fg);transform-origin:bottom center;opacity:0;animation:ldr-up 0.56s cubic-bezier(.2,.7,.2,1) forwards}
-.ldr-m .b1{left:0}.ldr-m .b2{left:20px;transform-origin:100% 100%}.ldr-m .b3{left:30px;transform-origin:0 100%}.ldr-m .b4{left:50px;animation-delay:0.29s}
+.ldr-m i{position:absolute;bottom:0;width:10px;height:50px;background:var(--fg);transform-origin:bottom center;opacity:0;animation:ldr-up 1.1s cubic-bezier(.4,0,.25,1) forwards}
+.ldr-m .b1{left:0}.ldr-m .b2{left:20px;transform-origin:100% 100%}.ldr-m .b3{left:30px;transform-origin:0 100%}.ldr-m .b4{left:50px;animation-delay:.75s}
 /* the middle two turn on the corner they share, so they meet in the M's point; what dips below the shelf is cut off */
-.ldr-m .b2{animation:ldr-up 0.56s 0.1s cubic-bezier(.2,.7,.2,1) forwards,ldr-l 0.88s 0.88s cubic-bezier(.5,0,.75,0) forwards}
-.ldr-m .b3{animation:ldr-up 0.56s 0.19s cubic-bezier(.2,.7,.2,1) forwards,ldr-r 0.88s 1.12s cubic-bezier(.5,0,.75,0) forwards}
+.ldr-m .b2{animation:ldr-up 1.1s .25s cubic-bezier(.4,0,.25,1) forwards,ldr-l .88s 2s cubic-bezier(.5,0,.75,0) forwards}
+.ldr-m .b3{animation:ldr-up 1.1s .5s cubic-bezier(.4,0,.25,1) forwards,ldr-r .88s 2.24s cubic-bezier(.5,0,.75,0) forwards}
 @keyframes ldr-up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes ldr-l{0%{transform:rotate(0)}82%{transform:rotate(-23.5deg)}100%{transform:rotate(-22.5deg)}}
 @keyframes ldr-r{0%{transform:rotate(0)}82%{transform:rotate(23.5deg)}100%{transform:rotate(22.5deg)}}
@@ -216,10 +216,10 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 <body>
 <div id="ldr" aria-hidden="true"><div class="ldr-m"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div>
 <script>
-// the loading screen leaves once the books have fallen and the page has loaded, or after 4.8 seconds at most; as it goes (or, with no loading screen, once the fonts are in) the page's load-in begins
+// the loading screen leaves once the books have fallen and the page has loaded, or after 5.8 seconds at most; as it goes (or, with no loading screen, once the fonts are in) the page's load-in begins
 (function(){var d=document.documentElement;if(!d.classList.contains('ldg')){var on=false,f=function(){if(!on){on=true;requestAnimationFrame(function(){d.classList.add('lin')})}};if(document.fonts)document.fonts.ready.then(f);setTimeout(f,500);return}var done=false,t0=Date.now();
   function go(){if(done)return;done=true;d.classList.add('ldg-out','lin');setTimeout(function(){d.classList.remove('ldg','ldg-out');var l=document.getElementById('ldr');if(l)l.remove()},1100)}
-  addEventListener('load',function(){setTimeout(go,Math.max(0,2600-(Date.now()-t0)))});setTimeout(go,4800);
+  addEventListener('load',function(){setTimeout(go,Math.max(0,3600-(Date.now()-t0)))});setTimeout(go,5800);
 })();
 </script>
 <div id="topo" aria-hidden="true"><canvas></canvas></div>
