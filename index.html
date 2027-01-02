@@ -119,6 +119,17 @@ html.lj:not(.lin) :is(.pf,.txt h1,.sub,.p p,.ft,.tc){opacity:0}
 /* the font toggle on its own, beside the theme button */
 .tc .ctl-f{width:30px;height:30px}
 
+/* the social bar: bottom left, mirroring the menu top left; on phones it closes the page instead */
+.so{position:fixed;left:var(--pad);bottom:clamp(18px,2.4vw,30px);z-index:5;display:flex;align-items:center;gap:6px;margin-left:-5px}
+.so a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:color-mix(in srgb,var(--fg) 62%,transparent);transition:color .2s,background-color .2s}
+.so a:hover,.so a:focus-visible{color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent);outline:none}
+.so svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){.so{position:static;margin:0 var(--pad) 40px;margin-left:calc(var(--pad) - 5px)}}
+html.lj:not(.lin) .so{opacity:0}.lin .so{animation:li-fade 1s ease .9s both}
+@media (prefers-reduced-motion:reduce){.lin .so{animation:none!important}}
+/* on phones the menu and the controls stay at the top of the page rather than float over the text */
+@media (max-width:860px){.ft,.tc{position:absolute}}
+
 /* the site menu: hamburger and drop-down */
 .hm{position:relative;display:flex}
 .hm .hm-b{display:grid;place-items:center;width:30px;height:30px;padding:0;margin:0;background:none;border:0;cursor:pointer;color:var(--fg)}
@@ -188,6 +199,8 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 </div>
 </div>
 </main>
+<nav class="so" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/max-ramsahoye/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2.5"/><path d="M6.6 8.9v4.6M6.6 6.4v.1M9.6 13.5V8.9M9.6 10.9c0-1.2.9-2.1 2-2.1s1.9.8 1.9 2v2.7"/></svg></a><a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener" aria-label="Global Maxima on Substack" title="Global Maxima (Substack)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3.5h11M4.5 6.5h11M4.5 9.5h11v7.5L10 14l-5.5 3z"/></svg></a><a href="mailto:maxjosephholly@outlook.com" aria-label="Email" title="maxjosephholly@outlook.com"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="1.8"/><path d="M3.5 5.6L10 10.6l6.5-5"/></svg></a></nav>
+
 <script>
 (function(){var d=document.documentElement;
   // three themes in turn: light, dark, navy
