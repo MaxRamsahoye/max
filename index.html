@@ -69,7 +69,7 @@ a{color:inherit}
 /* the portrait beside the letter */
 .w{display:grid;grid-template-columns:minmax(0,470px) minmax(0,600px);gap:clamp(40px,5vw,80px);justify-content:center;align-items:start;padding:clamp(60px,8vh,90px) var(--pad) 0}
 .port{position:sticky;top:clamp(60px,8vh,90px);aspect-ratio:3/4;max-height:calc(100vh - 2*clamp(60px,8vh,90px));border-radius:4px;overflow:hidden;background:#000}
-.port img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.port img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 h1{font-family:'ET Bembo',Georgia,serif;font-weight:400;font-size:clamp(44px,4.6vw,70px);line-height:.98;letter-spacing:.015em}
 .sub{margin:clamp(14px,1.8vh,20px) 0 clamp(26px,3.6vh,38px);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--fg) 72%,transparent)}
 .p p{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;margin-bottom:1em;max-width:34em}
@@ -80,7 +80,7 @@ h1{font-family:'ET Bembo',Georgia,serif;font-weight:400;font-size:clamp(44px,4.6
 .ft{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:clamp(22px,3vh,34px);padding:22px 0 clamp(50px,8vh,80px);border-top:1px solid color-mix(in srgb,var(--fg) 16%,transparent);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .ft a{text-decoration:none;color:color-mix(in srgb,var(--fg) 66%,transparent);transition:color .2s}.ft a:hover,.ft a.ar{color:var(--fg)}
 /* phones and narrow windows: the portrait above the letter */
-@media (max-width:860px){.w{grid-template-columns:minmax(0,600px);padding-top:76px}.port{position:static;max-height:none;aspect-ratio:4/5}.port img{object-position:50% 72%}}
+@media (max-width:860px){.w{grid-template-columns:minmax(0,600px);padding-top:76px}.port{position:static;max-height:none;aspect-ratio:4/5}.port img{object-position:50% 100%}}
 /* the load-in: the portrait, then the letter line by line */
 @keyframes li-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes li-fade{from{opacity:0}to{opacity:1}}
@@ -128,7 +128,7 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 </script>
 <div class="tc"><span class="ctl"><span class="ctl-i" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></span><span class="ctl-s"><button type="button" class="ctl-f" aria-label="Serif body text" aria-pressed="false" title="Body text: sans or serif">M</button></span></span><button type="button" id="theme" aria-label="Change theme (or press t)" title="Theme: light, dark, navy (t)"><i></i></button></div>
 <main class="w" id="top">
-<figure class="port"><img src="images/max-black.jpg" width="900" height="1200" alt="Max Ramsahoye, seen from behind and in a mirror"></figure>
+<figure class="port"><img src="images/max-black.jpg" width="900" height="1200" alt="Max Ramsahoye"></figure>
 <div class="txt">
 <h1>max<br>ramsahoye</h1>
 <p class="sub">Advancing civilisation theory</p>
