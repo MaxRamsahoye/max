@@ -67,15 +67,15 @@ a{color:inherit}
 .tc{position:fixed;top:clamp(18px,2.4vw,30px);right:var(--pad);z-index:5;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500;color:var(--fg)}
 .tc button{font:inherit;background:none;border:0;cursor:pointer;color:var(--fg);display:flex;align-items:center}
 /* the portrait beside the letter */
-.w{display:grid;grid-template-columns:minmax(0,470px) minmax(0,600px);gap:clamp(40px,5vw,80px);justify-content:center;align-items:center;align-content:center;min-height:100vh;min-height:100svh;padding:clamp(60px,8vh,90px) var(--pad)}
+.w{display:grid;grid-template-columns:minmax(0,470px) minmax(0,600px);gap:clamp(40px,5vw,80px);justify-content:center;align-items:center;align-content:center;min-height:100vh;min-height:100svh;padding:clamp(48px,7vh,90px) var(--pad)}
 .port{position:sticky;top:clamp(60px,8vh,90px);aspect-ratio:1334/1480;max-height:calc(100vh - 2*clamp(60px,8vh,90px));border-radius:4px;overflow:hidden;background:#000}
 .port picture{display:contents}
 .txt h1{white-space:nowrap}
 .port img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 h1{font-family:'ET Bembo',Georgia,serif;font-weight:400;font-size:clamp(44px,4.6vw,70px);line-height:.98;letter-spacing:.015em}
 .sub{margin:clamp(14px,1.8vh,20px) 0 clamp(26px,3.6vh,38px);font-size:clamp(18px,1.5vw,21px);font-weight:400;letter-spacing:0;line-height:1.3;color:color-mix(in srgb,var(--fg) 72%,transparent)}
-.p p{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;margin-bottom:1em;max-width:34em}
-.serif .p p{font-family:'ET Bembo',Georgia,serif;font-size:clamp(18px,1.4vw,20.5px);line-height:1.5}
+.p p{font-family:Inter,system-ui,sans-serif;font-size:clamp(14.5px,min(1.12vw,1.78vh),17px);line-height:1.55;margin-bottom:.82em;max-width:36em}
+.serif .p p{font-family:'ET Bembo',Georgia,serif;font-size:clamp(16.5px,min(1.34vw,2.08vh),20.5px);line-height:1.46}
 .p p.lead{font-weight:600}.serif .p p.lead{font-weight:700}
 .serif .sub{font-family:'ET Bembo',Georgia,serif;font-size:clamp(21px,1.75vw,25px)}
 .p p.mute{color:color-mix(in srgb,var(--fg) 60%,transparent)}
@@ -92,9 +92,25 @@ h1{font-family:'ET Bembo',Georgia,serif;font-weight:400;font-size:clamp(44px,4.6
 html.lj:not(.lin) :is(.port,.txt h1,.sub,.p p,.ft,.tc){opacity:0}
 .lin .port{animation:li-fade 1.2s ease both}
 .lin :is(.txt h1,.sub,.p p,.ft){animation:li-up 1.2s cubic-bezier(.2,.7,.2,1) both}
-.lin .txt h1{animation-delay:.15s}.lin .sub{animation-delay:.28s}.lin .p p:nth-child(1){animation-delay:.4s}.lin .p p:nth-child(2){animation-delay:.5s}.lin .p p:nth-child(3){animation-delay:.6s}.lin .p p:nth-child(4){animation-delay:.7s}.lin .ft{animation-delay:.8s}
+.lin .txt h1{animation-delay:.15s}.lin .sub{animation-delay:.28s}.lin .p p:nth-child(1){animation-delay:.4s}.lin .p p:nth-child(2){animation-delay:.5s}.lin .p p:nth-child(3){animation-delay:.6s}.lin .p p:nth-child(4){animation-delay:.66s}
+.p p:nth-child(5){animation-delay:.72s}
+.p p:nth-child(6){animation-delay:.78s}.lin .ft{animation-delay:.8s}
 .lin .tc{animation:li-fade 1s ease .9s both}
 @media (prefers-reduced-motion:reduce){.lin :is(.port,.txt h1,.sub,.p p,.ft,.tc){animation:none!important}}
+
+/* hover notes on the prose links: one card, placed by the script above or below the link */
+#nt{position:fixed;z-index:20;left:0;top:0;max-width:300px;padding:11px 14px 12px;border-radius:5px;background:var(--fg);color:var(--bg);font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#nt.on{opacity:1;transform:none}
+#nt b{display:block;font-weight:600;margin-bottom:3px}
+#nt i{display:block;margin-top:7px;font-style:normal;font-size:11.5px;opacity:.62}
+/* the contact line, from v.3: the address copies on click */
+.p p.ct{margin-top:1.1em}
+.ct-h{color:color-mix(in srgb,var(--fg) 60%,transparent)}
+.ct-e{position:relative;display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:opacity .2s}
+.ct-e:hover{opacity:.6}
+.ct-tip{position:absolute;left:0;bottom:calc(100% + 8px);padding:5px 9px;border-radius:4px;background:var(--fg);color:var(--bg);font-family:Inter,system-ui,sans-serif;font-size:12px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
+.ct-e:hover .ct-tip,.ct-e:focus-visible .ct-tip,.ct-e.copied .ct-tip{opacity:1;transform:none}
+.ct-e:hover{opacity:1}
 
 </style>
 <script>
@@ -138,10 +154,12 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
 <h1>max ramsahoye</h1>
 <p class="sub">Civilisation Theory</p>
 <div class="p">
-<p class="lead">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, macro-history, and long-term future.</p>
-<p>I am developing a research paradigm for civilisation as a whole – its mechanics, design, transition and alignment – and, towards a unified civilisation theory, drawing critical, systems, evolutionary and game theory together.</p>
-<p class="lead">The work is being written up as <a href="papers.html">The Civilisational Papers</a>, alongside <a href="archive.html#concepts">concepts</a>, <a href="archive.html#writings">writings</a> and a <a href="archive.html#reading">reading list</a>.</p>
-<p class="mute">I am always glad to hear from people working on the same questions. <a href="mailto:maxjosephholly@outlook.com">Get in touch</a>.</p>
+<p class="lead">I am an interdisciplinary theorist oriented towards <em>civilisation</em>: its current condition, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#macrohistory" target="_blank" rel="noopener" data-nt="Macrohistory" data-nd="The long-run patterns of civilisation as a whole." data-nu="The Civilisational Map">macro-history</a>, and long-term future.</p>
+<p>I am developing the <a href="https://maxramsahoye.github.io/civilisationresearch.paradigm/" target="_blank" rel="noopener" data-nt="The Civilisation Research Paradigm" data-nd="From mechanics to design to transition: how civilisation functions at the macro-scale, how it could ideally be designed, and how to get from one to the other." data-nu="civilisationresearch.paradigm"><em>civilisation research paradigm</em></a> – <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisational-mechanics" target="_blank" rel="noopener" data-nt="Civilisational Mechanics" data-nd="How civilisation functions at the macro-scale." data-nu="The Civilisational Map">civilisational mechanics</a>, design, transition and alignment – and <a href="archive.html" data-nt="Unified Civilisation Theory" data-nd="Critical, systems, evolutionary and game theory brought together as one theory of civilisation." data-nu="Archive"><em>unified civilisation theory</em></a> – integrating critical, systems, evolutionary, game theory.</p>
+<p>My major research project is <a href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener" data-nt="The Civilisational Papers" data-nd="Research on civilisational mechanics, design and transition." data-nu="civilisational.papers"><em>The Civilisational Papers</em></a>. I also write at <a href="https://globalmaximum.substack.com/" target="_blank" rel="noopener" data-nt="Global Maxima" data-nd="My para-academic blog on civilisation, AI and the metacrisis." data-nu="globalmaximum.substack.com"><em>Global Maxima</em></a> on Substack.</p>
+<p>My main companion projects are <a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener" data-nt="The Civilisational Map" data-nd="A map of the concepts needed to understand civilisation – its mechanics, design, transition and alignment." data-nu="civilisationtheory.map"><em>The Civilisational Map</em></a> (wiki) and <a href="https://maxramsahoye.github.io/themetacrisis.defined/" target="_blank" rel="noopener" data-nt="The Metacrisis Defined" data-nd="Definitions of the metacrisis from the theorists who have used the concept – classified into structuralist, culturalist and holistic." data-nu="themetacrisis.defined"><em>The Metacrisis Defined</em></a> (genealogy). Other sites I have created include <a href="https://maxramsahoye.github.io/triplicates.meta/" target="_blank" rel="noopener" data-nt="Triplicates" data-nd="Ten sets of three concepts that each form one framework – drawn with ninety-nine dots." data-nu="triplicates.meta"><em>Triplicates</em></a>, <a href="https://maxramsahoye.github.io/cybersynergetic.systems/" target="_blank" rel="noopener" data-nt="Cybersynergetic" data-nd="A literature map of the civilisational superintelligence alignment problem – AI alignment extended to states, corporations and civilisation as a whole." data-nu="cybersynergetic.systems"><em>Cybersynergetic</em></a> and <a href="https://maxramsahoye.github.io/molochian.agency/" target="_blank" rel="noopener" data-nt="Molochian" data-nd="A timeline of Moloch – the personification of the multipolar trap, by which competition sacrifices every value that does not contribute to winning." data-nu="molochian.agency"><em>Molochian</em></a>.</p>
+<p>Intellectually, I am situated between what I call ‘the two subcultures’: the para-academic sphere of progress studies, AI alignment, rationalism, effective altruism and the meta-sphere of the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener" data-nt="The Metacrisis" data-nd="The interconnected global crises understood as one underlying crisis." data-nu="The Civilisational Map">metacrisis</a>, metamodernism and <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metatheory" target="_blank" rel="noopener" data-nt="Metatheory" data-nd="Theory about theory: how frameworks for understanding civilisation relate and combine." data-nu="The Civilisational Map">metatheory</a>. In this respect, I am involved in the emerging <a href="https://integralaltruism.com/" target="_blank" rel="noopener" data-nt="Integral Altruism" data-nd="The emerging int/a movement." data-nu="integralaltruism.com"><em>Integral Altruism (int/a)</em></a> movement.</p>
+<p class="ct"><span class="ct-h">Correspondence, conversation and collaboration welcome.</span> <button type="button" class="ct-e" data-email="maxjosephholly@outlook.com"><span class="ct-a">maxjosephholly@outlook.com</span><span class="ct-tip" aria-live="polite">click to copy</span></button></p>
 </div>
 <nav class="ft" aria-label="Site"><a href="./" aria-current="page">Profile</a><a href="papers.html">Papers</a><a href="archive.html#concepts">Concepts</a><a href="archive.html#writings">Writings</a><a href="archive.html#reading">Reading</a><a href="mailto:maxjosephholly@outlook.com">Contact</a><a href="archive.html">Archive</a></nav>
 </div>
@@ -152,6 +170,17 @@ try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'
   document.getElementById('theme').addEventListener('click',function(){var c=d.classList,t=c.contains('navy')?'navy':c.contains('dark')?'dark':'light',n={light:'dark',dark:'navy',navy:'light'}[t];c.add('thm-now');c.toggle('dark',n!=='light');c.toggle('navy',n==='navy');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){c.remove('thm-now')})});try{localStorage.setItem('v4-theme',n)}catch(e){}});
   // the body text's font, from the controls
   var ff=document.querySelector('.ctl-f');ff.addEventListener('click',function(){var f=d.classList.contains('serif')?'sans':'serif';d.classList.toggle('serif',f==='serif');ff.setAttribute('aria-pressed',String(f==='serif'));try{localStorage.setItem('v4-font',f)}catch(e){}});ff.setAttribute('aria-pressed',String(d.classList.contains('serif')));
+
+  // hover notes: title, a line on what it is, and where it goes
+  var nt=document.createElement('div');nt.id='nt';nt.setAttribute('role','tooltip');document.body.appendChild(nt);var cur=null;
+  function show(a){cur=a;nt.innerHTML='';var b=document.createElement('b');b.textContent=a.dataset.nt;var t=document.createElement('span');t.textContent=a.dataset.nd;var u=document.createElement('i');u.textContent=a.dataset.nu+(a.target==='_blank'?' ↗':'');nt.append(b,t,u);
+    var r=a.getClientRects();r=r[r.length-1]||a.getBoundingClientRect();var w=nt.offsetWidth,h=nt.offsetHeight,x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.top-h-10;if(y<12)y=r.bottom+10;nt.style.left=x+'px';nt.style.top=y+'px';nt.classList.add('on')}
+  function hide(){cur=null;nt.classList.remove('on')}
+  var fine=matchMedia('(hover:hover)').matches;
+  document.querySelectorAll('.p a[data-nt]').forEach(function(a){a.setAttribute('aria-description',a.dataset.nd);if(fine){a.addEventListener('mouseenter',function(){show(a)});a.addEventListener('mouseleave',hide)}a.addEventListener('focus',function(){if(a.matches(':focus-visible'))show(a)});a.addEventListener('blur',hide)});
+  addEventListener('scroll',function(){if(cur)hide()},{passive:true});
+  // the address copies on click, as on v.3
+  document.querySelectorAll('.ct-e').forEach(function(bt){var tip=bt.querySelector('.ct-tip');bt.addEventListener('click',function(){var e=bt.dataset.email;(navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(function(){tip.textContent='copied';bt.classList.add('copied');setTimeout(function(){bt.classList.remove('copied');tip.textContent='click to copy'},1600)},function(){location.href='mailto:'+e})})});
   addEventListener('keydown',function(e){if(e.key==='t'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||'')))document.getElementById('theme').click()});
 })();
 </script>
